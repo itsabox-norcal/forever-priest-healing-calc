@@ -1,0 +1,3573 @@
+[
+{
+"name": "Eternal Crown/Master's Hat of Healing",
+"slot": "Head",
+"kind": "item",
+"ranks": {
+"holyShort": 1,
+"holyLong": 4
+},
+"source": "Open World BOE Drop",
+"link": "https://forever.warcraftdb.com/data/item/14332",
+"holy": {
+"stats": "62 Healing Power",
+"focus": "Throughput",
+"difficulty": "Hard"
+}
+},
+{
+"name": "Mooncloth Circlet",
+"slot": "Head",
+"kind": "item",
+"ranks": {
+"holyShort": 2,
+"holyLong": 2
+},
+"source": "Tailoring Craft BOE",
+"link": "https://forever.warcraftdb.com/data/item/14140",
+"holy": {
+"stats": "13 Stamina, 15 Spirit / 51 Healing Power",
+"focus": "Balanced",
+"difficulty": "Medium"
+}
+},
+{
+"name": "Green Lens of Healing",
+"slot": "Head",
+"kind": "item",
+"ranks": {
+"holyShort": 3,
+"holyLong": 5
+},
+"source": "Engineering Craft BOE",
+"link": "https://forever.warcraftdb.com/data/item/10504",
+"holy": {
+"stats": "52 Healing Power",
+"focus": "Throughput",
+"difficulty": "Hard",
+"requirements": "245 Engineering"
+}
+},
+{
+"name": "Cassandra's Grace",
+"slot": "Head",
+"kind": "item",
+"ranks": {
+"holyShort": 4,
+"holyLong": 7
+},
+"source": "Open World BOE Drop",
+"link": "https://forever.warcraftdb.com/data/item/13102",
+"holy": {
+"stats": "7 Stamina, 9 Spirit / 44 Healing Power",
+"focus": "Balanced",
+"difficulty": "Medium"
+}
+},
+{
+"name": "Bad Hat",
+"slot": "Head",
+"kind": "item",
+"ranks": {
+"holyShort": 5,
+"holyLong": 1
+},
+"source": "Deadliest Catch (Azshara Fishing Quest)",
+"link": "https://forever.warcraftdb.com/data/item/260212",
+"holy": {
+"stats": "17 Intellect, 17 Spirit / 37 Healing Power",
+"focus": "Mana Efficient",
+"difficulty": "Low",
+"notes": "This quest only requires level 1 Fishing to see."
+}
+},
+{
+"name": "Virtuous Crown",
+"slot": "Head",
+"kind": "item",
+"ranks": {
+"holyShort": 6,
+"holyLong": 3
+},
+"source": "0.5 Questline",
+"link": "https://forever.warcraftdb.com/data/item/226947",
+"holy": {
+"stats": "16 Stamina, 17 Intellect, 16 Spirit / 1% Crit Strike Chance, 33 Healing Power",
+"focus": "Balanced",
+"difficulty": "Hard"
+}
+},
+{
+"name": "Earthenweave Crown",
+"slot": "Head",
+"kind": "item",
+"ranks": {
+"holyShort": 7,
+"holyLong": 6
+},
+"source": "Tailoring Craft BOE",
+"link": "https://forever.warcraftdb.com/data/item/254137",
+"holy": {
+"stats": "18 Spirit / 40 Healing Power",
+"focus": "Mana Efficient",
+"difficulty": "Low"
+}
+},
+{
+"name": "Arcanum of Focus",
+"slot": "Head",
+"kind": "enchant",
+"ranks": {
+"holyShort:enchant": 1,
+"holyLong:enchant": 1,
+"shadow:enchant": 1
+},
+"source": "Libram from Dire Maul",
+"link": "https://forever.warcraftdb.com/data/item/18330",
+"holy": {
+"stats": "8 Spell Power",
+"focus": "Balanced",
+"difficulty": "Low",
+"requirements": "Elven Legends"
+},
+"shadow": {
+"stats": "8 Spell Power",
+"difficulty": "Low",
+"requirements": "Elven Legends"
+}
+},
+{
+"name": "Animated Chain Necklace",
+"slot": "Neck",
+"kind": "item",
+"ranks": {
+"holyShort": 1,
+"holyLong": 1
+},
+"source": "Stratholme UD - Ramstein the Gorger",
+"link": "https://forever.warcraftdb.com/data/item/18723",
+"holy": {
+"stats": "8 Stamina, 7 Spirit / 33 Healing Power",
+"focus": "Balanced",
+"difficulty": "Medium"
+}
+},
+{
+"name": "Jeweled Amulet of Cainwyn",
+"slot": "Neck",
+"kind": "item",
+"ranks": {
+"holyShort": 2,
+"holyLong": 2
+},
+"source": "Open World BOE Drop (Epic)",
+"link": "https://forever.warcraftdb.com/data/item/1443",
+"holy": {
+"stats": "18 Intellect, 10 Spirit / 18 Healing Power",
+"focus": "Mana Efficient",
+"difficulty": "Hard"
+}
+},
+{
+"name": "Heart of the Fiend",
+"slot": "Neck",
+"kind": "item",
+"ranks": {
+"holyShort": 3,
+"holyLong": 4
+},
+"source": "Scholomance - Kirtonos the Herald",
+"link": "https://forever.warcraftdb.com/data/item/13960",
+"holy": {
+"stats": "10 Stamina, 10 Spirit / 22 Healing Power",
+"focus": "Balanced",
+"difficulty": "Medium"
+}
+},
+{
+"name": "Orb of the Darkmoon",
+"slot": "Neck",
+"kind": "item",
+"ranks": {
+"holyShort": 4,
+"holyLong": 7,
+"shadow": 2
+},
+"source": "1200 Darkmoon Tickets (Darkmoon Faire)",
+"link": "https://forever.warcraftdb.com/data/item/19426",
+"holy": {
+"stats": "11 Stamina, 8 Spirit / 22 Spell Power",
+"focus": "Balanced",
+"difficulty": "Medium"
+},
+"shadow": {
+"stats": "11 Stamina, 8 Spirit / 22 Spell Damage",
+"difficulty": "Medium"
+}
+},
+{
+"name": "Glowing Eye of Mordresh",
+"slot": "Neck",
+"kind": "item",
+"ranks": {
+"holyShort": 5,
+"holyLong": 6
+},
+"source": "Razorfen Downs - Mordresh Fire Eye",
+"link": "https://forever.warcraftdb.com/data/item/10769",
+"holy": {
+"stats": "8 Intellect / 20 Healing Power",
+"focus": "Throughput",
+"difficulty": "Medium"
+}
+},
+{
+"name": "Tooth of Gnarr",
+"slot": "Neck",
+"kind": "item",
+"ranks": {
+"holyShort": 6,
+"holyLong": 3
+},
+"source": "Upper Blackrock Spire - General Drakkisath",
+"link": "https://forever.warcraftdb.com/data/item/13141",
+"holy": {
+"stats": "7 Stamina, 11 Intellect / 3 Mana per 5 Seconds, 15 Healing Power",
+"focus": "Mana Efficient",
+"difficulty": "Medium"
+}
+},
+{
+"name": "Amulet of the Redeemed",
+"slot": "Neck",
+"kind": "item",
+"ranks": {
+"holyShort": 7,
+"holyLong": 5
+},
+"source": "Stratholme Live - Sothos and Jarien (0.5 Boss)",
+"link": "https://forever.warcraftdb.com/data/item/22327",
+"holy": {
+"stats": "9 Stamina, 10 Intellect, 8 Spirit / 15 Healing Power",
+"focus": "Balanced",
+"difficulty": "Hard"
+}
+},
+{
+"name": "Enchant Necklace - Healing Power",
+"slot": "Neck",
+"kind": "enchant",
+"ranks": {
+"holyShort:enchant": 1,
+"holyLong:enchant": 1
+},
+"source": "Enchanter (Crate Society Recipe)",
+"link": "https://forever.warcraftdb.com/data/spell/1249058",
+"holy": {
+"stats": "11 Healing Power",
+"focus": "Throughput",
+"difficulty": "Low"
+}
+},
+{
+"name": "Black Horn Necklace",
+"slot": "Neck",
+"kind": "biome",
+"ranks": {
+"holyShort:biome": 1,
+"holyLong:biome": 1
+},
+"source": "Krol'dok Stronghold",
+"link": "https://forever.warcraftdb.com/data/item/279863",
+"holy": {
+"stats": "5 Strength, 8 Stamina / 11 Healing Power (doubled in Strongholds and Cities)",
+"focus": "Balanced",
+"difficulty": "Medium"
+}
+},
+{
+"name": "Master's Mantle/Eternal Spaulders of Healing",
+"slot": "Shoulders",
+"kind": "item",
+"ranks": {
+"holyShort": 1,
+"holyLong": 5
+},
+"source": "Open World BOE Drop",
+"link": "https://forever.warcraftdb.com/data/item/10253",
+"holy": {
+"stats": "46 Healing Power",
+"focus": "Throughput",
+"difficulty": "Hard"
+}
+},
+{
+"name": "Mooncloth Shoulders",
+"slot": "Shoulders",
+"kind": "item",
+"ranks": {
+"holyShort": 2,
+"holyLong": 3
+},
+"source": "BOE Tailoring Craft",
+"link": "https://forever.warcraftdb.com/data/item/14139",
+"holy": {
+"stats": "9 Stamina, 11 Spirit / 37 Healing Power",
+"focus": "Balanced",
+"difficulty": "Medium"
+}
+},
+{
+"name": "Premier Mooncloth Mantle",
+"slot": "Shoulders",
+"kind": "item",
+"ranks": {
+"holyShort": 3,
+"holyLong": 1
+},
+"source": "PVP Gear (Honor + Marks)",
+"link": "https://forever.warcraftdb.com/data/item/272678",
+"holy": {
+"stats": "19 Stamina, 8 Intellect, 8 Spirit / 15 Healing Power",
+"focus": "Balanced",
+"difficulty": "Medium",
+"notes": "These are only competitive if you pair them with another piece for the 2 Set Bonus (+44 Healing Power) from the PVP set. It is recommended to pair these with the matching Boots."
+}
+},
+{
+"name": "Mantle of Lost Hope",
+"slot": "Shoulders",
+"kind": "item",
+"ranks": {
+"holyShort": 4,
+"holyLong": 2
+},
+"source": "Blackrock Depths - Lord Roccor",
+"link": "https://forever.warcraftdb.com/data/item/22234",
+"holy": {
+"stats": "5 Stamina, 11 Intellect / 4 Mana per 5 Seconds, 26 Healing Power",
+"focus": "Mana Efficient",
+"difficulty": "Medium"
+}
+},
+{
+"name": "Nethergeld Shoulders",
+"slot": "Shoulders",
+"kind": "item",
+"ranks": {
+"holyShort": 5,
+"holyLong": 4
+},
+"source": "BOP Tailoring Craft",
+"link": "https://forever.warcraftdb.com/data/item/254049",
+"holy": {
+"stats": "8 Stamina, 8 Intellect, 6 Spirit / 26 Healing Power",
+"focus": "Balanced",
+"difficulty": "Medium"
+}
+},
+{
+"name": "Earthenweave Mantle",
+"slot": "Shoulders",
+"kind": "item",
+"ranks": {
+"holyShort": 6,
+"holyLong": 6
+},
+"source": "BOE Tailoring Craft",
+"link": "https://forever.warcraftdb.com/data/item/254119",
+"holy": {
+"stats": "12 Spirit / 26 Healing Power",
+"focus": "Mana Efficient",
+"difficulty": "Low"
+}
+},
+{
+"name": "Virtuous Mantle",
+"slot": "Shoulders",
+"kind": "item",
+"ranks": {
+"holyShort": 7,
+"holyLong": 7
+},
+"source": "0.5 Questline",
+"link": "https://forever.warcraftdb.com/data/item/226951",
+"holy": {
+"stats": "12 Stamina, 13 Intellect, 12 Spirit / 22 Healing Power",
+"focus": "Balanced",
+"difficulty": "Hard"
+}
+},
+{
+"name": "Argent Shoulders",
+"slot": "Shoulders",
+"kind": "item",
+"ranks": {
+"holyShort": 8,
+"holyLong": 8,
+"shadow": 5
+},
+"source": "BOE Tailoring Craft",
+"link": "https://forever.warcraftdb.com/data/item/19059",
+"holy": {
+"stats": "7 Spirit, 5 Shadow Resistance / 25 Spell Power",
+"focus": "Mana Efficient",
+"difficulty": "Medium"
+},
+"shadow": {
+"stats": "7 Spirit, 5 Shadow Resistance / 25 Spell Power",
+"difficulty": "Medium"
+}
+},
+{
+"name": "Nature Mantle of the Dawn",
+"slot": "Shoulders",
+"kind": "enchant",
+"ranks": {
+"holyShort:enchant": 1,
+"holyLong:enchant": 1,
+"shadow:enchant": 1
+},
+"source": "Argent Dawn (Revered Reputation)",
+"link": null,
+"holy": {
+"stats": "",
+"focus": "5 Nature Resistance",
+"difficulty": "Medium",
+"notes": "It is not known if Nature Resistance will help in the new raid as of yet."
+},
+"shadow": {
+"stats": "5 Nature Resistance",
+"difficulty": "Medium",
+"notes": "It is not known if Nature Resistance will help in the new raid as of yet."
+}
+},
+{
+"name": "Shadow Mantle of the Dawn",
+"slot": "Shoulders",
+"kind": "enchant",
+"ranks": {
+"holyShort:enchant": 2,
+"holyLong:enchant": 2,
+"shadow:enchant": 2
+},
+"source": "Argent Dawn (Revered Reputation)",
+"link": null,
+"holy": {
+"stats": "",
+"focus": "5 Shadow Resistance",
+"difficulty": "Medium",
+"notes": "Shadow Resistance helps partial resist Shadow Word: Death feedback damage."
+},
+"shadow": {
+"stats": "5 Shadow Resistance",
+"difficulty": "Medium",
+"notes": "Shadow Resistance helps partial resist Shadow Word: Death feedback damage."
+}
+},
+{
+"name": "Hide of the Wild",
+"slot": "Cloak",
+"kind": "item",
+"ranks": {
+"holyShort": 1,
+"holyLong": 1
+},
+"source": "BOE Leatherworking Craft",
+"link": "https://forever.warcraftdb.com/data/item/18510",
+"holy": {
+"stats": "8 Stamina, 10 Intellect / 42 Healing Power",
+"focus": "Balanced",
+"difficulty": "Hard"
+}
+},
+{
+"name": "Archivist Cape of Healing",
+"slot": "Cloak",
+"kind": "item",
+"ranks": {
+"holyShort": 2,
+"holyLong": 2
+},
+"source": "Stratholme Live - Archivist Galford",
+"link": "https://forever.warcraftdb.com/data/item/13386",
+"holy": {
+"stats": "4 Mana per 5 Seconds, 33 Healing Power",
+"focus": "Mana Efficient",
+"difficulty": "Hard"
+}
+},
+{
+"name": "Drape of Recovery",
+"slot": "Cloak",
+"kind": "item",
+"ranks": {
+"holyShort": 3,
+"holyLong": 3
+},
+"source": "Pix Xizzix (75 Reals)",
+"link": "https://forever.warcraftdb.com/data/item/272413",
+"holy": {
+"stats": "8 Stamina / 4 Mana per 5 Seconds, 31 Healing Power",
+"focus": "Mana Efficient",
+"difficulty": "Low"
+}
+},
+{
+"name": "Master's Cloak/Masterwork Cape of Healing",
+"slot": "Cloak",
+"kind": "item",
+"ranks": {
+"holyShort": 4,
+"holyLong": 6
+},
+"source": "BOE World Drop",
+"link": "https://forever.warcraftdb.com/data/item/10249",
+"holy": {
+"stats": "33 Healing Power",
+"focus": "Throughput",
+"difficulty": "Hard"
+}
+},
+{
+"name": "Battle Healer's Cloak / Caretaker's Cape",
+"slot": "Cloak",
+"kind": "item",
+"ranks": {
+"holyShort": 5,
+"holyLong": 4
+},
+"source": "Warsong Gulch (Honored Reputation)",
+"link": "https://forever.warcraftdb.com/data/item/19526",
+"holy": {
+"stats": "11 Stamina, 8 Spirit / 26 Healing Power",
+"focus": "Balanced",
+"difficulty": "Hard"
+}
+},
+{
+"name": "Cloak of the Cosmos",
+"slot": "Cloak",
+"kind": "item",
+"ranks": {
+"holyShort": 6,
+"holyLong": 5
+},
+"source": "Dire Maul: West - Immol'thar",
+"link": "https://forever.warcraftdb.com/data/item/18389",
+"holy": {
+"stats": "7 Stamina, 14 Intellect / 20 Healing Power",
+"focus": "Balanced",
+"difficulty": "Medium"
+}
+},
+{
+"name": "Soulwoven Drape",
+"slot": "Cloak",
+"kind": "item",
+"ranks": {
+"holyShort": 7,
+"holyLong": 7
+},
+"source": "Scholomance - Vectus",
+"link": "https://forever.warcraftdb.com/data/item/276072",
+"holy": {
+"stats": "8 Stamina, 12 Spirit / 20 Healing Power",
+"focus": "Balanced",
+"difficulty": "Medium"
+}
+},
+{
+"name": "Enchant Cloak - Greater Resistance",
+"slot": "Cloak",
+"kind": "enchant",
+"ranks": {
+"holyShort:enchant": 1,
+"holyLong:enchant": 1
+},
+"source": "Enchanter",
+"link": "https://forever.warcraftdb.com/data/spell/20014",
+"holy": {
+"stats": "5 to All Resists",
+"difficulty": "Low"
+}
+},
+{
+"name": "Truefaith Vestments",
+"slot": "Chest",
+"kind": "item",
+"ranks": {
+"holyShort": 1,
+"holyLong": 1
+},
+"source": "Tailoring Craft BOP",
+"link": "https://forever.warcraftdb.com/data/item/14154",
+"holy": {
+"stats": "14 Stamina, 16 Spirit / 73 Healing Power, Fade cooldown reduced by 2 seconds.",
+"focus": "Balanced",
+"difficulty": "Hard"
+}
+},
+{
+"name": "Master's Vest/Master's Robe of Healing",
+"slot": "Chest",
+"kind": "item",
+"ranks": {
+"holyShort": 2,
+"holyLong": 4
+},
+"source": "BOE World Drop",
+"link": "https://forever.warcraftdb.com/data/item/10246",
+"holy": {
+"stats": "64 Healing Power",
+"focus": "Throughput",
+"difficulty": "Hard"
+}
+},
+{
+"name": "Stormcloth Vest",
+"slot": "Chest",
+"kind": "item",
+"ranks": {
+"holyShort": 3,
+"holyLong": 2
+},
+"source": "Tailoring Craft BOE",
+"link": "https://forever.warcraftdb.com/data/item/10020",
+"holy": {
+"stats": "8 Stamina, 8 Spirit / 58 Healing Power",
+"focus": "Balanced",
+"difficulty": "Low",
+"notes": "It is not currently known where this pattern drops."
+}
+},
+{
+"name": "Virtuous Robe",
+"slot": "Chest",
+"kind": "item",
+"ranks": {
+"holyShort": 4,
+"holyLong": 3
+},
+"source": "0.5 Questline",
+"link": "https://forever.warcraftdb.com/data/item/226945",
+"holy": {
+"stats": "16 Stamina, 16 Intellect, 15 Spirit / 1% Crit Strike Chance, 37 Healing Power",
+"focus": "Balanced",
+"difficulty": "Hard"
+}
+},
+{
+"name": "Robes of the Exalted",
+"slot": "Chest",
+"kind": "item",
+"ranks": {
+"holyShort": 5,
+"holyLong": 5
+},
+"source": "Stratholme UD - Baron Rivendare",
+"link": "https://forever.warcraftdb.com/data/item/13346",
+"holy": {
+"stats": "8 Intellect, 25 Spirit / 40 Healing Power",
+"focus": "Mana Efficient",
+"difficulty": "Medium"
+}
+},
+{
+"name": "Embrace of the Wind Serpent",
+"slot": "Chest",
+"kind": "item",
+"ranks": {
+"holyShort": 6,
+"holyLong": 6
+},
+"source": "Sunken Temple - Avatar of Hakkar",
+"link": "https://forever.warcraftdb.com/data/item/12462",
+"holy": {
+"stats": "10 Intellect, 30 Spirit, 10 Nature Resistance / 20 Healing Power",
+"focus": "Mana Efficient",
+"difficulty": "Medium"
+}
+},
+{
+"name": "Mystic Rugged Armor Kit",
+"slot": "Chest",
+"kind": "enchant",
+"ranks": {
+"holyShort:enchant": 1,
+"holyLong:enchant": 1,
+"shadow:enchant": 1
+},
+"source": "Leatherworker",
+"link": "https://forever.warcraftdb.com/data/item/252487",
+"holy": {
+"stats": "40 Armor, 6 Spell Power",
+"focus": "Throughput",
+"difficulty": "Low"
+},
+"shadow": {
+"stats": "40 Armor / 6 Spell Power",
+"difficulty": "Low"
+}
+},
+{
+"name": "Tearfall Bracers of Healing",
+"slot": "Wrists",
+"kind": "item",
+"ranks": {
+"holyShort": 1,
+"holyLong": 3
+},
+"source": "Stratholme Live - The Unforgiven",
+"link": "https://forever.warcraftdb.com/data/item/13409",
+"holy": {
+"stats": "11 Shadow Resistance, 34 Healing Power",
+"focus": "Throughput",
+"difficulty": "Hard"
+}
+},
+{
+"name": "Master's Bracers/Eternal Bindings of Healing",
+"slot": "Wrists",
+"kind": "item",
+"ranks": {
+"holyShort": 2,
+"holyLong": 7
+},
+"source": "BOE World Drop",
+"link": "https://forever.warcraftdb.com/data/item/10248",
+"holy": {
+"stats": "33 Healing Power",
+"focus": "Throughput",
+"difficulty": "Hard"
+}
+},
+{
+"name": "Flameweave Cuffs of Healing",
+"slot": "Wrists",
+"kind": "item",
+"ranks": {
+"holyShort": 3,
+"holyLong": 8
+},
+"source": "Blackrock Depths - Lord Incendius",
+"link": "https://forever.warcraftdb.com/data/item/11766",
+"holy": {
+"stats": "10 Fire Resistance, 29 Healing Power",
+"focus": "Throughput",
+"difficulty": "Hard"
+}
+},
+{
+"name": "Dryad's Wrist Bindings",
+"slot": "Wrists",
+"kind": "item",
+"ranks": {
+"holyShort": 4,
+"holyLong": 1,
+"shadow": 1
+},
+"source": "Warsong Gulch (Exalted Reputation)",
+"link": "https://forever.warcraftdb.com/data/item/19595",
+"holy": {
+"stats": "8 Stamina, 8 Intellect, 7 Spirit / 22 Spell Power",
+"focus": "Balanced",
+"difficulty": "Hard"
+},
+"shadow": {
+"stats": "8 Stamina, 8 Intellect, 7 Spirit / 22 Spell Damage",
+"difficulty": "Hard"
+}
+},
+{
+"name": "Earthenweave Cuffs",
+"slot": "Wrists",
+"kind": "item",
+"ranks": {
+"holyShort": 5,
+"holyLong": 4
+},
+"source": "Tailoring Craft BOE",
+"link": "https://forever.warcraftdb.com/data/item/254131",
+"holy": {
+"stats": "10 Spirit / 22 Healing Power",
+"focus": "Balanced",
+"difficulty": "Low"
+}
+},
+{
+"name": "Wyrmthalak's Shackles",
+"slot": "Wrists",
+"kind": "item",
+"ranks": {
+"holyShort": 6,
+"holyLong": 5
+},
+"source": "Bijou Quest in Lower Blackrock Spire",
+"link": "https://forever.warcraftdb.com/data/item/13958",
+"holy": {
+"stats": "15 Spirit / 20 Healing Power",
+"focus": "Balanced",
+"difficulty": "Low"
+}
+},
+{
+"name": "Verek's Loyal Wraps",
+"slot": "Wrists",
+"kind": "item",
+"ranks": {
+"holyShort": 7,
+"holyLong": 6
+},
+"source": "Blackrock Depths - Verek",
+"link": "https://forever.warcraftdb.com/data/item/276884",
+"holy": {
+"stats": "14 Spirit / 20 Healing Power",
+"focus": "Balanced",
+"difficulty": "Medium"
+}
+},
+{
+"name": "Virtuous Bracers",
+"slot": "Wrists",
+"kind": "item",
+"ranks": {
+"holyShort": 8,
+"holyLong": 2
+},
+"source": "0.5 Questline",
+"link": "https://forever.warcraftdb.com/data/item/226949",
+"holy": {
+"stats": "8 Stamina, 9 Intellect, 11 Spirit / 18 Healing Power",
+"focus": "Balanced",
+"difficulty": "Medium"
+}
+},
+{
+"name": "Enchant Bracer - Healing Power",
+"slot": "Wrists",
+"kind": "enchant",
+"ranks": {
+"holyShort:enchant": 1,
+"holyLong:enchant": 1
+},
+"source": "Enchanter",
+"link": "https://forever.warcraftdb.com/data/spell/23802",
+"holy": {
+"stats": "24 Healing Power",
+"focus": "Throughput",
+"difficulty": "Low"
+}
+},
+{
+"name": "Desert Bloom Gloves",
+"slot": "Hands",
+"kind": "item",
+"ranks": {
+"holyShort": 1,
+"holyLong": 1
+},
+"source": "Armaments of War (Silithus Raid Quest)",
+"link": "https://forever.warcraftdb.com/data/item/20717",
+"holy": {
+"stats": "5 Stamina, 5 Intellect, 5 Spirit / 51 Healing Power",
+"focus": "Balanced",
+"difficulty": "Hard"
+}
+},
+{
+"name": "Master's Gloves/Eternal Gloves of Healing",
+"slot": "Hands",
+"kind": "item",
+"ranks": {
+"holyShort": 2,
+"holyLong": 4
+},
+"source": "BOE World Drop",
+"link": "https://forever.warcraftdb.com/data/item/10251",
+"holy": {
+"stats": "46 Healing Power",
+"focus": "Throughput",
+"difficulty": "Hard"
+}
+},
+{
+"name": "Revelosh's Gloves of Healing",
+"slot": "Hands",
+"kind": "item",
+"ranks": {
+"holyShort": 3,
+"holyLong": 5
+},
+"source": "Uldaman - Revelosh",
+"link": "https://forever.warcraftdb.com/data/item/9390",
+"holy": {
+"stats": "40 Healing Power",
+"focus": "Throughput",
+"difficulty": "Hard"
+}
+},
+{
+"name": "Mooncloth Gloves",
+"slot": "Hands",
+"kind": "item",
+"ranks": {
+"holyShort": 4,
+"holyLong": 2
+},
+"source": "Tailoring Craft BOE",
+"link": "https://forever.warcraftdb.com/data/item/18409",
+"holy": {
+"stats": "9 Stamina, 16 Intellect / 33 Healing Power",
+"focus": "Mana Efficient",
+"difficulty": "Medium"
+}
+},
+{
+"name": "Hands of the Exalted Herald",
+"slot": "Hands",
+"kind": "item",
+"ranks": {
+"holyShort": 5,
+"holyLong": 3
+},
+"source": "Blackrock Depths - Princess Moira Bronzebeard",
+"link": "https://forever.warcraftdb.com/data/item/12554",
+"holy": {
+"stats": "13 Intellect, 12 Spirit / 31 Healing Power",
+"focus": "Mana Efficient",
+"difficulty": "Medium"
+}
+},
+{
+"name": "Gilded Gloves",
+"slot": "Hands",
+"kind": "item",
+"ranks": {
+"holyShort": 6,
+"holyLong": 6
+},
+"source": "Tailoring Craft BOP",
+"link": "https://forever.warcraftdb.com/data/item/254095",
+"holy": {
+"stats": "9 Stamina, 10 Intellect, 8 Spirit / 29 Healing Power",
+"focus": "Balanced",
+"difficulty": "Medium"
+}
+},
+{
+"name": "Theramore Handwraps",
+"slot": "Hands",
+"kind": "item",
+"ranks": {
+"holyShort": 7,
+"holyLong": 7
+},
+"source": "Darkspear Islands (Exalted Reputation)",
+"link": "https://forever.warcraftdb.com/data/item/271945",
+"holy": {
+"stats": "15 Stamina, 27 Intellect / 24 Healing Power",
+"focus": "Mana Efficient",
+"difficulty": "Hard"
+}
+},
+{
+"name": "Virtuous Mitts",
+"slot": "Hands",
+"kind": "item",
+"ranks": {
+"holyShort": 8,
+"holyLong": 8
+},
+"source": "0.5 Questline",
+"link": "https://forever.warcraftdb.com/data/item/226950",
+"holy": {
+"stats": "10 Stamina, 11 Intellect, 18 Spirit / 24 Healing Power",
+"focus": "Balanced",
+"difficulty": "Hard"
+}
+},
+{
+"name": "Mystic Rugged Armor Kit",
+"slot": "Hands",
+"kind": "enchant",
+"ranks": {
+"holyShort:enchant": 1,
+"holyLong:enchant": 1,
+"shadow:enchant": 1
+},
+"source": "Leatherworker",
+"link": "https://forever.warcraftdb.com/data/item/252487",
+"holy": {
+"stats": "40 Armor, 6 Spell Power",
+"focus": "Throughput",
+"difficulty": "Low"
+},
+"shadow": {
+"stats": "40 Armor / 6 Spell Power",
+"difficulty": "Low"
+}
+},
+{
+"name": "Atal'ai Gloves of Healing",
+"slot": "Hands",
+"kind": "biome",
+"ranks": {
+"holyShort:biome": 1,
+"holyLong:biome": 1
+},
+"source": "Sunken Temple - Troll Mini Bosses",
+"link": "https://forever.warcraftdb.com/data/item/10787",
+"holy": {
+"stats": "41 Healing Power, 14 Spell Damage vs Humanoids",
+"focus": "Throughput",
+"difficulty": "Hard"
+}
+},
+{
+"name": "Master's Belt/Eternal Cord of Healing",
+"slot": "Waist",
+"kind": "item",
+"ranks": {
+"holyShort": 1,
+"holyLong": 4
+},
+"source": "BOE World Drop",
+"link": "https://forever.warcraftdb.com/data/item/10255",
+"holy": {
+"stats": "44 Healing Power",
+"focus": "Throughput",
+"difficulty": "Hard"
+}
+},
+{
+"name": "Wisdom of the Timbermaw",
+"slot": "Waist",
+"kind": "item",
+"ranks": {
+"holyShort": 2,
+"holyLong": 1
+},
+"source": "Tailoring Craft BOE",
+"link": "https://forever.warcraftdb.com/data/item/19047",
+"holy": {
+"stats": "14 Intellect, 9 Spirit / 31 Healing Power",
+"focus": "Balanced",
+"difficulty": "Medium"
+}
+},
+{
+"name": "Whipvine Cord",
+"slot": "Waist",
+"kind": "item",
+"ranks": {
+"holyShort": 3,
+"holyLong": 2
+},
+"source": "Dire Maul: East - Alzzin the Wildshaper",
+"link": "https://forever.warcraftdb.com/data/item/18327",
+"holy": {
+"stats": "9 Intellect / 6 Mana Per 5 Seconds, 29 Healing Power",
+"focus": "Mana Efficient",
+"difficulty": "Medium"
+}
+},
+{
+"name": "Gilded Waistcord",
+"slot": "Waist",
+"kind": "item",
+"ranks": {
+"holyShort": 4,
+"holyLong": 3
+},
+"source": "Tailoring Craft BOP",
+"link": "https://forever.warcraftdb.com/data/item/254081",
+"holy": {
+"stats": "12 Stamina, 9 Intellect / 29 Healing Power",
+"focus": "Balanced",
+"difficulty": "Medium"
+}
+},
+{
+"name": "Penitent's Cinch",
+"slot": "Waist",
+"kind": "item",
+"ranks": {
+"holyShort": 5,
+"holyLong": 5
+},
+"source": "Pix Xizzix (100 Reals)",
+"link": "https://forever.warcraftdb.com/data/item/272394",
+"holy": {
+"stats": "14 Stamina, 24 Spirit / 23 Healing Power",
+"focus": "Mana Efficient",
+"difficulty": "Low"
+}
+},
+{
+"name": "Earthenweave Cord",
+"slot": "Waist",
+"kind": "item",
+"ranks": {
+"holyShort": 6,
+"holyLong": 6
+},
+"source": "Tailoring Craft BOE",
+"link": "https://forever.warcraftdb.com/data/item/254077",
+"holy": {
+"stats": "11 Spirit / 26 Healing Power",
+"focus": "Mana Efficient",
+"difficulty": "Low"
+}
+},
+{
+"name": "Briny Sash",
+"slot": "Waist",
+"kind": "item",
+"ranks": {
+"holyShort": 7,
+"holyLong": 7
+},
+"source": "Drowned City - Captain Dreadrise",
+"link": "https://forever.warcraftdb.com/data/item/274605",
+"holy": {
+"stats": "9 Intellect, 30 Armor / 26 Healing Power",
+"focus": "Balanced",
+"difficulty": "Low"
+}
+},
+{
+"name": "Master's Leggings/High Councilor's Pants of Healing",
+"slot": "Legs",
+"kind": "item",
+"ranks": {
+"holyShort": 1,
+"holyLong": 5
+},
+"source": "BOE World Drop",
+"link": "https://forever.warcraftdb.com/data/item/10252",
+"holy": {
+"stats": "62 Healing Power",
+"focus": "Throughput",
+"difficulty": "Hard"
+}
+},
+{
+"name": "Padre's Trousers",
+"slot": "Legs",
+"kind": "item",
+"ranks": {
+"holyShort": 2,
+"holyLong": 1
+},
+"source": "Dire Maul: West - Illyanna Ravenoak",
+"link": "https://forever.warcraftdb.com/data/item/18386",
+"holy": {
+"stats": "20 Intellect / 7 Mana Per 5 Seconds, 37 Healing Power",
+"focus": "Mana Efficient",
+"difficulty": "Medium"
+}
+},
+{
+"name": "Senior Designer's Pantaloons",
+"slot": "Legs",
+"kind": "item",
+"ranks": {
+"holyShort": 3,
+"holyLong": 2
+},
+"source": "Blackrock Depths - Fineous Darkvire",
+"link": "https://forever.warcraftdb.com/data/item/11841",
+"holy": {
+"stats": "8 Stamina, 7 Intellect, 18 Spirit / 37 Healing Power",
+"focus": "Balanced",
+"difficulty": "Medium"
+}
+},
+{
+"name": "Virtuous Skirt",
+"slot": "Legs",
+"kind": "item",
+"ranks": {
+"holyShort": 4,
+"holyLong": 3
+},
+"source": "0.5 Questline",
+"link": "https://forever.warcraftdb.com/data/item/226946",
+"holy": {
+"stats": "15 Stamina, 16 Intellect, 18 Spirit / 31 Healing Power",
+"focus": "Balanced",
+"difficulty": "Hard"
+}
+},
+{
+"name": "Mooncloth Leggings",
+"slot": "Legs",
+"kind": "item",
+"ranks": {
+"holyShort": 5,
+"holyLong": 4
+},
+"source": "Tailoring Craft BOE",
+"link": "https://forever.warcraftdb.com/data/item/14137",
+"holy": {
+"stats": "12 Stamina, 21 Spirit / 31 Healing Power",
+"focus": "Mana Efficient",
+"difficulty": "Medium"
+}
+},
+{
+"name": "Outrider's Silk Leggings / Sentinel's Silk Leggings",
+"slot": "Legs",
+"kind": "item",
+"ranks": {
+"holyShort": 6,
+"holyLong": 6
+},
+"source": "Warsong Gulch (Exalted Reputation)",
+"link": "https://forever.warcraftdb.com/data/item/22747",
+"holy": {
+"stats": "23 Stamina, 19 Intellect, 10 Spirit, 100 Armor / 28 Spell Damage",
+"focus": "Balanced",
+"difficulty": "Hard"
+}
+},
+{
+"name": "Arcanum of Focus",
+"slot": "Legs",
+"kind": "enchant",
+"ranks": {
+"holyShort:enchant": 1,
+"holyLong:enchant": 1,
+"shadow:enchant": 1
+},
+"source": "Libram from Dire Maul",
+"link": "https://forever.warcraftdb.com/data/item/18330",
+"holy": {
+"stats": "8 Spell Power",
+"focus": "Throughput",
+"difficulty": "Low",
+"requirements": "Elven Legends"
+},
+"shadow": {
+"stats": "8 Spell Power",
+"difficulty": "Low",
+"requirements": "Elven Legends"
+}
+},
+{
+"name": "Master's Boots/Eternal Boots of Healing",
+"slot": "Feet",
+"kind": "item",
+"ranks": {
+"holyShort": 1,
+"holyLong": 5
+},
+"source": "BOE World Drop",
+"link": "https://forever.warcraftdb.com/data/item/10247",
+"holy": {
+"stats": "46 Healing Power",
+"focus": "Throughput",
+"difficulty": "Hard"
+}
+},
+{
+"name": "Swarmtender's Footpads",
+"slot": "Feet",
+"kind": "item",
+"ranks": {
+"holyShort": 2,
+"holyLong": 4
+},
+"source": "Tailoring Craft BOE",
+"link": "https://forever.warcraftdb.com/data/item/275609",
+"holy": {
+"stats": "10 Stamina, 4 Nature Resistance / 43 Healing Power",
+"focus": "Throughput",
+"difficulty": "Hard",
+"notes": "Tailor needs Honored with Cenarion Circle."
+}
+},
+{
+"name": "Premier Mooncloth Boots",
+"slot": "Feet",
+"kind": "item",
+"ranks": {
+"holyShort": 3,
+"holyLong": 1
+},
+"source": "PVP Gear (Honor + Marks)",
+"link": "https://forever.warcraftdb.com/data/item/273443",
+"holy": {
+"stats": "19 Stamina, 10 Intellect, 10 Spirit / 15 Healing Power",
+"focus": "Balanced",
+"difficulty": "Medium",
+"notes": "These are only competitive if you pair them with another piece for the 2 Set Bonus (+44 Healing Power) from the PVP set. It is recommended to pair these with the matching Shoulders."
+}
+},
+{
+"name": "Gilded Sandals",
+"slot": "Feet",
+"kind": "item",
+"ranks": {
+"holyShort": 4,
+"holyLong": 2
+},
+"source": "Tailoring Craft BOP",
+"link": "https://forever.warcraftdb.com/data/item/254107",
+"holy": {
+"stats": "13 Stamina, 9 Intellect / 31 Healing Power",
+"focus": "Balanced",
+"difficulty": "Medium"
+}
+},
+{
+"name": "Ogreseer Tower Boots",
+"slot": "Feet",
+"kind": "item",
+"ranks": {
+"holyShort": 5,
+"holyLong": 3
+},
+"source": "Lower Blackrock Spire - Spirestone Lord Magus (Rare)",
+"link": "https://forever.warcraftdb.com/data/item/13282",
+"holy": {
+"stats": "13 Intellect, 13 Spirit / 26 Healing Power",
+"focus": "Mana Efficient",
+"difficulty": "Medium"
+}
+},
+{
+"name": "Boots of the Full Moon",
+"slot": "Feet",
+"kind": "item",
+"ranks": {
+"holyShort": 6,
+"holyLong": 6
+},
+"source": "Dire Maul: North - Captain Kromcrush",
+"link": "https://forever.warcraftdb.com/data/item/18507",
+"holy": {
+"stats": "12 Stamina, 12 Intellect, 11 Spirit / 26 Healing Power",
+"focus": "Balanced",
+"difficulty": "Medium",
+"notes": "Can't do on a Tribute Run."
+}
+},
+{
+"name": "Mooncloth Boots",
+"slot": "Feet",
+"kind": "item",
+"ranks": {
+"holyShort": 7,
+"holyLong": 7
+},
+"source": "Tailoring Craft BOE",
+"link": "https://forever.warcraftdb.com/data/item/15802",
+"holy": {
+"stats": "14 Intellect, 13 Spirit / 24 Healing Power",
+"focus": "Mana Efficient",
+"difficulty": "Medium"
+}
+},
+{
+"name": "Mystic Rugged Armor Kit",
+"slot": "Feet",
+"kind": "enchant",
+"ranks": {
+"holyShort:enchant": 1,
+"holyLong:enchant": 1,
+"shadow:enchant": 1
+},
+"source": "Leatherworker",
+"link": "https://forever.warcraftdb.com/data/item/252487",
+"holy": {
+"stats": "Throughput / 40 Armor, 6 Spell Power",
+"difficulty": "Low"
+},
+"shadow": {
+"stats": "40 Armor / 6 Spell Power",
+"difficulty": "Low"
+}
+},
+{
+"name": "Enchant Boots - Speed",
+"slot": "Feet",
+"kind": "enchant",
+"ranks": {
+"holyShort:enchant": 2,
+"holyLong:enchant": 2,
+"shadow:enchant": 2
+},
+"source": "Enchanter",
+"link": "https://forever.warcraftdb.com/data/spell/1328948",
+"holy": {
+"stats": "Balanced / 8% Movement Speed",
+"difficulty": "Low"
+},
+"shadow": {
+"stats": "8% Movement Speed",
+"difficulty": "Low"
+}
+},
+{
+"name": "Fordring's Seal",
+"slot": "Rings",
+"kind": "item",
+"ranks": {
+"holyShort": 1,
+"holyLong": 1
+},
+"source": "In Dreams (Tirion Fordring Questline)",
+"link": "https://forever.warcraftdb.com/data/item/16058",
+"holy": {
+"stats": "5 Stamina, 6 Intellect / 37 Healing Power",
+"focus": "Balanced",
+"difficulty": "Low"
+}
+},
+{
+"name": "Emperor's Seal of Healing",
+"slot": "Rings",
+"kind": "item",
+"ranks": {
+"holyShort": 2,
+"holyLong": 4
+},
+"source": "Blackrock Depths - Emperor Dagran Thaurissan",
+"link": "https://forever.warcraftdb.com/data/item/11934",
+"holy": {
+"stats": "6 Arcane Resistance, 6 Frost Resistance / 37 Healing Power",
+"focus": "Throughput",
+"difficulty": "Hard"
+}
+},
+{
+"name": "Band of Mending",
+"slot": "Rings",
+"kind": "item",
+"ranks": {
+"holyShort": 3,
+"holyLong": 2
+},
+"source": "Stratholme Live - Balnazzar",
+"link": "https://forever.warcraftdb.com/data/item/22334",
+"holy": {
+"stats": "7 Stamina, 7 Intellect, 6 Spirit / 31 Healing Power",
+"focus": "Balanced",
+"difficulty": "Medium"
+}
+},
+{
+"name": "Blessed Band of Light",
+"slot": "Rings",
+"kind": "item",
+"ranks": {
+"holyShort": 4,
+"holyLong": 3
+},
+"source": "Pix Xizzix (75 Reals)",
+"link": "https://forever.warcraftdb.com/data/item/272407",
+"holy": {
+"stats": "10 Stamina, 8 Spirit / 31 Healing Power",
+"focus": "Balanced",
+"difficulty": "Low"
+}
+},
+{
+"name": "Runed Ring of Healing",
+"slot": "Rings",
+"kind": "item",
+"ranks": {
+"holyShort": 5,
+"holyLong": 6
+},
+"source": "Zul'Farrak - Trash Mobs",
+"link": "https://forever.warcraftdb.com/data/item/862",
+"holy": {
+"stats": "33 Healing Power",
+"focus": "Throughput",
+"difficulty": "Hard"
+}
+},
+{
+"name": "Rosewine Circle",
+"slot": "Rings",
+"kind": "item",
+"ranks": {
+"holyShort": 6,
+"holyLong": 5
+},
+"source": "Lower Blackrock Spire - Urok Doomhowl",
+"link": "https://forever.warcraftdb.com/data/item/13178",
+"holy": {
+"stats": "6 Mana Per 5 Seconds, 24 Healing Power",
+"focus": "Mana Efficient",
+"difficulty": "Medium"
+}
+},
+{
+"name": "Serenity Field",
+"slot": "Trinkets",
+"kind": "item",
+"ranks": {
+"holyShort": 1,
+"holyLong": 1
+},
+"source": "Pix Xizzix (125 Reals)",
+"link": "https://forever.warcraftdb.com/data/item/272439",
+"holy": {
+"stats": "21 Healing Power, Use: Increase Spirit by 72 for 15 seconds. (6 Min Cooldown)",
+"focus": "Balanced",
+"difficulty": "Low"
+}
+},
+{
+"name": "Dormant Heart of the Mountain",
+"slot": "Trinkets",
+"kind": "item",
+"ranks": {
+"holyShort": 2,
+"holyLong": 3
+},
+"source": "Enchanting BOP Craft",
+"link": "https://forever.warcraftdb.com/data/item/249473",
+"holy": {
+"stats": "7 Fire Resistance, 7 Nature Resistance, 7 Frost Resistance, 7 Shadow Resistance / Your casts of Greater Heal increase your Healing Power by 40 for 15 seconds.",
+"focus": "Throughput",
+"difficulty": "Medium"
+}
+},
+{
+"name": "Burst of Knowledge",
+"slot": "Trinkets",
+"kind": "item",
+"ranks": {
+"holyShort": 3,
+"holyLong": 2
+},
+"source": "Blackrock Depths - Ambassador Flamelash",
+"link": "https://forever.warcraftdb.com/data/item/11832",
+"holy": {
+"stats": "8 Mana Per 5 Seconds, Use: Reduces the Mana Cost of all spells by 150 for 10 secs. (6 Minute Cooldown)",
+"focus": "Mana Efficient",
+"difficulty": "Medium"
+}
+},
+{
+"name": "Mindtap Talisman",
+"slot": "Trinkets",
+"kind": "item",
+"ranks": {
+"holyShort": 4,
+"holyLong": 4
+},
+"source": "Dire Maul: West - Magister Kalendris",
+"link": "https://forever.warcraftdb.com/data/item/18371",
+"holy": {
+"stats": "6 Mana Per 5 Seconds, Use: Restore 1250 Mana over 10 seconds, but reduce Intellect by 60 for 2 minutes. (7 Min Cooldown)",
+"focus": "Mana Efficient",
+"difficulty": "Medium"
+}
+},
+{
+"name": "Darkmoon Card: Blue Dragon",
+"slot": "Trinkets",
+"kind": "item",
+"ranks": {
+"holyShort": 5,
+"holyLong": 5
+},
+"source": "Darkmoon Deck: Beast",
+"link": "https://forever.warcraftdb.com/data/item/19288",
+"holy": {
+"stats": "3% Chance on Successful Spellcast to increase your Spirit by 150 for 15 seconds.",
+"focus": "Mana Efficient",
+"difficulty": "Hard",
+"notes": "3% Proc Chance  Darkmoon Deck turn in quest is either bugged or not intended to be accessible at this time."
+}
+},
+{
+"name": "Royal Seal of Eldre'Thalas",
+"slot": "Trinkets",
+"kind": "biome",
+"ranks": {
+"holyShort:biome": 1,
+"holyLong:biome": 1
+},
+"source": "Priest Dire Maul Class Book Quest",
+"link": "https://forever.warcraftdb.com/data/item/18469",
+"holy": {
+"stats": "15 Nature Resistance / 21 Healing Power, 16 Spirit in Cavernous or Underground Areas.",
+"focus": "Throughput",
+"difficulty": "Medium"
+}
+},
+{
+"name": "Briarwood Reed",
+"slot": "Trinkets",
+"kind": "biome",
+"ranks": {
+"holyShort:biome": 2,
+"holyLong:biome": 2,
+"shadow:biome": 1
+},
+"source": "Upper Blackrock Spire - Jed Runewatcher",
+"link": "https://forever.warcraftdb.com/data/item/12930",
+"holy": {
+"stats": "15 Spell Power (Doubled in Marshes and Swamps)",
+"focus": "Throughput",
+"difficulty": "Medium"
+},
+"shadow": {
+"stats": "15 Spell Damage (Doubled in Marshes/Swamps)",
+"difficulty": "Medium"
+}
+},
+{
+"name": "Second Wind",
+"slot": "Trinkets",
+"kind": "biome",
+"ranks": {
+"holyShort:biome": 3,
+"holyLong:biome": 3
+},
+"source": "Golem Lord Argelmach",
+"link": "https://forever.warcraftdb.com/data/item/11819",
+"holy": {
+"stats": "15 Healing Power, Use: Restores 63 mana every 1 second for 10 seconds. (Doubled in Mountain Areas) (15 Min Cooldown)",
+"focus": "Mana Efficient",
+"difficulty": "Medium"
+}
+},
+{
+"name": "Glowing Brightwood Staff",
+"slot": "Two-Handed Weapons",
+"kind": "item",
+"ranks": {
+"holyShort": 1,
+"holyLong": 1
+},
+"source": "BOE World Epic",
+"link": "https://forever.warcraftdb.com/data/item/812",
+"holy": {
+"stats": "15 Stamina, 29 Intellect, 9 Spirit, 15 Nature Resistance / 150 Healing Power",
+"focus": "Balanced",
+"difficulty": "Hard",
+"notes": "Staves are only better with Mighty Healing Power (and significantly so)."
+}
+},
+{
+"name": "Staff of Metanoia",
+"slot": "Two-Handed Weapons",
+"kind": "item",
+"ranks": {
+"holyShort": 2,
+"holyLong": 2
+},
+"source": "Scholomance - Jandice Barov",
+"link": "https://forever.warcraftdb.com/data/item/22394",
+"holy": {
+"stats": "15 Stamina, 15 Intellect, 22 Spirit / 135 Healing Power",
+"focus": "Balanced",
+"difficulty": "Medium",
+"notes": "Staves are only better with Mighty Healing Power (and significantly so)."
+}
+},
+{
+"name": "Redemption",
+"slot": "Two-Handed Weapons",
+"kind": "item",
+"ranks": {
+"holyShort": 3,
+"holyLong": 3
+},
+"source": "Stratholme Live - Cannon Master Willey",
+"link": "https://forever.warcraftdb.com/data/item/22406",
+"holy": {
+"stats": "12 Spirit / 12 Mana Per 5 Seconds, 131 Healing Power",
+"focus": "Mana Efficient",
+"difficulty": "Medium",
+"notes": "Staves are only better with Mighty Healing Power (and significantly so)."
+}
+},
+{
+"name": "Quel'dorai Channeling Rod",
+"slot": "Two-Handed Weapons",
+"kind": "item",
+"ranks": {
+"holyShort": 4,
+"holyLong": 5
+},
+"source": "Dire Maul: East - Lethtendris",
+"link": "https://forever.warcraftdb.com/data/item/18311",
+"holy": {
+"stats": "8 Stamina, 18 Intellect, 8 Spirit / 8 Mana Per 5 Seconds, 124 Healing Power",
+"focus": "Mana Efficient",
+"difficulty": "Medium",
+"notes": "Staves are only better with Mighty Healing Power (and significantly so)."
+}
+},
+{
+"name": "Guiding Stave of Wisdom",
+"slot": "Two-Handed Weapons",
+"kind": "item",
+"ranks": {
+"holyShort": 5,
+"holyLong": 4
+},
+"source": "Blackrock Depths - Emperor Dagran Thaurissan",
+"link": "https://forever.warcraftdb.com/data/item/11932",
+"holy": {
+"stats": "11 Stamina, 10 Spirit, 20 Frost Resistance / 6 Mana Per 5 Seconds, 127 Healing Power",
+"focus": "Mana Efficient",
+"difficulty": "Medium",
+"notes": "Staves are only better with Mighty Healing Power (and significantly so)."
+}
+},
+{
+"name": "Resurgence Rod",
+"slot": "Two-Handed Weapons",
+"kind": "item",
+"ranks": {
+"holyShort": 6,
+"holyLong": 6
+},
+"source": "Maraudon Princess Quest",
+"link": "https://forever.warcraftdb.com/data/item/17743",
+"holy": {
+"stats": "11 Mana Per 5 Seconds, 11 Health Per 5 Seconds, 112 Healing Power",
+"focus": "Mana Efficient",
+"difficulty": "Low",
+"notes": "Staves are only better with Mighty Healing Power (and significantly so)."
+}
+},
+{
+"name": "Enchant 2H Weapon - Mighty Healing Power",
+"slot": "Two-Handed Weapons",
+"kind": "enchant",
+"ranks": {
+"holyShort:enchant": 1,
+"holyLong:enchant": 1
+},
+"source": "Enchanter",
+"link": "https://forever.warcraftdb.com/data/spell/1248636",
+"holy": {
+"stats": "100 Healing Power",
+"focus": "Throughput",
+"difficulty": "Hard"
+}
+},
+{
+"name": "Argent Crusader",
+"slot": "Two-Handed Weapons",
+"kind": "biome",
+"ranks": {
+"holyShort:biome": 1,
+"holyLong:biome": 1
+},
+"source": "The Archivist Quest Chain",
+"link": "https://forever.warcraftdb.com/data/item/13249",
+"holy": {
+"stats": "6 Stamina, 30 Intellect, 10 Spirit / 135 Healing Power, 11 Spell Power vs Undead",
+"focus": "Balanced",
+"difficulty": "Low"
+}
+},
+{
+"name": "Gift of the Elven Magi",
+"slot": "One-Handed Weapons",
+"kind": "item",
+"ranks": {
+"holyShort": 1,
+"holyLong": 1
+},
+"source": "Stratholme Live - Balnazzar",
+"link": "https://forever.warcraftdb.com/data/item/13360",
+"holy": {
+"stats": "6 Stamina, 10 Intellect, 7 Spirit / 135 Healing Power",
+"focus": "Balanced",
+"difficulty": "Medium",
+"notes": "One Handers are only better if Insight is necessary."
+}
+},
+{
+"name": "Hammer of Revitalization",
+"slot": "One-Handed Weapons",
+"kind": "item",
+"ranks": {
+"holyShort": 2,
+"holyLong": 2
+},
+"source": "Dire Maul: West - Isalien",
+"link": "https://forever.warcraftdb.com/data/item/22315",
+"holy": {
+"stats": "5 Stamina / 5 Mana Per 5 Seconds, 131 Healing Power",
+"focus": "Mana Efficient",
+"difficulty": "Medium",
+"notes": "One Handers are only better if Insight is necessary."
+}
+},
+{
+"name": "Masterwork Crimson Hammer",
+"slot": "One-Handed Weapons",
+"kind": "item",
+"ranks": {
+"holyShort": 3,
+"holyLong": 3
+},
+"source": "Stratholme Live - Cannon Hammersmith",
+"link": "https://forever.warcraftdb.com/data/item/276404",
+"holy": {
+"stats": "10 Stamina, 10 Spirit / 127 Healing Power",
+"focus": "Balanced",
+"difficulty": "Medium",
+"notes": "One Handers are only better if Insight is necessary."
+}
+},
+{
+"name": "Dire Nail of the Prophet",
+"slot": "One-Handed Weapons",
+"kind": "item",
+"ranks": {
+"holyShort": 4,
+"holyLong": 4
+},
+"source": "Sunken Temple - Shade of Eranikus",
+"link": "https://forever.warcraftdb.com/data/item/10828",
+"holy": {
+"stats": "9 Intellect, 6 Spirit, 5 Shadow Resistance / 125 Healing Power",
+"focus": "Balanced",
+"difficulty": "Hard",
+"notes": "One Handers are only better if Insight is necessary."
+}
+},
+{
+"name": "Lorespinner",
+"slot": "One-Handed Weapons",
+"kind": "item",
+"ranks": {
+"holyShort": 5,
+"holyLong": 5
+},
+"source": "Lethtendris's Web Quest (Dire Maul: East)",
+"link": "https://forever.warcraftdb.com/data/item/18491",
+"holy": {
+"stats": "5 Stamina, 6 Intellect, 5 Spirit / 3 Mana Per 5 Seconds, 124 Healing Power",
+"focus": "Mana Efficient",
+"difficulty": "Low",
+"notes": "One Handers are only better if Insight is necessary."
+}
+},
+{
+"name": "The Hammer of Grace",
+"slot": "One-Handed Weapons",
+"kind": "item",
+"ranks": {
+"holyShort": 6,
+"holyLong": 6
+},
+"source": "Blackrock Depths - Dark Coffer / The Seven",
+"link": "https://forever.warcraftdb.com/data/item/11923",
+"holy": {
+"stats": "124 Healing Power, Dying heals all party members within 40 yards for 1082 to 1270.",
+"focus": "Throughput",
+"difficulty": "Medium",
+"notes": "One Handers are only better if Insight is necessary."
+}
+},
+{
+"name": "Enchant Weapon - Insight",
+"slot": "One-Handed Weapons",
+"kind": "enchant",
+"ranks": {
+"holyShort:enchant": 1,
+"holyLong:enchant": 1,
+"shadow:enchant": 2
+},
+"source": "Enchanter",
+"link": "https://forever.warcraftdb.com/data/spell/1248757",
+"holy": {
+"stats": "Chance to gain 100% extra Spirit for 10 seconds on cast of a spell.",
+"focus": "Mana Efficient",
+"difficulty": "Low"
+},
+"shadow": {
+"stats": "Chance to gain 100% spirit for 10 seconds on a spell cast.",
+"difficulty": "Low"
+}
+},
+{
+"name": "Lei of the Lifegiver",
+"slot": "Off-Hands",
+"kind": "item",
+"ranks": {
+"holyShort": 1,
+"holyLong": 1
+},
+"source": "Alterac Valley (Exalted Reputation)",
+"link": "https://forever.warcraftdb.com/data/item/19312",
+"holy": {
+"stats": "11 Stamina / 5 Mana Per 5 Seconds, 37 Healing Power",
+"focus": "Mana Efficient",
+"difficulty": "Hard"
+}
+},
+{
+"name": "Master's Rod/Eternal Rod of Healing",
+"slot": "Off-Hands",
+"kind": "item",
+"ranks": {
+"holyShort": 2,
+"holyLong": 4
+},
+"source": "BOE World Drop",
+"link": "https://forever.warcraftdb.com/data/item/15942",
+"holy": {
+"stats": "35 Healing Power",
+"focus": "Throughput",
+"difficulty": "Hard"
+}
+},
+{
+"name": "Tome of Divine Right",
+"slot": "Off-Hands",
+"kind": "item",
+"ranks": {
+"holyShort": 3,
+"holyLong": 2
+},
+"source": "Lower Blackrock Spire - Mor Greyhoof (0.5 Boss)",
+"link": "https://forever.warcraftdb.com/data/item/22319",
+"holy": {
+"stats": "6 Stamina, 6 Intellect / 4 Mana Per 5 Seconds, 26 Healing Power",
+"focus": "Mana Efficient",
+"difficulty": "Hard"
+}
+},
+{
+"name": "Brightly Glowing Stone",
+"slot": "Off-Hands",
+"kind": "item",
+"ranks": {
+"holyShort": 4,
+"holyLong": 5
+},
+"source": "Dire Maul: North - King Gordok",
+"link": "https://forever.warcraftdb.com/data/item/18523",
+"holy": {
+"stats": "14 Stamina / 29 Healing Power",
+"focus": "Throughput",
+"difficulty": "Medium"
+}
+},
+{
+"name": "Therazane's Touch",
+"slot": "Off-Hands",
+"kind": "item",
+"ranks": {
+"holyShort": 5,
+"holyLong": 6,
+"shadow": 2
+},
+"source": "Alterac Valley (Exalted Reputation)",
+"link": "https://forever.warcraftdb.com/data/item/19315",
+"holy": {
+"stats": "29 Spell Damage",
+"focus": "Throughput",
+"difficulty": "Hard"
+},
+"shadow": {
+"stats": "29 Spell Damage",
+"difficulty": "Hard"
+}
+},
+{
+"name": "Penelope's Rose",
+"slot": "Off-Hands",
+"kind": "item",
+"ranks": {
+"holyShort": 6,
+"holyLong": 3
+},
+"source": "Kirtonos the Herald Quest Chain",
+"link": "https://forever.warcraftdb.com/data/item/15805",
+"holy": {
+"stats": "11 Intellect, 10 Spirit / 22 Healing Power",
+"focus": "Balanced",
+"difficulty": "Low"
+}
+},
+{
+"name": "Enchant Off-Hand - Wisdom",
+"slot": "Off-Hands",
+"kind": "enchant",
+"ranks": {
+"holyShort:enchant": 1,
+"holyLong:enchant": 1,
+"shadow:enchant": 1
+},
+"source": "Enchanter",
+"link": "https://forever.warcraftdb.com/data/spell/1219579",
+"holy": {
+"stats": "6 Intellect, 5 Spirit",
+"focus": "Balanced",
+"difficulty": "Low"
+},
+"shadow": {
+"stats": "6 Intellect, 5 Spirit",
+"difficulty": "Low"
+}
+},
+{
+"name": "Drakestone of Healing",
+"slot": "Off-Hands",
+"kind": "biome",
+"ranks": {
+"holyShort:biome": 1,
+"holyLong:biome": 1
+},
+"source": "Sunken Temple - Dragon Mini Bosses",
+"link": "https://forever.warcraftdb.com/data/item/10796",
+"holy": {
+"stats": "32 Healing Power, 11 Spell Damage vs Dragonkin",
+"focus": "Throughput",
+"difficulty": "Hard"
+}
+},
+{
+"name": "Lunar Wand of Healing",
+"slot": "Wands",
+"kind": "item",
+"ranks": {
+"holyShort": 1,
+"holyLong": 6
+},
+"source": "BOE World Drop",
+"link": "https://forever.warcraftdb.com/data/item/15283",
+"holy": {
+"stats": "20 Healing Power",
+"focus": "Throughput",
+"difficulty": "Hard"
+}
+},
+{
+"name": "Bonecreeper Stylus",
+"slot": "Wands",
+"kind": "item",
+"ranks": {
+"holyShort": 2,
+"holyLong": 2,
+"shadow": 3
+},
+"source": "Scholomance - Darkmaster Gandling",
+"link": "https://forever.warcraftdb.com/data/item/13938",
+"holy": {
+"stats": "5 Intellect / 11 Spell Damage",
+"focus": "Balanced",
+"difficulty": "Medium"
+},
+"shadow": {
+"stats": "5 Intellect / 11 Spell Damage",
+"difficulty": "Medium"
+}
+},
+{
+"name": "Wand of Eternal Light",
+"slot": "Wands",
+"kind": "item",
+"ranks": {
+"holyShort": 3,
+"holyLong": 1
+},
+"source": "Blackrock Depths - Dark Coffer (Secret Safe)",
+"link": "https://forever.warcraftdb.com/data/item/22254",
+"holy": {
+"stats": "6 Intellect / 2 Mana Per 5 Seconds, 9 Healing Power",
+"focus": "Mana Efficient",
+"difficulty": "Medium"
+}
+},
+{
+"name": "Oblivion's Touch",
+"slot": "Wands",
+"kind": "item",
+"ranks": {
+"holyShort": 4,
+"holyLong": 3
+},
+"source": "Scholomance - Death Knight Darkreaver (Paladin Epic Mount Boss)",
+"link": "https://forever.warcraftdb.com/data/item/18761",
+"holy": {
+"stats": "7 Intellect / 9 Spell Damage",
+"focus": "Balanced",
+"difficulty": "Hard"
+}
+},
+{
+"name": "Brilliant Wand",
+"slot": "Wands",
+"kind": "item",
+"ranks": {
+"holyShort": 5,
+"holyLong": 4
+},
+"source": "Enchanting BOP Craft",
+"link": "https://forever.warcraftdb.com/data/item/249385",
+"holy": {
+"stats": "7 Intellect / 9 Spell Damage",
+"focus": "Balanced",
+"difficulty": "Medium"
+}
+},
+{
+"name": "Ritssyn's Wand of Bad Mojo",
+"slot": "Wands",
+"kind": "item",
+"ranks": {
+"holyShort": 6,
+"holyLong": 5,
+"shadow": 4
+},
+"source": "Stratholme UD - Baron Rivendare",
+"link": "https://forever.warcraftdb.com/data/item/22408",
+"holy": {
+"stats": "5 Stamina / 11 Spell Damage",
+"focus": "Balanced",
+"difficulty": "Medium"
+},
+"shadow": {
+"stats": "5 Stamina / 11 Spell Damage",
+"difficulty": "Medium"
+}
+},
+{
+"name": "Spellweaver's Turban",
+"slot": "Head",
+"kind": "item",
+"ranks": {
+"shadow": 1
+},
+"source": "Upper Blackrock Spire - General Drakkisath",
+"link": null,
+"shadow": {
+"stats": "13 Spirit / 1% Hit Chance, 33 Spell Power",
+"difficulty": "Medium"
+}
+},
+{
+"name": "Virtuous Cowl",
+"slot": "Head",
+"kind": "item",
+"ranks": {
+"shadow": 2
+},
+"source": "0.5 Questline",
+"link": null,
+"shadow": {
+"stats": "15 Stamina, 18 Intellect, 12 Spirit / 1% Crit Chance, 26 Spell Power",
+"difficulty": "Hard"
+}
+},
+{
+"name": "Eternal Crown/Master's Hat of Shadow Wrath",
+"slot": "Head",
+"kind": "item",
+"ranks": {
+"shadow": 3
+},
+"source": "Open World BOE Drop",
+"link": null,
+"shadow": {
+"stats": "40 Shadow Power",
+"difficulty": "Hard"
+}
+},
+{
+"name": "Green Lens of Shadow Wrath",
+"slot": "Head",
+"kind": "item",
+"ranks": {
+"shadow": 4
+},
+"source": "Engineering Craft BOE",
+"link": null,
+"shadow": {
+"stats": "10 Stamina / 34 Shadow Power",
+"difficulty": "Hard",
+"requirements": "245 Engineering"
+}
+},
+{
+"name": "Crimson Felt Hat",
+"slot": "Head",
+"kind": "item",
+"ranks": {
+"shadow": 5
+},
+"source": "Stratholme UD - Magistrate Barthilas",
+"link": null,
+"shadow": {
+"stats": "8 Stamina, 10 Intellect, 10 Spirit / 30 Spell Power",
+"difficulty": "Medium"
+}
+},
+{
+"name": "Felcloth Hood",
+"slot": "Head",
+"kind": "item",
+"ranks": {
+"shadow": 6
+},
+"source": "Tailoring Craft BOE",
+"link": null,
+"shadow": {
+"stats": "10 Intellect / 30 Shadow Power",
+"difficulty": "Low"
+}
+},
+{
+"name": "Brewmancer Nightcap",
+"slot": "Head",
+"kind": "item",
+"ranks": {
+"shadow": 7
+},
+"source": "Blackrock Depths - Plugger Spazzring",
+"link": null,
+"shadow": {
+"stats": "12 Stamina, 8 Intellect / 29 Shadow Power",
+"difficulty": "Medium"
+}
+},
+{
+"name": "Nacreous Shell Necklace",
+"slot": "Neck",
+"kind": "item",
+"ranks": {
+"shadow": 1
+},
+"source": "Stratholme Live - Cannon Master Willey",
+"link": null,
+"shadow": {
+"stats": "7 Stamina, 8 Intellect / 1% Hit Chance, 9 Spell Power",
+"difficulty": "Medium"
+}
+},
+{
+"name": "Dark Advisor's Pendant",
+"slot": "Neck",
+"kind": "item",
+"ranks": {
+"shadow": 3
+},
+"source": "Scholomance - Vectus",
+"link": null,
+"shadow": {
+"stats": "9 Stamina, 8 Intellect / 20 Shadow Power",
+"difficulty": "Medium"
+}
+},
+{
+"name": "Emberfury Talisman",
+"slot": "Neck",
+"kind": "item",
+"ranks": {
+"shadow": 4
+},
+"source": "Upper Blackrock Spire - Pyroguard Emberseer",
+"link": null,
+"shadow": {
+"stats": "8 Stamina, 7 Fire Resistance / 1% Crit Strike Chance, 6 Spell Power",
+"difficulty": "Medium"
+}
+},
+{
+"name": "Beads of Ogre Mojo",
+"slot": "Neck",
+"kind": "item",
+"ranks": {
+"shadow": 5
+},
+"source": "0.5 Questline",
+"link": null,
+"shadow": {
+"stats": "7 Stamina, 12 Intellect / 13 Spell Power",
+"difficulty": "Hard"
+}
+},
+{
+"name": "Enchant Necklace - Spell Power",
+"slot": "Neck",
+"kind": "enchant",
+"ranks": {
+"shadow:enchant": 1
+},
+"source": "Crate Society - Friendly Enchantment",
+"link": null,
+"shadow": {
+"stats": "6 Spell Power",
+"difficulty": "Medium"
+}
+},
+{
+"name": "Demon Worshipper's Necklace",
+"slot": "Neck",
+"kind": "biome",
+"ranks": {
+"shadow:biome": 1
+},
+"source": "Blackmaw Hold - Trash Mobs",
+"link": null,
+"shadow": {
+"stats": "13 Intellect / 11 Spell Power (11 Bonus to Demons)",
+"difficulty": "Medium"
+}
+},
+{
+"name": "Virtuous Epaulets",
+"slot": "Shoulders",
+"kind": "item",
+"ranks": {
+"shadow": 1
+},
+"source": "0.5 Questline",
+"link": null,
+"shadow": {
+"stats": "11 Stamina, 12 Intellect / 1% Hit Chance, 19 Spell Power",
+"difficulty": "Hard"
+}
+},
+{
+"name": "Mantle of the Timbermaw",
+"slot": "Shoulders",
+"kind": "item",
+"ranks": {
+"shadow": 2
+},
+"source": "BOE Tailoring Craft",
+"link": null,
+"shadow": {
+"stats": "13 Intellect / 1% Crit Strike Chance, 17 Spell Damage",
+"difficulty": "Hard"
+}
+},
+{
+"name": "Master's Mantle/Eternal Spaulders of Shadow Wrath",
+"slot": "Shoulders",
+"kind": "item",
+"ranks": {
+"shadow": 3
+},
+"source": "Open World BOE Drop",
+"link": null,
+"shadow": {
+"stats": "30 Shadow Power",
+"difficulty": "Hard"
+}
+},
+{
+"name": "Felcloth Shoulders",
+"slot": "Shoulders",
+"kind": "item",
+"ranks": {
+"shadow": 4
+},
+"source": "BOE Tailoring Craft",
+"link": null,
+"shadow": {
+"stats": "5 Spirit / 26 Shadow Power",
+"difficulty": "Low"
+}
+},
+{
+"name": "Burial Shawl",
+"slot": "Shoulders",
+"kind": "item",
+"ranks": {
+"shadow": 6
+},
+"source": "Scholomance - 6 Mini Bosses",
+"link": null,
+"shadow": {
+"stats": "4 Stamina, 16 Intellect / 20 Spell Power",
+"difficulty": "Medium"
+}
+},
+{
+"name": "Arcanoweave Cloak",
+"slot": "Cloak",
+"kind": "item",
+"ranks": {
+"shadow": 1
+},
+"source": "Pix Xizzix (75 Reals)",
+"link": null,
+"shadow": {
+"stats": "8 Intellect / 1% Hit Chance, 16 Spell Power",
+"difficulty": "Low"
+}
+},
+{
+"name": "Archivist's Cape of Shadow Wrath",
+"slot": "Cloak",
+"kind": "item",
+"ranks": {
+"shadow": 2
+},
+"source": "Stratholme Live - Archivist Galford",
+"link": null,
+"shadow": {
+"stats": "4 Mana per 5 Seconds, 21 Shadow Power",
+"difficulty": "Hard"
+}
+},
+{
+"name": "Master's Cloak/Masterwork Cape of Shadow Wrath",
+"slot": "Cloak",
+"kind": "item",
+"ranks": {
+"shadow": 3
+},
+"source": "Open World BOE Drop",
+"link": null,
+"shadow": {
+"stats": "21 Shadow Power",
+"difficulty": "Hard"
+}
+},
+{
+"name": "Amplifying Cloak",
+"slot": "Cloak",
+"kind": "item",
+"ranks": {
+"shadow": 4
+},
+"source": "Dire Maul: West - Magister Kalendris",
+"link": null,
+"shadow": {
+"stats": "14 Spirit / 15 Spell Power",
+"difficulty": "Medium"
+}
+},
+{
+"name": "Spritecaster Cape",
+"slot": "Cloak",
+"kind": "item",
+"ranks": {
+"shadow": 5
+},
+"source": "Blackrock Depths - Houndmaster Grebmar",
+"link": null,
+"shadow": {
+"stats": "5 Stamina, 6 Intellect, 6 Spirit / 14 Spell Power",
+"difficulty": "Medium"
+}
+},
+{
+"name": "Enchant Cloak - Lesser Shadow Resistance",
+"slot": "Cloak",
+"kind": "enchant",
+"ranks": {
+"shadow:enchant": 1
+},
+"source": "Enchanter",
+"link": null,
+"shadow": {
+"stats": "10 Shadow Resistance",
+"difficulty": "Low"
+}
+},
+{
+"name": "Robe of Winter Night",
+"slot": "Chest",
+"kind": "item",
+"ranks": {
+"shadow": 1
+},
+"source": "Tailoring Craft BOE",
+"link": null,
+"shadow": {
+"stats": "12 Intellect / 40 Shadow Power",
+"difficulty": "Medium"
+}
+},
+{
+"name": "Robes of Dark Summons",
+"slot": "Chest",
+"kind": "item",
+"ranks": {
+"shadow": 2
+},
+"source": "Blackmaw Hold - Impaan the Imprisoner",
+"link": null,
+"shadow": {
+"stats": "14 Stamina / 1.8% Hit Chance, 21 Spell Damage",
+"difficulty": "Medium"
+}
+},
+{
+"name": "Master's Vest/Master's Robe of Shadow Wrath",
+"slot": "Chest",
+"kind": "item",
+"ranks": {
+"shadow": 3
+},
+"source": "Open World BOE Drop",
+"link": null,
+"shadow": {
+"stats": "41 Shadow Power",
+"difficulty": "Hard"
+}
+},
+{
+"name": "Felcloth Robe",
+"slot": "Chest",
+"kind": "item",
+"ranks": {
+"shadow": 4
+},
+"source": "Tailoring Craft BOE",
+"link": null,
+"shadow": {
+"stats": "7 Stamina / 36 Shadow Power",
+"difficulty": "Low"
+}
+},
+{
+"name": "Alanna's Embrace",
+"slot": "Chest",
+"kind": "item",
+"ranks": {
+"shadow": 5
+},
+"source": "Scholomance - Ras Frostwhisper",
+"link": null,
+"shadow": {
+"stats": "20 Stamina, 20 Intellect / 23 Spell Damage, 5 Pierce",
+"difficulty": "Hard",
+"notes": "Pierce does not activate until 6 Pierce and has reduced effectiveness on Shadow Word: Pain."
+}
+},
+{
+"name": "Robe of Everlasting Night",
+"slot": "Chest",
+"kind": "item",
+"ranks": {
+"shadow": 6
+},
+"source": "Dire Maul: West - Immol'thar",
+"link": null,
+"shadow": {
+"stats": "11 Stamina, 13 Intellect, 5 Spirit, 7 Shadow Resistance / 27 Spell Damage",
+"difficulty": "Medium"
+}
+},
+{
+"name": "Virtuous Gown",
+"slot": "Chest",
+"kind": "item",
+"ranks": {
+"shadow": 7
+},
+"source": "0.5 Questline",
+"link": null,
+"shadow": {
+"stats": "17 Stamina, 18 Intellect, 18 Spirit / 26 Spell Damage",
+"difficulty": "Hard"
+}
+},
+{
+"name": "Shaper's Robe",
+"slot": "Chest",
+"kind": "biome",
+"ranks": {
+"shadow:biome": 1
+},
+"source": "Shaper's Terrace - Trash Mobs",
+"link": null,
+"shadow": {
+"stats": "15 Intellect, 15 Spirit / 18 Spell Power (26 Bonus vs Beasts)",
+"difficulty": "Medium"
+}
+},
+{
+"name": "Tearfall Bracers of Shadow Wrath",
+"slot": "Wrists",
+"kind": "item",
+"ranks": {
+"shadow": 2
+},
+"source": "Stratholme Live - The Unforgiven",
+"link": null,
+"shadow": {
+"stats": "11 Shadow Resistance / 22 Shadow Power",
+"difficulty": "Hard"
+}
+},
+{
+"name": "Master's Bracers/Eternal Bindings of Shadow Wrath",
+"slot": "Wrists",
+"kind": "item",
+"ranks": {
+"shadow": 3
+},
+"source": "Open World BOE Drop",
+"link": null,
+"shadow": {
+"stats": "21 Shadow Power",
+"difficulty": "Hard"
+}
+},
+{
+"name": "Flameweave Cuffs of Shadow Wrath",
+"slot": "Wrists",
+"kind": "item",
+"ranks": {
+"shadow": 4
+},
+"source": "Blackrock Depths - Lord Incendius",
+"link": null,
+"shadow": {
+"stats": "10 Fire Resistance / 19 Shadow Power",
+"difficulty": "Hard"
+}
+},
+{
+"name": "Netherpearl Cuffs",
+"slot": "Wrists",
+"kind": "item",
+"ranks": {
+"shadow": 5
+},
+"source": "Tailoring BoP Craft (Crate Society Friendly)",
+"link": null,
+"shadow": {
+"stats": "7 Stamina, 7 Intellect, 5 Spirit / 13 Shadow Power",
+"difficulty": "Medium"
+}
+},
+{
+"name": "Sublime Wristguards",
+"slot": "Wrists",
+"kind": "item",
+"ranks": {
+"shadow": 6
+},
+"source": "Dire Maul: North - Guard Mol'dar",
+"link": null,
+"shadow": {
+"stats": "6 Stamina, 10 Intellect, 6 Spirit / 12 Spell Damage",
+"difficulty": "Medium"
+}
+},
+{
+"name": "Enchant Bracer - Greater Spellpower",
+"slot": "Wrists",
+"kind": "enchant",
+"ranks": {
+"shadow:enchant": 1
+},
+"source": "Enchanter",
+"link": null,
+"shadow": {
+"stats": "16 Spell Power",
+"difficulty": "Low"
+}
+},
+{
+"name": "Gloves of Spell Mastery",
+"slot": "Hands",
+"kind": "item",
+"ranks": {
+"shadow": 1
+},
+"source": "Tailoring Craft BOE",
+"link": null,
+"shadow": {
+"stats": "10 Intellect / 2% Critical Strike Chance, 9 Spell Damage",
+"difficulty": "Hard"
+}
+},
+{
+"name": "Felcloth Gloves",
+"slot": "Hands",
+"kind": "item",
+"ranks": {
+"shadow": 2
+},
+"source": "Tailoring Craft BOE",
+"link": null,
+"shadow": {
+"stats": "9 Stamina / 33 Shadow Power",
+"difficulty": "Medium"
+}
+},
+{
+"name": "Master's Gloves/Eternal Gloves of Shadow Wrath",
+"slot": "Hands",
+"kind": "item",
+"ranks": {
+"shadow": 3
+},
+"source": "Open World BOE Drop",
+"link": null,
+"shadow": {
+"stats": "30 Shadow Power",
+"difficulty": "Hard"
+}
+},
+{
+"name": "Revelosh's Gloves of Shadow Wrath",
+"slot": "Hands",
+"kind": "item",
+"ranks": {
+"shadow": 4
+},
+"source": "Uldaman - Revelosh",
+"link": null,
+"shadow": {
+"stats": "26 Shadow Power",
+"difficulty": "Hard"
+}
+},
+{
+"name": "Hands of Power",
+"slot": "Hands",
+"kind": "item",
+"ranks": {
+"shadow": 5
+},
+"source": "Lower Blackrock Spire - Quartermaster Zigris",
+"link": null,
+"shadow": {
+"stats": "9 Intellect, 8 Spirit / 23 Spell Damage",
+"difficulty": "Medium"
+}
+},
+{
+"name": "Virtuous Gloves",
+"slot": "Hands",
+"kind": "item",
+"ranks": {
+"shadow": 6
+},
+"source": "0.5 Questline",
+"link": null,
+"shadow": {
+"stats": "11 Stamina, 13 Intellect, 12 Spirit / 19 Spell Damage",
+"difficulty": "Hard"
+}
+},
+{
+"name": "Atal'ai Gloves of Shadow Wrath",
+"slot": "Hands",
+"kind": "biome",
+"ranks": {
+"shadow:biome": 1
+},
+"source": "Sunken Temple - Troll Mini Bosses",
+"link": null,
+"shadow": {
+"stats": "27 Shadow Power (14 Bonus Spell Damage vs Humanoids)",
+"difficulty": "Hard"
+}
+},
+{
+"name": "Belt of the Archmage",
+"slot": "Waist",
+"kind": "item",
+"ranks": {
+"shadow": 1
+},
+"source": "Tailoring Craft BOE",
+"link": null,
+"shadow": {
+"stats": "10 Stamina, 16 Intellect / 1% Crit Strike Chance, 20 Spell Damage",
+"difficulty": "Hard"
+}
+},
+{
+"name": "Master's Belt/Eternal Cord of Shadow Wrath",
+"slot": "Waist",
+"kind": "item",
+"ranks": {
+"shadow": 2
+},
+"source": "Open World BOE Drop",
+"link": null,
+"shadow": {
+"stats": "29 Shadow Power",
+"difficulty": "Hard"
+}
+},
+{
+"name": "Highlander's Cloth Girdle",
+"slot": "Waist",
+"kind": "item",
+"ranks": {
+"shadow": 3
+},
+"source": "Arathi Basin Reputation (Honored)",
+"link": null,
+"shadow": {
+"stats": "7 Stamina, 6 Intellect, 100 Armor / 1% Crit Strike Chance, 14 Spell Damage",
+"difficulty": "Hard"
+}
+},
+{
+"name": "Ban'thok Sash",
+"slot": "Waist",
+"kind": "item",
+"ranks": {
+"shadow": 4
+},
+"source": "Blackrock Depths - Ok'thor the Breaker",
+"link": null,
+"shadow": {
+"stats": "10 Stamina, 10 Intellect / 1% Hit Chance, 12 Spell Damage",
+"difficulty": "Medium"
+}
+},
+{
+"name": "Magician's Cord",
+"slot": "Waist",
+"kind": "item",
+"ranks": {
+"shadow": 5
+},
+"source": "Pix Xizzix (100 Reals)",
+"link": null,
+"shadow": {
+"stats": "12 Stamina, 24 Intellect / 19 Spell Damage",
+"difficulty": "Low"
+}
+},
+{
+"name": "Black Waistcord",
+"slot": "Waist",
+"kind": "item",
+"ranks": {
+"shadow": 6
+},
+"source": "Tailoring Craft BoP",
+"link": null,
+"shadow": {
+"stats": "12 Stamina, 9 Intellect / 19 Shadow Power",
+"difficulty": "Low"
+}
+},
+{
+"name": "Master's Leggings/High Councilor's Pants of Shadow Wrath",
+"slot": "Legs",
+"kind": "item",
+"ranks": {
+"shadow": 1
+},
+"source": "Open World BOE Drop",
+"link": null,
+"shadow": {
+"stats": "40 Shadow Power",
+"difficulty": "Hard"
+}
+},
+{
+"name": "Leggings of Torment",
+"slot": "Legs",
+"kind": "item",
+"ranks": {
+"shadow": 2
+},
+"source": "Upper Blackrock Spire - Lord Val'thalak (0.5 Boss)",
+"link": null,
+"shadow": {
+"stats": "16 Stamina, 16 Intellect / 34 Shadow Power",
+"difficulty": "Hard"
+}
+},
+{
+"name": "Skyshroud Leggings",
+"slot": "Legs",
+"kind": "item",
+"ranks": {
+"shadow": 3
+},
+"source": "Lower Blackrock Spire - Highlord Omokk",
+"link": null,
+"shadow": {
+"stats": "11 Stamina, 12 Intellect / 30 Spell Power",
+"difficulty": "Medium"
+}
+},
+{
+"name": "Outrider's Silk Leggings",
+"slot": "Legs",
+"kind": "item",
+"ranks": {
+"shadow": 4
+},
+"source": "Warsong Gulch (Exalted Reputation)",
+"link": null,
+"shadow": {
+"stats": "23 Stamina, 19 Intellect, 10 Spirit, 100 Armor / 28 Spell Damage",
+"difficulty": "Hard"
+}
+},
+{
+"name": "Virtuous Leggings",
+"slot": "Legs",
+"kind": "item",
+"ranks": {
+"shadow": 5
+},
+"source": "0.5 Questline",
+"link": null,
+"shadow": {
+"stats": "13 Stamina, 16 Intellect, 11 Spirit / 25 Spell Damage",
+"difficulty": "Hard"
+}
+},
+{
+"name": "Felcloth Pants",
+"slot": "Legs",
+"kind": "item",
+"ranks": {
+"shadow": 6
+},
+"source": "Tailoring Craft BOE",
+"link": null,
+"shadow": {
+"stats": "12 Intellect / 26 Shadow Power",
+"difficulty": "Low"
+}
+},
+{
+"name": "Threadbare Trousers",
+"slot": "Legs",
+"kind": "biome",
+"ranks": {
+"shadow:biome": 1
+},
+"source": "Dire Maul (West) - Tsu'zee",
+"link": null,
+"shadow": {
+"stats": "18 Stamina / 23 Spell Damage (23 Bonus Spell Damage vs Undead)",
+"difficulty": "Medium"
+}
+},
+{
+"name": "Master's Boots/Eternal Boots of Shadow Wrath",
+"slot": "Feet",
+"kind": "item",
+"ranks": {
+"shadow": 1
+},
+"source": "Open World BOE Drop",
+"link": null,
+"shadow": {
+"stats": "30 Shadow Power",
+"difficulty": "Hard"
+}
+},
+{
+"name": "Virtuous Slippers",
+"slot": "Feet",
+"kind": "item",
+"ranks": {
+"shadow": 2
+},
+"source": "0.5 Questline",
+"link": null,
+"shadow": {
+"stats": "11 Stamina, 16 Intellect, 10 Spirit / 22 Spell Damage",
+"difficulty": "Hard"
+}
+},
+{
+"name": "Venomspew Footpads",
+"slot": "Feet",
+"kind": "item",
+"ranks": {
+"shadow": 3
+},
+"source": "Tailoring Craft BOE",
+"link": null,
+"shadow": {
+"stats": "8 Spirit, 8 Nature Resistance / 22 Spell Damage",
+"difficulty": "Hard"
+}
+},
+{
+"name": "Omnicast Boots",
+"slot": "Feet",
+"kind": "item",
+"ranks": {
+"shadow": 4
+},
+"source": "Blackrock Depths - Golem Lord Argelmach",
+"link": null,
+"shadow": {
+"stats": "8 Stamina, 12 Intellect / 20 Spell Damage",
+"difficulty": "Medium"
+}
+},
+{
+"name": "Black Sandals",
+"slot": "Feet",
+"kind": "item",
+"ranks": {
+"shadow": 5
+},
+"source": "Tailoring Craft BOP",
+"link": null,
+"shadow": {
+"stats": "13 Stamina, 9 Intellect / 20 Shadow Power",
+"difficulty": "Low"
+}
+},
+{
+"name": "Premier Centurion's Satin Boots",
+"slot": "Feet",
+"kind": "item",
+"ranks": {
+"shadow": 6
+},
+"source": "PVP Rank 9",
+"link": null,
+"shadow": {
+"stats": "26 Stamina, 13 Intellect / 19 Spell Damage",
+"difficulty": "Hard"
+}
+},
+{
+"name": "Don Rodrigo's Band",
+"slot": "Rings",
+"kind": "item",
+"ranks": {
+"shadow": 1
+},
+"source": "Alterac Valley (Exalted Reputation)",
+"link": null,
+"shadow": {
+"stats": "6 Stamina / 1% Crit Strike Chance, 5 Spell Pierce",
+"difficulty": "Hard",
+"notes": "Pierce does not activate until 6 Pierce and has reduced effectiveness on Shadow Word: Pain.  It is important to note that you can only equip one AV Exalted Ring at a time, so you have to choose between Don Rodrigo's and Don Julio's."
+}
+},
+{
+"name": "Songstone of Ironforge/Eye of Orgrimmar",
+"slot": "Rings",
+"kind": "item",
+"ranks": {
+"shadow": 2
+},
+"source": "Saving the Princess Quest (Blackrock Depths)",
+"link": null,
+"shadow": {
+"stats": "7 Intellect / 18 Spell Damage, 2 Pierce",
+"difficulty": "Low",
+"notes": "Pierce does not activate until 6 Pierce and has reduced effectiveness on Shadow Word: Pain. You must pair this with other Pierce pieces for it to be valued higher than other rings."
+}
+},
+{
+"name": "Don Julio's Band",
+"slot": "Rings",
+"kind": "item",
+"ranks": {
+"shadow": 3
+},
+"source": "Alterac Valley (Exalted Reputation)",
+"link": null,
+"shadow": {
+"stats": "10 Stamina / 1% Hit Chance, 1% Crit Strike Chance",
+"difficulty": "Hard",
+"notes": "This is the melee version of Don Rodrigo's Band, but is equippable by Priests at this time.   It is important to note that you can only equip one AV Exalted Ring at a time, so you have to choose between Don Rodrigo's and Don Julio's."
+}
+},
+{
+"name": "Rune Band of Wizardry",
+"slot": "Rings",
+"kind": "item",
+"ranks": {
+"shadow": 4
+},
+"source": "Upper Blackrock Spire - Lord Val'thalak (0.5 Boss)",
+"link": null,
+"shadow": {
+"stats": "7 Stamina, 7 Arcane Resistance / 1% Hit Chance, 13 Spell Damage",
+"difficulty": "Hard"
+}
+},
+{
+"name": "Don Mauricio's Band of Domination",
+"slot": "Rings",
+"kind": "item",
+"ranks": {
+"shadow": 5
+},
+"source": "Scholomance - Darkmaster Gandling",
+"link": null,
+"shadow": {
+"stats": "10 Stamina / 1% Crit Strike Chance, 11 Spell Damage",
+"difficulty": "Medium"
+}
+},
+{
+"name": "Channeler's Ring",
+"slot": "Rings",
+"kind": "item",
+"ranks": {
+"shadow": 6
+},
+"source": "Pix Xizzix (75 Reals)",
+"link": null,
+"shadow": {
+"stats": "14 Intellect / 1% Hit Chance, 9 Spell Power",
+"difficulty": "Low"
+}
+},
+{
+"name": "Emperor's Seal of Shadow Wrath",
+"slot": "Rings",
+"kind": "item",
+"ranks": {
+"shadow": 7
+},
+"source": "Blackrock Depths - Emperor Dagran Thaurissan",
+"link": null,
+"shadow": {
+"stats": "6 Arcane Resistance, 6 Frost Resistance / 24 Shadow Power",
+"difficulty": "Hard"
+}
+},
+{
+"name": "Eye of the Beast",
+"slot": "Trinkets",
+"kind": "item",
+"ranks": {
+"shadow": 1
+},
+"source": "General Drakkisath's Demise Quest",
+"link": null,
+"shadow": {
+"stats": "1% Crit Strike Chance, On Use: Spell Hit Chance by 7% for 20 seconds. (5 Minute Cooldown)",
+"difficulty": "Low",
+"notes": "Hit has no value past 17% so keep this in mind in future patches."
+}
+},
+{
+"name": "Weakness Analyzer",
+"slot": "Trinkets",
+"kind": "item",
+"ranks": {
+"shadow": 2
+},
+"source": "Pix Xizzix (125 Reals)",
+"link": null,
+"shadow": {
+"stats": "18 Spell Damage, On Use: Spell Crit Chance by 5% for 20 seconds or until a non-periodic critical effect occurs. (6 Minute Cooldown)",
+"difficulty": "Low"
+}
+},
+{
+"name": "Draconic Infused Emblem",
+"slot": "Trinkets",
+"kind": "biome",
+"ranks": {
+"shadow:biome": 2
+},
+"source": "Upper Blackrock Spire - General Drakkisath",
+"link": null,
+"shadow": {
+"stats": "15 Fire Resistance / Chance on harmful spellcast to increase Spell Damage by 35 for 10 seconds (8% PPM) (This spell damage is doubled vs Dragonkin).",
+"difficulty": "Medium"
+}
+},
+{
+"name": "Cleansed Vilebranch Icon / Jewel of the Guard Captain",
+"slot": "Trinkets",
+"kind": "biome",
+"ranks": {
+"shadow:biome": 3
+},
+"source": "Hinterlands Questline",
+"link": null,
+"shadow": {
+"stats": "0.5% Crit Strike Chance, 8 Spell Damage (x3 in Forest and Grasslands)",
+"difficulty": "Low"
+}
+},
+{
+"name": "Chained Essence of Eranikus",
+"slot": "Trinkets",
+"kind": "biome",
+"ranks": {
+"shadow:biome": 4
+},
+"source": "The Essence of Eranikus",
+"link": null,
+"shadow": {
+"stats": "On Use: Creates a cloud of poison that deals 140 Nature Damage every 2 seconds for 20 seconds (2x against Trolls) (10 Minute Cooldown).",
+"difficulty": "Low",
+"notes": "This is only good on AOE."
+}
+},
+{
+"name": "Rune of the Dawn",
+"slot": "Trinkets",
+"kind": "biome",
+"ranks": {
+"shadow:biome": 5
+},
+"source": "Stratholme Quest for upgraded Argent Dawn trinket",
+"link": null,
+"shadow": {
+"stats": "46 Spell Damage vs Undead",
+"difficulty": "Low"
+}
+},
+{
+"name": "Ironbark Staff",
+"slot": "Two-Handed Weapons",
+"kind": "item",
+"ranks": {
+"shadow": 1
+},
+"source": "Arathi Basin (Exalted Reputation)",
+"link": null,
+"shadow": {
+"stats": "18 Stamina, 15 Intellect, 120 Armor / 2% Crit Strike Chance, 88 Spell Damage",
+"difficulty": "Hard",
+"notes": "Two-Handed Weapons are only better with the Spellblasting or Mighty Spellpower Enchant unless things change with One-Handed enchants."
+}
+},
+{
+"name": "Headmaster's Charge",
+"slot": "Two-Handed Weapons",
+"kind": "item",
+"ranks": {
+"shadow": 2
+},
+"source": "Scholomance - Darkmaster Gandling",
+"link": null,
+"shadow": {
+"stats": "30 Stamina, 20 Spirit / 90 Spell Damage, On Use: 20 Intellect to the party (10 Minute Cooldown).",
+"difficulty": "Hard",
+"notes": "Two-Handed Weapons are only better with the Spellblasting or Mighty Spellpower Enchant unless things change with One-Handed enchants."
+}
+},
+{
+"name": "Rod of the Ogre Magi",
+"slot": "Two-Handed Weapons",
+"kind": "item",
+"ranks": {
+"shadow": 3
+},
+"source": "Dire Maul: North - Tribute Chest",
+"link": null,
+"shadow": {
+"stats": "14 Stamina, 20 Intellect, 11 Spirit / 1% Crit Srike Chance, 72 Spell Damage",
+"difficulty": "Medium",
+"notes": "Two-Handed Weapons are only better with the Spellblasting or Mighty Spellpower Enchant unless things change with One-Handed enchants."
+}
+},
+{
+"name": "Lord Valthalak's Staff of Command",
+"slot": "Two-Handed Weapons",
+"kind": "item",
+"ranks": {
+"shadow": 4
+},
+"source": "Upper Blackrock Spire - Lord Val'thalak (0.5 Boss)",
+"link": null,
+"shadow": {
+"stats": "21 Stamina, 21 Intellect / 1% Hit Chance, 72 Spell Damage",
+"difficulty": "Hard",
+"notes": "Two-Handed Weapons are only better with the Spellblasting or Mighty Spellpower Enchant unless things change with One-Handed enchants."
+}
+},
+{
+"name": "Nanaya's Control Spire",
+"slot": "Two-Handed Weapons",
+"kind": "item",
+"ranks": {
+"shadow": 5
+},
+"source": "Shaper's Terrace - Nanaya",
+"link": null,
+"shadow": {
+"stats": "19 Intellect / 7 Mana per 5 Seconds, 72 Spell Damage, 6 Spell Pierce",
+"difficulty": "Medium",
+"notes": "Two-Handed Weapons are only better with the Spellblasting or Mighty Spellpower Enchant unless things change with One-Handed enchants.  Pierce does not activate until 6 Pierce and has reduced effectiveness on Shadow Word: Pain."
+}
+},
+{
+"name": "Crackling Staff",
+"slot": "Two-Handed Weapons",
+"kind": "item",
+"ranks": {
+"shadow": 6
+},
+"source": "Alterac Valley (Honored Reputation)",
+"link": null,
+"shadow": {
+"stats": "25 Stamina, 25 Intellect / 74 Spell Damage",
+"difficulty": "Medium",
+"notes": "Two-Handed Weapons are only better with the Spellblasting or Mighty Spellpower Enchant unless things change with One-Handed enchants."
+}
+},
+{
+"name": "Enchant 2H Weapon - Spellblasting",
+"slot": "Two-Handed Weapons",
+"kind": "enchant",
+"ranks": {
+"shadow:enchant": 1
+},
+"source": "Enchanter",
+"link": null,
+"shadow": {
+"stats": "65 Spell Damage",
+"difficulty": "Hard"
+}
+},
+{
+"name": "Kindling Stave",
+"slot": "Two-Handed Weapons",
+"kind": "biome",
+"ranks": {
+"shadow:biome": 1
+},
+"source": "Blackrock Depths - Pyromancer Loregrain",
+"link": null,
+"shadow": {
+"stats": "10 Stamina, 12 Intellect, 10 Fire Resistance / 1% Crit Strike Chance, 60 Spell Damage, Harmful spell casts have a chance to deal 60 to 81 Fire Damage. Deals 3x to Plants.",
+"difficulty": "Medium",
+"notes": "Low proc rate."
+}
+},
+{
+"name": "Sageclaw",
+"slot": "One-Handed Weapons",
+"kind": "item",
+"ranks": {
+"shadow": 1
+},
+"source": "Arathi Basin (Exalted Reputation)",
+"link": null,
+"shadow": {
+"stats": "8 Stamina, 30 Armor / 1% Crit Strike Chance, 88 Spell Damage",
+"difficulty": "Hard"
+}
+},
+{
+"name": "Hand of Edward the Odd",
+"slot": "One-Handed Weapons",
+"kind": "item",
+"ranks": {
+"shadow": 2
+},
+"source": "Open World BOE Epic",
+"link": null,
+"shadow": {
+"stats": "13 Intellect, 10 Spirit / 90 Spell Power",
+"difficulty": "Hard"
+}
+},
+{
+"name": "Scepter of the Unholy",
+"slot": "One-Handed Weapons",
+"kind": "item",
+"ranks": {
+"shadow": 3
+},
+"source": "Stratholme UD - Baron Rivendare",
+"link": null,
+"shadow": {
+"stats": "5 Stamina, 13 Shadow Resistance / 88 Shadow Power",
+"difficulty": "Medium"
+}
+},
+{
+"name": "Blade of the New Moon",
+"slot": "One-Handed Weapons",
+"kind": "item",
+"ranks": {
+"shadow": 4
+},
+"source": "Dire Maul: West - Immol'thar",
+"link": null,
+"shadow": {
+"stats": "15 Stamina / 88 Shadow Power",
+"difficulty": "Medium"
+}
+},
+{
+"name": "Grove Subjugator's Blade",
+"slot": "One-Handed Weapons",
+"kind": "item",
+"ranks": {
+"shadow": 5
+},
+"source": "Blackmaw Hold - Trash Mobs",
+"link": null,
+"shadow": {
+"stats": "6 Stamina, -10 Spirit / 1% Crit Strike Chance, 68 Spell Power",
+"difficulty": "Medium"
+}
+},
+{
+"name": "Mastersmith's Hammer",
+"slot": "One-Handed Weapons",
+"kind": "item",
+"ranks": {
+"shadow": 6
+},
+"source": "Upper Blackrock Spire - Goraluk Anvilcrack",
+"link": null,
+"shadow": {
+"stats": "10 Stamina / 1% Hit Chance, 68 Spell Power",
+"difficulty": "Medium"
+}
+},
+{
+"name": "Enchant Weapon - Revelation",
+"slot": "One-Handed Weapons",
+"kind": "enchant",
+"ranks": {
+"shadow:enchant": 1
+},
+"source": "Enchanter",
+"link": null,
+"shadow": {
+"stats": "Whenever a non periodic spell would crit but doesn't, your next spell has 100% chance to crit.",
+"difficulty": "Low",
+"notes": "This is worth about 4 DPS."
+}
+},
+{
+"name": "Tome of Shadow Force",
+"slot": "Off-Hands",
+"kind": "item",
+"ranks": {
+"shadow": 1
+},
+"source": "Alterac Valley (Exalted Reputation)",
+"link": null,
+"shadow": {
+"stats": "7 Stamina / 31 Shadow Power",
+"difficulty": "Hard"
+}
+},
+{
+"name": "Obsidian Bauble",
+"slot": "Off-Hands",
+"kind": "item",
+"ranks": {
+"shadow": 3
+},
+"source": "Dire Maul: East - Pusilin",
+"link": null,
+"shadow": {
+"stats": "9 Intellect / 0.5% Crit Strike Chance, 15 Spell Damage",
+"difficulty": "Medium"
+}
+},
+{
+"name": "Master's Rod/Eternal Rod of Shadow Wrath",
+"slot": "Off-Hands",
+"kind": "item",
+"ranks": {
+"shadow": 4
+},
+"source": "Open World BOE",
+"link": null,
+"shadow": {
+"stats": "23 Shadow Power",
+"difficulty": "Hard"
+}
+},
+{
+"name": "Spirit of Aquementus",
+"slot": "Off-Hands",
+"kind": "item",
+"ranks": {
+"shadow": 5
+},
+"source": "Linken Quest Chain",
+"link": null,
+"shadow": {
+"stats": "21 Spell Damage",
+"difficulty": "Low"
+}
+},
+{
+"name": "Tome of the Lost",
+"slot": "Off-Hands",
+"kind": "item",
+"ranks": {
+"shadow": 6
+},
+"source": "Upper Blackrock Spire - General Drakkisath",
+"link": null,
+"shadow": {
+"stats": "8 Stamina, 7 Intellect / 18 Spell Damage",
+"difficulty": "Medium"
+}
+},
+{
+"name": "Drakestone of Shadow Wrath",
+"slot": "Off-Hands",
+"kind": "biome",
+"ranks": {
+"shadow:biome": 1
+},
+"source": "Sunken Temple - Dragon Mini Bosses",
+"link": null,
+"shadow": {
+"stats": "21 Shadow Power (11 Bonus Spell Damage to Dragonkin)",
+"difficulty": "Hard"
+}
+},
+{
+"name": "Skul's Ghastly Touch",
+"slot": "Wands",
+"kind": "item",
+"ranks": {
+"shadow": 1
+},
+"source": "Stratholme Live - Skul",
+"link": null,
+"shadow": {
+"stats": "3 Shadow Resistance / 14 Shadow Power",
+"difficulty": "Medium"
+}
+},
+{
+"name": "Lunar Wand of Shadow Wrath",
+"slot": "Wands",
+"kind": "item",
+"ranks": {
+"shadow": 2
+},
+"source": "Open World BOE",
+"link": null,
+"shadow": {
+"stats": "13 Shadow Power",
+"difficulty": "Hard"
+}
+},
+{
+"name": "Woestave",
+"slot": "Wands",
+"kind": "item",
+"ranks": {
+"shadow": 5
+},
+"source": "Priest Class Quest (Sunken Temple)",
+"link": null,
+"shadow": {
+"stats": "3 Stamina / 11 Shadow Power",
+"difficulty": "Low"
+}
+}
+]

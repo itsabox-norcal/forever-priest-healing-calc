@@ -1,0 +1,59 @@
+# Builds planner/dist/index.html from items.json (the two community gear sheets, already extracted),
+# trinkets.json (trinket values copied from the calculator) and template.html. Run: python3 planner/build.py
+import json, re, os, collections
+HERE=os.path.dirname(os.path.abspath(__file__))
+items=json.load(open(os.path.join(HERE,'items.json')))
+DUNGEON_FIX={'Golem Lord Argelmach':'Blackrock Depths','Dire Maul (West)':'Dire Maul: West'}
+def classify(src):
+    s=(src or 'Unknown').replace('\n',' ').strip()
+    head=s.split(' - ')[0].strip(); low=s.lower()
+    if head in DUNGEON_FIX: return 'dungeon',DUNGEON_FIX[head],s
+    if '0.5' in s: return 'other','0.5 questline',''
+    if any(w in low for w in ('craft','leatherworker','tailoring','engineering')): return 'other','Crafted',s
+    if 'enchanter' in low or 'libram' in low or 'enchanting' in low: return 'other','Enchants and librams',s
+    if 'boe' in low: return 'other','World drops (bind on equip)',s
+    if 'pix xizzix' in low: return 'other','Pix Xizzix vendor (Reals)',s
+    if any(w in low for w in ('reputation','pvp','honor')): return 'other','PvP and reputation',s
+    if 'quest' in low or s in ('The Essence of Eranikus',): return 'other','Quests',s
+    if 'darkmoon' in low: return 'other','Darkmoon Faire',s
+    if ' - ' in s: return 'dungeon',head,s.split(' - ',1)[1].strip()
+    return 'other','Other',s
+def stats(s):
+    o={'hp':0,'int':0,'spi':0,'mp5':0,'crit':0,'fx':0}
+    for part in re.split(r' / |, ',s or ''):
+        p=part.strip(); m=re.match(r'(\d+(?:\.\d+)?)(%?) (.+)',p)
+        if re.match(r'(Use:|Your casts|but reduce|Dying|Fade|\d+% Chance on)',p): o['fx']=1; continue
+        if not m: continue
+        v=float(m.group(1)); t=m.group(3).lower()
+        if t.startswith('healing power') or t.startswith('spell power') or t.startswith('spell damage'): o['hp']+=v   # on the healing sheet, 'Spell Damage' means damage and healing
+        elif t.startswith('spirit'): o['spi']+=v
+        elif t.startswith('intellect'): o['int']+=v
+        elif t.startswith('mana per'): o['mp5']+=v
+        elif 'crit' in t: o['crit']+=v
+    return o
+TV=json.load(open(os.path.join(HERE,'trinkets.json')))
+# Added by hand at Peter's request; stats from the wowsims item database (item 226948), not from either sheet.
+items.append({'name':'Virtuous Belt','slot':'Waist','kind':'item','ranks':{},'source':'0.5 Questline','link':'https://forever.warcraftdb.com/data/item/226948',
+  'holy':{'stats':'12 Stamina, 13 Intellect, 12 Spirit / 2 Mana Per 5 Seconds, 20 Healing Power','difficulty':'Hard'}})
+# Also added by hand: the shadow waist piece of the same set (item 226954). Ranked last for shadow: lowest spell power in the slot, no hit or crit.
+items.append({'name':'Virtuous Cord','slot':'Waist','kind':'item','ranks':{'shadow':7},'source':'0.5 Questline','link':'https://forever.warcraftdb.com/data/item/226954',
+  'shadow':{'stats':'10 Stamina, 14 Intellect, 14 Spirit / 11 Spell Power','difficulty':'Hard'}})
+# Added by hand at Peter's request; stats from the wowsims item database (item 11928).
+items.append({'name':"Thaurissan's Royal Scepter",'slot':'Off-Hands','kind':'item','ranks':{},'source':'Blackrock Depths - Emperor Dagran Thaurissan','link':'https://forever.warcraftdb.com/data/item/11928',
+  'holy':{'stats':'7 Stamina, 6 Intellect, 10 Spirit / 22 Healing Power','difficulty':'Medium'}})
+DROP=re.compile(r"(^|/|\s)(Master's|Eternal)\s|of Shadow Wrath",re.I)
+items=[i for i in items if not (DROP.search(i['name']) and 'Wand of Eternal Light' not in i['name'])]
+DROP2=re.compile(r"cassandra's grace|earthenweave crown|tearfall bracers of healing|flameweave cuffs of healing|revelosh'?s? gloves of healing|orb of the darkmoon|tooth of gnarr|glowing eye of mordresh|theramore.*wraps|briny sash|earthenweave cord|gilded waistcord|mooncloth leggings|outrider's silk leggings / sentinel|premier mooncloth boots|runed ring.*healing",re.I)   # removed at Peter's request
+items=[i for i in items if not DROP2.search(i['name'])]
+print('kept',len(items))
+data=[]
+for i in items:
+    if i['slot']=='Trinkets' and i['kind']=='biome' and i.get('holy'): i['kind']='item'
+    typ,grp,det=classify(i['source'])
+    h=i.get('holy',{}); sh=i.get('shadow',{}); r=i['ranks']
+    data.append({'n':i['name'],'s':i['slot'],'k':i['kind'],'t':typ,'g':grp,'b':det,'l':i['link'] or '',
+      'rs':r.get('holyShort',0),'rl':r.get('holyLong',0),'rd':r.get('shadow',0),
+      'hs':h.get('stats',''),'ds':sh.get('stats',''),'f':h.get('focus',''),'d':h.get('difficulty') or sh.get('difficulty') or '','v':stats(h.get('stats')) if h else None,'tv':TV.get(i['name'].lower())})
+html=open(os.path.join(HERE,'template.html')).read().replace('/*DATA*/',json.dumps(data,separators=(',',':'),ensure_ascii=False))
+os.makedirs(os.path.join(HERE,'dist'),exist_ok=True)
+open(os.path.join(HERE,'dist','index.html'),'w').write(html); print('built planner/dist/index.html',len(html),'bytes')

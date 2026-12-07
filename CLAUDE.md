@@ -10,6 +10,20 @@ A stat weight calculator for a healing priest in World of Warcraft: Forever (lev
 - `test/tooltips.test.js`: checks the model against tooltips Peter read in game. Run `npm test` after every model change. It must pass.
 - `dist/index.html`: the built page. It is also published as a claude.ai artifact (slug `ec16f895-0ccd-44cd-a978-0106be9e046e`).
 
+## Second page: the gear planner (`planner/`)
+
+A separate page that merges two community gear lists (healing priest and shadow priest), lets Peter tick the items he owns, and counts the upgrades left in each dungeon and source. Published as its own claude.ai artifact (slug `ca2eabb8-8a44-4d3e-93fa-4eb38f602190`).
+
+- `planner/items.json`: every item from both sheets, already extracted (slot, source, stats, each sheet's rank).
+- `planner/build.py`: filters and classifies the items and writes `planner/dist/index.html`. Run `python3 planner/build.py`. Items Peter asked to remove or add by hand are listed near the top of this file (`DROP`, `DROP2`, and the `items.append` blocks), each with a comment.
+- `planner/template.html`: the page. `/*DATA*/` marks where the item data is inlined.
+- `planner/trinkets.json`: trinket values copied from the calculator's trinket panel (mana, middle, time).
+- `planner/parse_sheets.py`: reference only, how `items.json` was made from the downloaded .xlsx sheets.
+
+How it ranks: healing items get a score in healing power (healing power + Intellect, Spirit, MP5 and crit times stat weights) and are ranked by it within each slot. Shadow items use the shadow sheet's own order, because there are no shadow stat weights. An item is an upgrade if it ranks above the best owned item in its slot (second best for rings and trinkets). On the healing sheet, "Spell Damage" and "Spell Power" count as healing power. Set bonuses are left out of scores on purpose.
+
+**The planner does not use the calculator's math yet.** Its stat weights (in `PRE` inside `template.html`: Intellect 0.96, Spirit 1.15, MP5 2.56, crit 7.1 when mana is the limit) and `trinkets.json` are a snapshot copied on 7 Dec 2026 from the calculator at Peter's stats. Next task: have the planner compute them from `src/model.js` so one change to his stats updates both pages.
+
 ## How the model works
 
 1. `applyBuffs(state)` turns unbuffed character panel numbers plus race, buffs, consumables, weapon enchant and talents into the stats the fight is played with.
@@ -52,6 +66,9 @@ Gnome priest, level 60. Unbuffed panel: 547 healing power, 281 Intellect, 242 Sp
 - The cast list is still a preset. Replace it with a real raid log when Peter has one (casts per spell and rank, overheal, fight length, mana left). This decides where the slider belongs.
 - Trinket effects other than Royal Seal and Second Wind are from a community sheet, not yet checked against game data.
 - His off-hand item is unknown.
+- Link the planner to the calculator's model (see the planner section).
+- No shadow stat weights exist, so shadow items are in sheet order; Virtuous Cord was placed last for shadow by judgment.
+- Planner ticks and calculator settings are saved per browser, so they do not follow Peter between his home and work computers.
 - Ideas raised but not built: importing a Warcraft Logs report, scoring a full gear database, a second-by-second fight sim.
 
 ## Other tools compared along the way

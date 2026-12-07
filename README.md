@@ -10,3 +10,9 @@ To change it: edit `src/model.js` (the math) or `src/template.html` (the page), 
     npm run build
 
 `CLAUDE.md` explains how the model works and where every rule comes from.
+
+## Gear planner
+
+`planner/dist/index.html` is a second page: the healing and shadow priest gear lists combined, with a checkbox per item and a count of upgrades left in each dungeon. Rebuild it with
+
+    python3 planner/build.py

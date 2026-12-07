@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forever Priest Gear Planner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: where to go first (sources ranked by upgrades), then the full item list by slot where you tick what you own. */
+:root{--bg:#eef0f4;--panel:#fbfcfd;--ink:#1a2233;--muted:#5d6779;--line:#d5dae3;--heal:#a8700f;--heal-soft:#f3e6c9;--shadow:#6a4bb0;--shadow-soft:#e6defa;--good:#2f7d4f;
+  --display:"Bricolage Grotesque","IBM Plex Sans",system-ui,sans-serif;--body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#11141b;--panel:#191e28;--ink:#e7eaf0;--muted:#98a2b5;--line:#2c3443;--heal:#e2b24d;--heal-soft:#3a2f16;--shadow:#b39bf0;--shadow-soft:#2b2247;--good:#6fca93}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#11141b;--panel:#191e28;--ink:#e7eaf0;--muted:#98a2b5;--line:#2c3443;--heal:#e2b24d;--heal-soft:#3a2f16;--shadow:#b39bf0;--shadow-soft:#2b2247;--good:#6fca93}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--body)}
+main{max-width:1120px;margin:0 auto;padding:28px 18px 64px;display:flex;flex-direction:column;gap:20px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0} h1{font-size:32px} h2{font-size:19px} h3{font-size:16px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px}
+.muted{color:var(--muted)} .num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+a{color:inherit} button,select,input{font:inherit;color:inherit} :focus-visible{outline:2px solid var(--heal);outline-offset:2px}
+.scroll{overflow-x:auto} table{border-collapse:collapse;width:100%} th{font-weight:500;color:var(--muted);font-size:12.5px;text-align:left} th,td{padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.pill{display:inline-block;min-width:26px;text-align:center;font-family:var(--mono);font-size:12.5px;padding:1px 7px;border-radius:10px}
+.pill.h{background:var(--heal-soft)} .pill.d{background:var(--shadow-soft)} .pill.up{font-weight:600;outline:1.5px solid currentColor}
+.h-ink{color:var(--heal)} .d-ink{color:var(--shadow)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<style>header p{max-width:70ch;margin:8px 0 0} .ctl{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin-top:14px;font-size:14px} .ctl input{width:62px;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:3px 6px;font-family:var(--mono)} #wbox{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}
+.ctl select{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:4px 8px}</style>
+<header>
+  <h1>Forever Priest Gear Planner</h1>
+  <p class="muted">The healing and shadow priest gear lists in one place. Tick the items you own under each slot, and the page counts what is still an upgrade from each dungeon and source.</p>
+  <div class="ctl"><label>Rank healing items by <select id="hlist"><option value="mana">My weights: mana is the limit</option><option value="mid">My weights: middle of the slider</option><option value="time">My weights: time is the limit</option><option value="rl">Sheet order: long fights</option><option value="rs">Sheet order: short fights</option></select></label><span id="wbox"></span><span id="tally" class="muted"></span></div>
+</header>
+
+<style>
+#where td.c{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:16px;text-align:center;width:90px} #where th.c{text-align:center}
+#where tr.src{cursor:pointer} #where tr.src:hover td{background:var(--bg)} #where tr.src td:first-child{font-weight:600}
+#where tr.det td{padding:4px 8px 12px 26px;border-bottom:1px solid var(--line)} #where .it{display:flex;flex-wrap:wrap;gap:4px 10px;padding:3px 0;font-size:14px}
+#where .it .sl{color:var(--muted);min-width:92px} #where h3{margin:18px 0 6px} .zero td{color:var(--muted)}
+.barwrap{display:flex;height:8px;border-radius:4px;overflow:hidden;background:var(--line);min-width:8px} .barwrap i{display:block;height:100%} .barwrap .bh{background:var(--heal)} .barwrap .bd{background:var(--shadow)} .barwrap .bb{background:var(--good)}
+</style>
+<section class="panel" id="where">
+  <h2>Where your upgrades are</h2>
+  <p class="muted" style="margin:6px 0 0;max-width:72ch">An item counts as an upgrade when it ranks above the best one you own in that slot on the list. Rings and trinkets count against your second best, since you wear two. Click a row to see the items. Enchants are left out of the counts.</p>
+  <h3>Dungeons</h3>
+  <div class="scroll"><table><thead><tr><th>Source</th><th class="c h-ink">Healing</th><th class="c d-ink">Shadow</th><th class="c">Both specs</th><th class="c">Items</th><th style="width:22%"></th></tr></thead><tbody id="w-dungeon"></tbody></table></div>
+  <h3>Everything else</h3>
+  <div class="scroll"><table><thead><tr><th>Source</th><th class="c h-ink">Healing</th><th class="c d-ink">Shadow</th><th class="c">Both specs</th><th class="c">Items</th><th style="width:22%"></th></tr></thead><tbody id="w-other"></tbody></table></div>
+</section>
+
+<style>
+#slots .slot{margin-top:14px} #slots .slot h3{margin:0} #slots .sh{display:flex;align-items:center;gap:8px;width:100%;background:none;border:none;border-bottom:1px solid var(--line);padding:6px 2px;cursor:pointer;text-align:left} #slots .sh:hover{background:var(--bg)} #slots .sh .ar{font-size:13px;width:14px} #slots .sh .ct{font-size:13px;font-weight:400;font-family:var(--body)}
+.allbtn{display:flex;gap:8px;margin-top:10px} .allbtn button{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:3px 10px;cursor:pointer;font-size:13px} #slots td.n{font-weight:600;min-width:190px} #slots td.st{font-size:13px;color:var(--muted);min-width:200px} #slots td.so{font-size:13.5px;min-width:180px}
+#slots tr.own td{background:var(--bg)} #slots tr.own td.n::after{content:" owned";font-weight:400;font-size:12px;color:var(--good)}
+#slots input[type=checkbox]{width:17px;height:17px;accent-color:var(--good)} #slots tr.sub td{font-size:12.5px;color:var(--muted);border-bottom:none;padding-bottom:0}
+.jump{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px} .jump a{font-size:13px;padding:2px 9px;border:1px solid var(--line);border-radius:12px;text-decoration:none}
+</style>
+<section class="panel" id="slots">
+  <h2>Every item, by slot</h2>
+  <p class="muted" style="margin:6px 0 0;max-width:72ch">Healing items are scored with your stat weights from the calculator, in healing power, and ranked by that score. Shadow uses the sheet's order. Rank 1 is best. A ringed number is still an upgrade for you. Trinkets marked sim use the calculator's trinket values, with their use and proc effects included, for a 5 minute fight. Items marked +effect have a use or proc the score leaves out. Stamina and resistances score nothing.</p>
+  <div class="jump" id="jump"></div>
+  <div class="allbtn"><button id="exp-all">Expand all</button><button id="col-all">Collapse all</button></div>
+  <div id="slotbody"></div>
+</section>
+</main>
+<script>
+const DATA=/*DATA*/;
+(function(){
+const KEY='fpgear-v1',$=s=>document.querySelector(s),el=(t,a={},h='')=>{const e=document.createElement(t);for(const k in a)e.setAttribute(k,a[k]);e.innerHTML=h;return e};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const PRE={mana:{int:.96,spi:1.15,mp5:2.56,crit:7.1},mid:{int:.55,spi:.71,mp5:1.28,crit:7.08},time:{int:.14,spi:.27,mp5:0,crit:7.1}},WL={int:'Intellect',spi:'Spirit',mp5:'MP5',crit:'Crit 1%'};let W=Object.assign({},PRE.mana);
+let own=new Set(["One-Handed Weapons|lorespinner","Trinkets|royal seal of eldre'thalas","Trinkets|second wind"]),hl='mana',open=new Set(),shut=new Set();
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s){own=new Set(s.own);if(s.v2){hl=s.hl||'mana';if(s.W)W=s.W}if(s.shut)shut=new Set(s.shut)}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({own:[...own],hl,W,v2:1,shut:[...shut]}))}catch(e){}};
+const id=d=>d.s+'|'+d.n.toLowerCase(), SLOTS=[...new Set(DATA.map(d=>d.s))], TWO=new Set(['Rings','Trinkets']);
+$('#hlist').value=hl;$('#hlist').addEventListener('change',e=>{hl=e.target.value;if(PRE[hl])W=Object.assign({},PRE[hl]);wbox();draw()});
+function wbox(){const b=$('#wbox');b.innerHTML='';b.appendChild(el('span',{class:'muted'},'Healing power 1, '));for(const k in WL){const l=el('label',{},WL[k]+' '),i=el('input',{type:'number',step:.01,id:'w-'+k});i.value=W[k];i.addEventListener('input',()=>{const v=parseFloat(i.value);if(isFinite(v)){W[k]=v;draw()}});l.appendChild(i);b.appendChild(l)}}
+const score=d=>d.tv?(d.tv[hl]??d.tv.mana):d.v?d.v.hp+W.int*d.v.int+W.spi*d.v.spi+W.mp5*d.v.mp5+W.crit*d.v.crit:0;
+function rankHeal(){for(const s of SLOTS){const L=DATA.filter(d=>d.s===s&&d.k==='item'&&d.v&&(PRE[hl]||d[hl]));if(PRE[hl]){L.sort((a,b)=>score(b)-score(a)).forEach((d,i)=>{d.hr=i+1;d.sc=score(d)})}else {let n=Math.max(0,...L.map(d=>d[hl]||0));L.forEach(d=>{d.hr=d[hl]||0;d.sc=score(d)});DATA.filter(d=>d.s===s&&d.k==='item'&&d.v&&!d[hl]&&!d.tv).forEach(d=>{d.hr=++n;d.sc=score(d)})}}DATA.forEach(d=>{if(!PRE[hl]&&!d[hl]&&d.tv)d.hr=0})}
+function thresholds(){const t={};for(const s of SLOTS){for(const key of ['hr','rd']){const r=DATA.filter(d=>d.s===s&&d.k==='item'&&d[key]&&own.has(id(d))).map(d=>d[key]).sort((a,b)=>a-b);const need=TWO.has(s)?2:1;t[s+key]=r.length>=need?r[need-1]:Infinity}}return t}
+function draw(){
+  rankHeal();
+  const t=thresholds(),upH=d=>d.k==='item'&&d.hr&&!own.has(id(d))&&d.hr<t[d.s+'hr'],upD=d=>d.k==='item'&&d.rd&&!own.has(id(d))&&d.rd<t[d.s+'rd'];
+  const groups={};for(const d of DATA){if(d.k!=='item')continue;const g=groups[d.t+'|'+d.g]||(groups[d.t+'|'+d.g]={t:d.t,g:d.g,items:[]});g.items.push(d)}
+  const rows=Object.values(groups).map(g=>{const h=g.items.filter(upH),s=g.items.filter(upD),both=h.filter(x=>s.includes(x));return Object.assign(g,{h:h.length,d:s.length,both:both.length,tot:new Set([...h,...s]).size})}).sort((a,b)=>b.tot-a.tot||b.h-a.h||a.g.localeCompare(b.g));
+  const max=Math.max(1,...rows.map(r=>r.tot));
+  for(const typ of ['dungeon','other']){const tb=$('#w-'+typ);tb.innerHTML='';
+    for(const r of rows.filter(x=>x.t===typ)){const k=r.t+'|'+r.g,tr=el('tr',{class:'src'+(r.tot?'':' zero'),tabindex:0},`<td>${open.has(k)?'&#9662;':'&#9656;'} ${esc(r.g)}</td><td class="c h-ink">${r.h}</td><td class="c d-ink">${r.d}</td><td class="c">${r.both}</td><td class="c">${r.tot}</td><td><div class="barwrap" style="width:${100*r.tot/max}%"><i class="bh" style="flex:${r.h-r.both}"></i><i class="bb" style="flex:${r.both}"></i><i class="bd" style="flex:${r.d-r.both}"></i></div></td>`);
+      const tog=()=>{open.has(k)?open.delete(k):open.add(k);draw()};tr.addEventListener('click',tog);tr.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tog()}});tb.appendChild(tr);
+      if(open.has(k)){const list=r.items.slice().sort((a,b)=>((upH(b)||upD(b))-(upH(a)||upD(a)))||SLOTS.indexOf(a.s)-SLOTS.indexOf(b.s));
+        tb.appendChild(el('tr',{class:'det'},'<td colspan="6">'+list.map(d=>{const u=upH(d)||upD(d);return `<div class="it"${u?'':' style="opacity:.55"'}><span class="sl">${esc(d.s.replace(' Weapons',''))}</span><b>${esc(d.n)}</b>${d.hr?`<span class="pill h${upH(d)?' up':''}">heal ${d.hr}${d.sc!=null?' · '+d.sc.toFixed(0):''}</span>`:''}${d.rd?`<span class="pill d${upD(d)?' up':''}">shadow ${d.rd}</span>`:''}<span class="muted">${esc(d.b)}${own.has(id(d))?' · owned':u?'':' · not an upgrade'}</span></div>`}).join('')+'</td>'))}}}
+  const all=DATA.filter(d=>d.k==='item');$('#tally').textContent=`${all.filter(upH).length} healing upgrades and ${all.filter(upD).length} shadow upgrades left, ${own.size} items owned`;
+  const body=$('#slotbody');body.innerHTML='';
+  for(const s of SLOTS){const box=el('div',{class:'slot',id:'slot-'+s.replace(/[^a-z]/gi,'')}),isShut=shut.has(s),hd=el('button',{class:'sh','aria-expanded':String(!isShut)}),sc=el('div',{class:'scroll'}),tb=el('table',{},'<thead><tr><th>Have</th><th>Item</th><th class="h-ink">Healing rank and score</th><th class="d-ink">Shadow</th><th>Source</th><th>Stats</th></tr></thead>'),tbody=el('tbody');
+    const list=DATA.filter(d=>d.s===s).sort((a,b)=>(a.k!=='item')-(b.k!=='item')||((a.hr||99)-(b.hr||99))||((a.rd||99)-(b.rd||99)));let sub=false;
+    for(const d of list){if(d.k!=='item'&&!sub){sub=true;tbody.appendChild(el('tr',{class:'sub'},'<td colspan="6">Enchants and zone-specific items (not counted)</td>'))}
+      const o=own.has(id(d)),tr=el('tr',o?{class:'own'}:{}),cb=el('input',{type:'checkbox','aria-label':'I have '+d.n});cb.checked=o;cb.addEventListener('change',()=>{cb.checked?own.add(id(d)):own.delete(id(d));save();draw()});
+      const c0=el('td');if(d.k==='item')c0.appendChild(cb);tr.appendChild(c0);
+      tr.insertAdjacentHTML('beforeend',`<td class="n">${d.l?`<a href="${esc(d.l)}">${esc(d.n)}</a>`:esc(d.n)}</td><td>${d.hr&&d.k==='item'?`<span class="pill h${upH(d)?' up':''}">${d.hr}</span>${d.sc!=null?` <span class="num">${d.sc.toFixed(1)}</span>${d.tv?' <span class="muted" title="Value from the calculator trinket panel, effect included">sim</span>':d.v.fx?' <span class="muted" title="Has a use or proc effect that is not in the score">+effect</span>':''}`:''}`:''}</td><td>${d.rd&&d.k==='item'?`<span class="pill d${upD(d)?' up':''}">${d.rd}</span>`:''}</td><td class="so">${esc(d.t==='dungeon'?d.g+(d.b?', '+d.b:''):(d.b||d.g))}${d.d?` <span class="muted">(${esc(d.d)})</span>`:''}</td><td class="st">${esc(d.hs||d.ds)}${d.hs&&d.ds&&d.hs!==d.ds?'<br>'+esc(d.ds):''}</td>`);tbody.appendChild(tr)}
+    const its=list.filter(d=>d.k==='item'),nh=its.filter(upH).length,nd=its.filter(upD).length;hd.innerHTML=`<span class="ar">${isShut?'&#9656;':'&#9662;'}</span><h3>${esc(s)}</h3><span class="ct muted">${nh} healing and ${nd} shadow upgrades left</span>`;hd.addEventListener('click',()=>{shut.has(s)?shut.delete(s):shut.add(s);draw()});box.appendChild(hd);tb.appendChild(tbody);sc.appendChild(tb);if(!isShut)box.appendChild(sc);body.appendChild(box)}
+  save();
+}
+$('#exp-all').addEventListener('click',()=>{shut.clear();draw()});$('#col-all').addEventListener('click',()=>{shut=new Set(SLOTS);draw()});
+const j=$('#jump');for(const s of SLOTS){const a=el('a',{href:'#slot-'+s.replace(/[^a-z]/gi,'')},esc(s.replace(' Weapons','')));a.addEventListener('click',()=>{if(shut.has(s)){shut.delete(s);draw()}});j.appendChild(a)}
+wbox();draw();
+})();
+</script>
+</body>
+</html>
