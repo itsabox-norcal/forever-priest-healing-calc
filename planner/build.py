@@ -31,6 +31,23 @@ def stats(s):
         elif t.startswith('mana per'): o['mp5']+=v
         elif 'crit' in t: o['crit']+=v
     return o
+def stats_sh(s):
+    # Shadow scoring inputs. Conditional damage (vs Undead and so on) and use or proc effects are not counted.
+    o={'sd':0,'int':0,'spi':0,'crit':0,'hit':0,'pen':0,'mp5':0,'fx':0}
+    for part in re.split(r' / |, ',s or ''):
+        p=part.strip(); m=re.match(r'(-?\d+(?:\.\d+)?)(%?) (.+)',p)
+        if re.match(r'(On Use|Use:|Chance on|Harmful)',p): o['fx']=1; continue
+        if not m: continue
+        v=float(m.group(1)); t=m.group(3).lower()
+        if re.match(r'(spell damage|shadow power|spell power)',t):
+            if not re.match(r'(spell damage|shadow power|spell power) vs ',t): o['sd']+=v
+        elif t.startswith('intellect'): o['int']+=v
+        elif t.startswith('spirit'): o['spi']+=v
+        elif 'crit' in t: o['crit']+=v
+        elif t.startswith('hit'): o['hit']+=v
+        elif 'pierce' in t: o['pen']+=v
+        elif t.startswith('mana per'): o['mp5']+=v
+    return o
 TV=json.load(open(os.path.join(HERE,'trinkets.json')))
 # Added by hand at Peter's request; stats from the wowsims item database (item 226948), not from either sheet.
 items.append({'name':'Virtuous Belt','slot':'Waist','kind':'item','ranks':{},'source':'0.5 Questline','link':'https://forever.warcraftdb.com/data/item/226948',
@@ -60,7 +77,7 @@ for i in items:
     h=i.get('holy',{}); sh=i.get('shadow',{}); r=i['ranks']
     data.append({'n':i['name'],'s':i['slot'],'k':i['kind'],'t':typ,'g':grp,'b':det,'l':wowhead(i),
       'rs':r.get('holyShort',0),'rl':r.get('holyLong',0),'rd':r.get('shadow',0),
-      'hs':h.get('stats',''),'ds':sh.get('stats',''),'f':h.get('focus',''),'d':h.get('difficulty') or sh.get('difficulty') or '','v':stats(h.get('stats')) if h else None,'tv':TV.get(i['name'].lower())})
+      'hs':h.get('stats',''),'ds':sh.get('stats',''),'f':h.get('focus',''),'d':h.get('difficulty') or sh.get('difficulty') or '','v':stats(h.get('stats')) if h else None,'tv':TV.get(i['name'].lower()),'w':stats_sh(sh.get('stats')) if sh else None})
 html=open(os.path.join(HERE,'template.html')).read().replace('/*DATA*/',json.dumps(data,separators=(',',':'),ensure_ascii=False))
 os.makedirs(os.path.join(HERE,'dist'),exist_ok=True)
 open(os.path.join(HERE,'dist','index.html'),'w').write(html); print('built planner/dist/index.html',len(html),'bytes')

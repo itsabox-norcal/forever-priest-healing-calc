@@ -21,7 +21,7 @@ A separate page that merges two community gear lists (healing priest and shadow 
 - `planner/trinkets.json`: trinket values copied from the calculator's trinket panel (mana, middle, time).
 - `planner/parse_sheets.py`: reference only, how `items.json` was made from the downloaded .xlsx sheets.
 
-How it ranks: healing items get a score in healing power (healing power + Intellect, Spirit, MP5 and crit times stat weights) and are ranked by it within each slot. Shadow items use the shadow sheet's own order, because there are no shadow stat weights. An item is an upgrade if it ranks above the best owned item in its slot (second best for rings and trinkets). On the healing sheet, "Spell Damage" and "Spell Power" count as healing power. Set bonuses are left out of scores on purpose.
+How it ranks: healing items get a score in healing power (healing power + Intellect, Spirit, MP5 and crit times stat weights) and are ranked by it within each slot. Shadow items are scored in spell damage with the Pawn weights Peter supplied ("DPS WoWSims Weights": Intellect 0.238, Spirit 0.005, hit 9.608 and crit 13.009 per 1%, spell penetration 2.514, MP5 0.003; `SW` in `template.html`), with the shadow sheet's order as an option. Damage that only applies against one creature type, and use or proc effects, are not scored. An item is an upgrade if it ranks above the best owned item in its slot (second best for rings and trinkets). On the healing sheet, "Spell Damage" and "Spell Power" count as healing power. Set bonuses are left out of scores on purpose.
 
 **The planner does not use the calculator's math yet.** Its stat weights (in `PRE` inside `template.html`: Intellect 0.96, Spirit 1.15, MP5 2.56, crit 7.1 when mana is the limit) and `trinkets.json` are a snapshot copied on 7 Dec 2026 from the calculator at Peter's stats. Next task: have the planner compute them from `src/model.js` so one change to his stats updates both pages.
 
@@ -68,7 +68,7 @@ Gnome priest, level 60. Unbuffed panel: 547 healing power, 281 Intellect, 242 Sp
 - Trinket effects other than Royal Seal and Second Wind are from a community sheet, not yet checked against game data.
 - His off-hand item is unknown.
 - Link the planner to the calculator's model (see the planner section).
-- No shadow stat weights exist, so shadow items are in sheet order; Virtuous Cord was placed last for shadow by judgment.
+- Shadow weights are a fixed Pawn string, not computed from Peter's shadow gear.
 - The planner now syncs ticks to Peter's account (artifact `db` and `user` capabilities, one private document at `data/users/<id>/planner`, newest change wins, browsers from before syncing merge their ticks in). The calculator's settings are still saved per browser only.
 - Ideas raised but not built: importing a Warcraft Logs report, scoring a full gear database, a second-by-second fight sim.
 
