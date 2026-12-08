@@ -28,6 +28,7 @@ const dec8 = [ // label, state, spell, rank, tooltip heal, tooltip mana, tooltip
   ['geared', panel(551, 286, 242, 5.6), 'poh', 4, 815, 1030, 3],
   ['naked', panel(31, 135, 125, 3.1), 'gh', 4, 2006, 557, 2.6], ['naked', panel(31, 135, 125, 3.1), 'fh', 7, 940.5, 380, 1.5],
   ['naked', panel(31, 135, 125, 3.1), 'poh', 4, 651, 1030, 3],
+  ['naked', panel(31, 135, 125, 3.1), 'fh', 1, 225.5, 125, 1.5], // old rank at the 10% floor
 ];
 for (const [label, s, k, r, heal, mana, cast] of dec8) {
   const c = M.spellCalc(s, M.SPELL_BY_KEY[k], r, 1, 0);
