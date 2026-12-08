@@ -55,7 +55,9 @@ Power Word: Shield 10 = 982 for 450 mana. Shield 9 = 823 for 382. Renew 9 = 1,61
 
 Tooltips at 551 healing power and naked at 31, all within 1 of the model: Greater Heal 4 = 2,389 to 2,603 and 1,899 to 2,113 for 557 mana, 2.6 s. Flash Heal 7 = 1,111 to 1,261 and 865 to 1,016 for 380. Prayer of Healing 4 = 797 to 833 and 633 to 669 for 1,030. Flash Heal 1 naked = 203 to 248 for 125. Real hits for all of these landed inside the tooltip ranges, and three crits were exactly 1.5 times a hit in range.
 
-**Tooltips ignore the downrank penalty.** Greater Heal rank 1 at 555 healing power: tooltip says 1,424 to 1,535 (full coefficient), but 10 real casts ran 1,379 to 1,442, average 1,410. The model's 85% share gives 1,344 to 1,458, middle 1,401. Fitting the casts gives 87% plus or minus 2. So trust the model and the combat log over the tooltip for old ranks, and do not trust the ForeverRank addon's HPM for old ranks either (it copies the tooltip).
+**Tooltips ignore the downrank penalty.** Greater Heal rank 1 at 555 healing power: tooltip says 1,424 to 1,535 (full coefficient), but 10 real casts ran 1,379 to 1,442, average 1,410. The model's 85% share gives 1,344 to 1,458, middle 1,401. Fitting the casts gives 87% plus or minus 2. Flash Heal rank 1 at 555 healing power: 7 casts ran 238 to 260, average 251, against the model's 250 (the 10% floor; the addon implied about 499). So trust the model and the combat log over the tooltip for old ranks, and do not trust the ForeverRank addon's HPM for old ranks either (it copies the tooltip).
+
+One unexplained hit: a geared Flash Heal 7 landed for 1,098 when the tooltip and model minimum is 1,113 (five other casts were in range, average on target). Watch for hits outside the range in raid logs; averages are what the model uses, so nothing changes yet.
 
 ## Peter's character (the page defaults)
 
