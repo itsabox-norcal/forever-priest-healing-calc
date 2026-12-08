@@ -1,0 +1,878 @@
+{
+"Chest|alanna's embrace": [
+"item",
+13314
+],
+"Chest|embrace of the wind serpent": [
+"item",
+12462
+],
+"Chest|felcloth robe": [
+"item",
+14106
+],
+"Chest|master's vest/master's robe of healing": [
+"item",
+10246
+],
+"Chest|master's vest/master's robe of shadow wrath": [
+"item",
+10246
+],
+"Chest|mystic rugged armor kit": [
+"item",
+252487
+],
+"Chest|robe of everlasting night": [
+"item",
+18385
+],
+"Chest|robe of winter night": [
+"item",
+14136
+],
+"Chest|robes of dark summons": [
+"item",
+280057
+],
+"Chest|robes of the exalted": [
+"item",
+13346
+],
+"Chest|shaper's robe": [
+"item",
+287037
+],
+"Chest|stormcloth vest": [
+"item",
+10020
+],
+"Chest|truefaith vestments": [
+"item",
+14154
+],
+"Chest|virtuous gown": [
+"item",
+226960
+],
+"Chest|virtuous robe": [
+"item",
+226945
+],
+"Cloak|amplifying cloak": [
+"item",
+18350
+],
+"Cloak|arcanoweave cloak": [
+"item",
+272411
+],
+"Cloak|archivist cape of healing": [
+"item",
+13386
+],
+"Cloak|battle healer's cloak / caretaker's cape": [
+"item",
+19526
+],
+"Cloak|cloak of the cosmos": [
+"item",
+18389
+],
+"Cloak|drape of recovery": [
+"item",
+272413
+],
+"Cloak|enchant cloak - greater resistance": [
+"spell",
+20014
+],
+"Cloak|hide of the wild": [
+"item",
+18510
+],
+"Cloak|master's cloak/masterwork cape of healing": [
+"item",
+10249
+],
+"Cloak|master's cloak/masterwork cape of shadow wrath": [
+"item",
+10249
+],
+"Cloak|soulwoven drape": [
+"item",
+276072
+],
+"Cloak|spritecaster cape": [
+"item",
+11623
+],
+"Feet|black sandals": [
+"item",
+254113
+],
+"Feet|boots of the full moon": [
+"item",
+18507
+],
+"Feet|enchant boots - speed": [
+"spell",
+1328948
+],
+"Feet|gilded sandals": [
+"item",
+254107
+],
+"Feet|master's boots/eternal boots of healing": [
+"item",
+10247
+],
+"Feet|master's boots/eternal boots of shadow wrath": [
+"item",
+10247
+],
+"Feet|mooncloth boots": [
+"item",
+15802
+],
+"Feet|mystic rugged armor kit": [
+"item",
+252487
+],
+"Feet|ogreseer tower boots": [
+"item",
+13282
+],
+"Feet|omnicast boots": [
+"item",
+11822
+],
+"Feet|premier centurion's satin boots": [
+"item",
+272570
+],
+"Feet|premier mooncloth boots": [
+"item",
+273443
+],
+"Feet|swarmtender's footpads": [
+"item",
+275609
+],
+"Feet|venomspew footpads": [
+"item",
+275606
+],
+"Feet|virtuous slippers": [
+"item",
+226959
+],
+"Hands|atal'ai gloves of healing": [
+"item",
+10787
+],
+"Hands|atal'ai gloves of shadow wrath": [
+"item",
+10787
+],
+"Hands|desert bloom gloves": [
+"item",
+20717
+],
+"Hands|felcloth gloves": [
+"item",
+18407
+],
+"Hands|gilded gloves": [
+"item",
+254095
+],
+"Hands|gloves of spell mastery": [
+"item",
+14146
+],
+"Hands|hands of power": [
+"item",
+13253
+],
+"Hands|hands of the exalted herald": [
+"item",
+12554
+],
+"Hands|master's gloves/eternal gloves of healing": [
+"item",
+10251
+],
+"Hands|master's gloves/eternal gloves of shadow wrath": [
+"item",
+10251
+],
+"Hands|mooncloth gloves": [
+"item",
+18409
+],
+"Hands|mystic rugged armor kit": [
+"item",
+252487
+],
+"Hands|revelosh's gloves of healing": [
+"item",
+9390
+],
+"Hands|revelosh's gloves of shadow wrath": [
+"item",
+9390
+],
+"Hands|theramore handwraps": [
+"item",
+271945
+],
+"Hands|virtuous mitts": [
+"item",
+226950
+],
+"Head|arcanum of focus": [
+"item",
+18330
+],
+"Head|bad hat": [
+"item",
+260212
+],
+"Head|brewmancer nightcap": [
+"item",
+276877
+],
+"Head|cassandra's grace": [
+"item",
+13102
+],
+"Head|crimson felt hat": [
+"item",
+18727
+],
+"Head|earthenweave crown": [
+"item",
+254137
+],
+"Head|eternal crown/master's hat of healing": [
+"item",
+14332
+],
+"Head|eternal crown/master's hat of shadow wrath": [
+"item",
+14332
+],
+"Head|felcloth hood": [
+"item",
+14111
+],
+"Head|green lens of healing": [
+"item",
+10504
+],
+"Head|green lens of shadow wrath": [
+"item",
+10504
+],
+"Head|mooncloth circlet": [
+"item",
+14140
+],
+"Head|spellweaver's turban": [
+"item",
+22267
+],
+"Head|virtuous cowl": [
+"item",
+226957
+],
+"Head|virtuous crown": [
+"item",
+226947
+],
+"Legs|arcanum of focus": [
+"item",
+18330
+],
+"Legs|felcloth pants": [
+"item",
+14107
+],
+"Legs|leggings of torment": [
+"item",
+22342
+],
+"Legs|master's leggings/high councilor's pants of healing": [
+"item",
+10252
+],
+"Legs|master's leggings/high councilor's pants of shadow wrath": [
+"item",
+10252
+],
+"Legs|mooncloth leggings": [
+"item",
+14137
+],
+"Legs|outrider's silk leggings": [
+"item",
+22747
+],
+"Legs|outrider's silk leggings / sentinel's silk leggings": [
+"item",
+22747
+],
+"Legs|padre's trousers": [
+"item",
+18386
+],
+"Legs|senior designer's pantaloons": [
+"item",
+11841
+],
+"Legs|skyshroud leggings": [
+"item",
+13170
+],
+"Legs|threadbare trousers": [
+"item",
+18346
+],
+"Legs|virtuous leggings": [
+"item",
+226956
+],
+"Legs|virtuous skirt": [
+"item",
+226946
+],
+"Neck|amulet of the redeemed": [
+"item",
+22327
+],
+"Neck|animated chain necklace": [
+"item",
+18723
+],
+"Neck|beads of ogre mojo": [
+"item",
+22149
+],
+"Neck|black horn necklace": [
+"item",
+279863
+],
+"Neck|dark advisor's pendant": [
+"item",
+18691
+],
+"Neck|demon worshipper's necklace": [
+"item",
+287035
+],
+"Neck|emberfury talisman": [
+"item",
+12929
+],
+"Neck|enchant necklace - healing power": [
+"spell",
+1249058
+],
+"Neck|glowing eye of mordresh": [
+"item",
+10769
+],
+"Neck|heart of the fiend": [
+"item",
+13960
+],
+"Neck|jeweled amulet of cainwyn": [
+"item",
+1443
+],
+"Neck|nacreous shell necklace": [
+"item",
+22403
+],
+"Neck|orb of the darkmoon": [
+"item",
+19426
+],
+"Neck|tooth of gnarr": [
+"item",
+13141
+],
+"Off-Hands|brightly glowing stone": [
+"item",
+18523
+],
+"Off-Hands|drakestone of healing": [
+"item",
+10796
+],
+"Off-Hands|drakestone of shadow wrath": [
+"item",
+10796
+],
+"Off-Hands|enchant off-hand - wisdom": [
+"spell",
+1219579
+],
+"Off-Hands|lei of the lifegiver": [
+"item",
+19312
+],
+"Off-Hands|master's rod/eternal rod of healing": [
+"item",
+15942
+],
+"Off-Hands|master's rod/eternal rod of shadow wrath": [
+"item",
+15942
+],
+"Off-Hands|obsidian bauble": [
+"item",
+18316
+],
+"Off-Hands|penelope's rose": [
+"item",
+15805
+],
+"Off-Hands|spirit of aquementus": [
+"item",
+11904
+],
+"Off-Hands|therazane's touch": [
+"item",
+19315
+],
+"Off-Hands|tome of divine right": [
+"item",
+22319
+],
+"Off-Hands|tome of shadow force": [
+"item",
+19309
+],
+"Off-Hands|tome of the lost": [
+"item",
+22253
+],
+"One-Handed Weapons|blade of the new moon": [
+"item",
+18372
+],
+"One-Handed Weapons|dire nail of the prophet": [
+"item",
+10828
+],
+"One-Handed Weapons|enchant weapon - insight": [
+"spell",
+1248757
+],
+"One-Handed Weapons|gift of the elven magi": [
+"item",
+13360
+],
+"One-Handed Weapons|grove subjugator's blade": [
+"item",
+287034
+],
+"One-Handed Weapons|hammer of revitalization": [
+"item",
+22315
+],
+"One-Handed Weapons|hand of edward the odd": [
+"item",
+2243
+],
+"One-Handed Weapons|lorespinner": [
+"item",
+18491
+],
+"One-Handed Weapons|mastersmith's hammer": [
+"item",
+18048
+],
+"One-Handed Weapons|masterwork crimson hammer": [
+"item",
+276404
+],
+"One-Handed Weapons|sageclaw": [
+"item",
+20070
+],
+"One-Handed Weapons|scepter of the unholy": [
+"item",
+13349
+],
+"One-Handed Weapons|the hammer of grace": [
+"item",
+11923
+],
+"Rings|band of mending": [
+"item",
+22334
+],
+"Rings|blessed band of light": [
+"item",
+272407
+],
+"Rings|channeler's ring": [
+"item",
+272406
+],
+"Rings|don julio's band": [
+"item",
+19325
+],
+"Rings|don mauricio's band of domination": [
+"item",
+22433
+],
+"Rings|don rodrigo's band": [
+"item",
+21563
+],
+"Rings|emperor's seal of healing": [
+"item",
+11934
+],
+"Rings|emperor's seal of shadow wrath": [
+"item",
+11934
+],
+"Rings|fordring's seal": [
+"item",
+16058
+],
+"Rings|rosewine circle": [
+"item",
+13178
+],
+"Rings|rune band of wizardry": [
+"item",
+22339
+],
+"Rings|runed ring of healing": [
+"item",
+862
+],
+"Rings|songstone of ironforge/eye of orgrimmar": [
+"item",
+12543
+],
+"Shoulders|argent shoulders": [
+"item",
+19059
+],
+"Shoulders|burial shawl": [
+"item",
+18681
+],
+"Shoulders|earthenweave mantle": [
+"item",
+254119
+],
+"Shoulders|felcloth shoulders": [
+"item",
+14112
+],
+"Shoulders|mantle of lost hope": [
+"item",
+22234
+],
+"Shoulders|mantle of the timbermaw": [
+"item",
+19050
+],
+"Shoulders|master's mantle/eternal spaulders of healing": [
+"item",
+10253
+],
+"Shoulders|master's mantle/eternal spaulders of shadow wrath": [
+"item",
+10253
+],
+"Shoulders|mooncloth shoulders": [
+"item",
+14139
+],
+"Shoulders|nethergeld shoulders": [
+"item",
+254049
+],
+"Shoulders|premier mooncloth mantle": [
+"item",
+272678
+],
+"Shoulders|virtuous epaulets": [
+"item",
+226955
+],
+"Shoulders|virtuous mantle": [
+"item",
+226951
+],
+"Trinkets|briarwood reed": [
+"item",
+12930
+],
+"Trinkets|burst of knowledge": [
+"item",
+11832
+],
+"Trinkets|chained essence of eranikus": [
+"item",
+10455
+],
+"Trinkets|cleansed vilebranch icon / jewel of the guard captain": [
+"item",
+270276
+],
+"Trinkets|darkmoon card: blue dragon": [
+"item",
+19288
+],
+"Trinkets|dormant heart of the mountain": [
+"item",
+249473
+],
+"Trinkets|draconic infused emblem": [
+"item",
+22268
+],
+"Trinkets|eye of the beast": [
+"item",
+13968
+],
+"Trinkets|mindtap talisman": [
+"item",
+18371
+],
+"Trinkets|royal seal of eldre'thalas": [
+"item",
+18469
+],
+"Trinkets|rune of the dawn": [
+"item",
+19812
+],
+"Trinkets|second wind": [
+"item",
+11819
+],
+"Trinkets|serenity field": [
+"item",
+272439
+],
+"Trinkets|weakness analyzer": [
+"item",
+272438
+],
+"Two-Handed Weapons|argent crusader": [
+"item",
+13249
+],
+"Two-Handed Weapons|crackling staff": [
+"item",
+19102
+],
+"Two-Handed Weapons|enchant 2h weapon - mighty healing power": [
+"spell",
+1248636
+],
+"Two-Handed Weapons|glowing brightwood staff": [
+"item",
+812
+],
+"Two-Handed Weapons|guiding stave of wisdom": [
+"item",
+11932
+],
+"Two-Handed Weapons|headmaster's charge": [
+"item",
+13937
+],
+"Two-Handed Weapons|ironbark staff": [
+"item",
+20069
+],
+"Two-Handed Weapons|kindling stave": [
+"item",
+11750
+],
+"Two-Handed Weapons|lord valthalak's staff of command": [
+"item",
+22335
+],
+"Two-Handed Weapons|nanaya's control spire": [
+"item",
+280023
+],
+"Two-Handed Weapons|quel'dorai channeling rod": [
+"item",
+18311
+],
+"Two-Handed Weapons|redemption": [
+"item",
+22406
+],
+"Two-Handed Weapons|resurgence rod": [
+"item",
+17743
+],
+"Two-Handed Weapons|rod of the ogre magi": [
+"item",
+18534
+],
+"Two-Handed Weapons|staff of metanoia": [
+"item",
+22394
+],
+"Waist|ban'thok sash": [
+"item",
+11662
+],
+"Waist|belt of the archmage": [
+"item",
+18405
+],
+"Waist|black waistcord": [
+"item",
+254087
+],
+"Waist|briny sash": [
+"item",
+274605
+],
+"Waist|earthenweave cord": [
+"item",
+254077
+],
+"Waist|gilded waistcord": [
+"item",
+254081
+],
+"Waist|highlander's cloth girdle": [
+"item",
+20047
+],
+"Waist|magician's cord": [
+"item",
+272393
+],
+"Waist|master's belt/eternal cord of healing": [
+"item",
+10255
+],
+"Waist|master's belt/eternal cord of shadow wrath": [
+"item",
+10255
+],
+"Waist|penitent's cinch": [
+"item",
+272394
+],
+"Waist|whipvine cord": [
+"item",
+18327
+],
+"Waist|wisdom of the timbermaw": [
+"item",
+19047
+],
+"Wands|bonecreeper stylus": [
+"item",
+13938
+],
+"Wands|brilliant wand": [
+"item",
+249385
+],
+"Wands|lunar wand of healing": [
+"item",
+15283
+],
+"Wands|lunar wand of shadow wrath": [
+"item",
+15283
+],
+"Wands|oblivion's touch": [
+"item",
+18761
+],
+"Wands|ritssyn's wand of bad mojo": [
+"item",
+22408
+],
+"Wands|skul's ghastly touch": [
+"item",
+13396
+],
+"Wands|wand of eternal light": [
+"item",
+22254
+],
+"Wands|woestave": [
+"item",
+20082
+],
+"Wrists|dryad's wrist bindings": [
+"item",
+19595
+],
+"Wrists|earthenweave cuffs": [
+"item",
+254131
+],
+"Wrists|enchant bracer - healing power": [
+"spell",
+23802
+],
+"Wrists|flameweave cuffs of healing": [
+"item",
+11766
+],
+"Wrists|flameweave cuffs of shadow wrath": [
+"item",
+11766
+],
+"Wrists|master's bracers/eternal bindings of healing": [
+"item",
+10248
+],
+"Wrists|master's bracers/eternal bindings of shadow wrath": [
+"item",
+10248
+],
+"Wrists|netherpearl cuffs": [
+"item",
+254067
+],
+"Wrists|sublime wristguards": [
+"item",
+18497
+],
+"Wrists|tearfall bracers of healing": [
+"item",
+13409
+],
+"Wrists|tearfall bracers of shadow wrath": [
+"item",
+13409
+],
+"Wrists|verek's loyal wraps": [
+"item",
+276884
+],
+"Wrists|virtuous bracers": [
+"item",
+226949
+],
+"Wrists|wyrmthalak's shackles": [
+"item",
+13958
+]
+}

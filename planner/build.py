@@ -46,12 +46,19 @@ items=[i for i in items if not (DROP.search(i['name']) and 'Wand of Eternal Ligh
 DROP2=re.compile(r"cassandra's grace|earthenweave crown|tearfall bracers of healing|flameweave cuffs of healing|revelosh'?s? gloves of healing|orb of the darkmoon|tooth of gnarr|glowing eye of mordresh|theramore.*wraps|briny sash|earthenweave cord|gilded waistcord|mooncloth leggings|outrider's silk leggings / sentinel|premier mooncloth boots|runed ring.*healing",re.I)   # removed at Peter's request
 items=[i for i in items if not DROP2.search(i['name'])]
 print('kept',len(items))
+# Wowhead links: item or spell IDs looked up once from the game data (item_ids.json); anything without an ID links to a Wowhead search.
+import urllib.parse
+IDS=json.load(open(os.path.join(HERE,'item_ids.json')))
+def wowhead(i):
+    m=re.search(r'/data/(item|spell)/(\d+)',i['link'] or ''); v=[m.group(1),int(m.group(2))] if m else IDS.get(i['slot']+'|'+i['name'].lower())
+    if v: return 'https://www.wowhead.com/forever/%s=%d'%(v[0],v[1])
+    return 'https://www.wowhead.com/forever/search?q='+urllib.parse.quote(i['name'].split(' / ')[0])
 data=[]
 for i in items:
     if i['slot']=='Trinkets' and i['kind']=='biome' and i.get('holy'): i['kind']='item'
     typ,grp,det=classify(i['source'])
     h=i.get('holy',{}); sh=i.get('shadow',{}); r=i['ranks']
-    data.append({'n':i['name'],'s':i['slot'],'k':i['kind'],'t':typ,'g':grp,'b':det,'l':i['link'] or '',
+    data.append({'n':i['name'],'s':i['slot'],'k':i['kind'],'t':typ,'g':grp,'b':det,'l':wowhead(i),
       'rs':r.get('holyShort',0),'rl':r.get('holyLong',0),'rd':r.get('shadow',0),
       'hs':h.get('stats',''),'ds':sh.get('stats',''),'f':h.get('focus',''),'d':h.get('difficulty') or sh.get('difficulty') or '','v':stats(h.get('stats')) if h else None,'tv':TV.get(i['name'].lower())})
 html=open(os.path.join(HERE,'template.html')).read().replace('/*DATA*/',json.dumps(data,separators=(',',':'),ensure_ascii=False))

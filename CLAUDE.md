@@ -17,6 +17,7 @@ A separate page that merges two community gear lists (healing priest and shadow 
 - `planner/items.json`: every item from both sheets, already extracted (slot, source, stats, each sheet's rank).
 - `planner/build.py`: filters and classifies the items and writes `planner/dist/index.html`. Run `python3 planner/build.py`. Items Peter asked to remove or add by hand are listed near the top of this file (`DROP`, `DROP2`, and the `items.append` blocks), each with a comment.
 - `planner/template.html`: the page. `/*DATA*/` marks where the item data is inlined.
+- `planner/item_ids.json`: item and spell IDs looked up once from the wowsims game data, used to link each item to `wowhead.com/forever/item=<id>`. Items without an ID link to a Wowhead search.
 - `planner/trinkets.json`: trinket values copied from the calculator's trinket panel (mana, middle, time).
 - `planner/parse_sheets.py`: reference only, how `items.json` was made from the downloaded .xlsx sheets.
 
