@@ -51,6 +51,12 @@ Spell base values, per-level scaling, coefficients, costs and max levels are gam
 
 Power Word: Shield 10 = 982 for 450 mana. Shield 9 = 823 for 382. Renew 9 = 1,616 for 328. Renew 1 = 132 for 27. Prayer of Mending 3 = 748 for 298. These are the cases in the test.
 
+## Verified in game (8 Dec 2026, Divine Fury 4/5)
+
+Tooltips at 551 healing power and naked at 31, all within 1 of the model: Greater Heal 4 = 2,389 to 2,603 and 1,899 to 2,113 for 557 mana, 2.6 s. Flash Heal 7 = 1,111 to 1,261 and 865 to 1,016 for 380. Prayer of Healing 4 = 797 to 833 and 633 to 669 for 1,030. Flash Heal 1 naked = 203 to 248 for 125. Real hits for all of these landed inside the tooltip ranges, and three crits were exactly 1.5 times a hit in range.
+
+**Tooltips ignore the downrank penalty.** Greater Heal rank 1 at 555 healing power: tooltip says 1,424 to 1,535 (full coefficient), but 10 real casts ran 1,379 to 1,442, average 1,410. The model's 85% share gives 1,344 to 1,458, middle 1,401. Fitting the casts gives 87% plus or minus 2. So trust the model and the combat log over the tooltip for old ranks, and do not trust the ForeverRank addon's HPM for old ranks either (it copies the tooltip).
+
 ## Peter's character (the page defaults)
 
 Gnome priest, level 60. Unbuffed panel: 547 healing power, 281 Intellect, 242 Spirit, 5.5% crit, 12 MP5 on gear, 5,577 mana. Spec 17 Discipline / 33 Holy: Twin Disciplines 5, Mental Strength 5, Mental Agility 3, Inner Focus, Meditation 3, Improved Renew 3, Holy Specialization 5, Divine Fury 5, Holy Nova, Improved Healing 3, Holy Binding, Litany of Light 2, Spirit of Redemption, Spiritual Guidance 5, Spiritual Healing 3, Prayer of Mending. Main hand Lorespinner (one-hander), no weapon enchant yet, no dungeon set bonus yet. Trinkets: Royal Seal of Eldre'Thalas and Second Wind. He never stops casting in raids (zero time outside the five-second rule) and keeps Prayer of Mending on cooldown.

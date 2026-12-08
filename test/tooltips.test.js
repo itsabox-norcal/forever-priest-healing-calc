@@ -36,6 +36,14 @@ for (const [label, s, k, r, heal, mana, cast] of dec8) {
   if (!ok) fail++;
   console.log(ok ? 'ok  ' : 'FAIL', label, k, r, 'heal', c.hit.toFixed(1), 'vs', heal, '| mana', c.cost.toFixed(1), 'vs', mana, '| cast', c.time.toFixed(2), 'vs', cast);
 }
+// Downranking, from real casts (8 Dec 2026). The tooltip ignores the downrank penalty, so it is not used here.
+// Greater Heal rank 1 at 555 healing power: 10 casts averaged 1,409.6 (crit divided by 1.5). Tooltip claimed 1,424 to 1,535.
+{
+  const c = M.spellCalc(panel(555, 286, 258, 5.6), M.SPELL_BY_KEY.gh, 1, 1, 0), seen = 1409.6;
+  const ok = Math.abs(c.hit - seen) < 21 && Math.abs(c.cost - 314) < 1;   // 21 = two standard errors of a 10 cast average
+  if (!ok) fail++;
+  console.log(ok ? 'ok  ' : 'FAIL', 'combat log gh 1 heal', c.hit.toFixed(1), 'vs average seen', seen, '| mana', c.cost.toFixed(1), 'vs 314');
+}
 const w = M.weights(M.DEFAULTS);
 for (const k in w.out) if (!isFinite(w.out[k].blend)) { fail++; console.log('FAIL weight', k); }
 console.log(fail ? fail + ' failed' : 'all passed');
