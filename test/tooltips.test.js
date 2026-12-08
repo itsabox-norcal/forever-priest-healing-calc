@@ -47,6 +47,13 @@ for (const [label, s, k, r, heal, mana, cast] of dec8) {
   if (!ok) fail++;
   console.log(ok ? 'ok  ' : 'FAIL', 'combat log gh 1 heal', c.hit.toFixed(1), 'vs average seen', seen, '| mana', c.cost.toFixed(1), 'vs 314');
 }
+// Greater Heal rank 2 at 551 healing power: 10 casts averaged 1,756.5. No penalty at this rank.
+{
+  const c = M.spellCalc(panel(551, 286, 242, 5.6), M.SPELL_BY_KEY.gh, 2, 1, 0), seen = 1756.5;
+  const ok = Math.abs(c.hit - seen) < 25;
+  if (!ok) fail++;
+  console.log(ok ? 'ok  ' : 'FAIL', 'combat log gh 2 heal', c.hit.toFixed(1), 'vs average seen', seen);
+}
 // Flash Heal rank 1 at 555 healing power: 7 casts averaged 250.9. This is the 10% floor (a 0% floor would give 224).
 {
   const c = M.spellCalc(panel(555, 286, 258, 5.6), M.SPELL_BY_KEY.fh, 1, 1, 0), seen = 250.9;
