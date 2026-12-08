@@ -62,6 +62,9 @@ DROP=re.compile(r"(^|/|\s)(Master's|Eternal)\s|of Shadow Wrath",re.I)
 items=[i for i in items if not (DROP.search(i['name']) and 'Wand of Eternal Light' not in i['name'])]
 DROP2=re.compile(r"cassandra's grace|earthenweave crown|tearfall bracers of healing|flameweave cuffs of healing|revelosh'?s? gloves of healing|crimson felt hat|felcloth hood|brewmancer nightcap|orb of the darkmoon|tooth of gnarr|glowing eye of mordresh|theramore.*wraps|briny sash|earthenweave cord|gilded waistcord|mooncloth leggings|outrider's silk leggings / sentinel|premier mooncloth boots|runed ring.*healing",re.I)   # removed at Peter's request
 items=[i for i in items if not DROP2.search(i['name'])]
+# Removed at Peter's request: anything that needs Exalted with a battleground faction.
+PVP_EX=lambda s: bool(re.search(r'exalted',s or '',re.I) and re.search(r'warsong|alterac|arathi',s or '',re.I))
+items=[i for i in items if not PVP_EX(i['source'])]
 print('kept',len(items))
 # Wowhead links: item or spell IDs looked up once from the game data (item_ids.json); anything without an ID links to a Wowhead search.
 import urllib.parse
