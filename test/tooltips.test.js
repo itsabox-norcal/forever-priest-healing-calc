@@ -27,6 +27,8 @@ const dec8 = [ // label, state, spell, rank, tooltip heal, tooltip mana, tooltip
   ['geared', panel(551, 286, 242, 5.6), 'gh', 4, 2496, 557, 2.6], ['geared', panel(551, 286, 242, 5.6), 'fh', 7, 1186, 380, 1.5],
   ['geared', panel(551, 286, 242, 5.6), 'poh', 4, 815, 1030, 3],
   ['geared', panel(555, 286, 258, 5.6), 'fh', 7, 1188, 380, 1.5],
+  ['geared', panel(555, 286, 258, 5.6), 'pom', 3, 752, 298, 1.5], ['geared', panel(555, 286, 258, 5.6), 'renew', 9, 1627, 328, 1.5],
+  ['geared', panel(555, 286, 258, 5.6), 'renew', 8, 1414, 274, 1.5], ['geared', panel(555, 286, 258, 5.6), 'renew', 7, 1228, 225, 1.5], // instants: 1.5 is the global cooldown
   ['naked', panel(31, 135, 125, 3.1), 'gh', 4, 2006, 557, 2.6], ['naked', panel(31, 135, 125, 3.1), 'fh', 7, 940.5, 380, 1.5],
   ['naked', panel(31, 135, 125, 3.1), 'poh', 4, 651, 1030, 3],
   ['naked', panel(31, 135, 125, 3.1), 'fh', 1, 225.5, 125, 1.5], // old rank at the 10% floor
