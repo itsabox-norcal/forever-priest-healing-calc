@@ -54,6 +54,16 @@ for (const [label, s, k, r, heal, mana, cast] of dec8) {
   if (!ok) fail++;
   console.log(ok ? 'ok  ' : 'FAIL', 'combat log fh 1 heal', c.hit.toFixed(1), 'vs average seen', seen);
 }
+// Renew, one cast of every rank at 551 healing power: average non-crit tick seen in the combat log (5 ticks per cast).
+// Ticks have no random spread, so this checks the whole downranking curve (10%, 10%, 10%, 15%, 45%, 75%, 100%, 100%, 100%).
+{
+  const ticks = [26.25, 34.4, 48, 64.2, 120, 181.5, 245, 281.8, 324.3], s = panel(551, 286, 242, 5.6);
+  ticks.forEach((seen, i) => {
+    const c = M.spellCalc(s, M.SPELL_BY_KEY.renew, i + 1, 1, 0), ok = Math.abs(c.hit / 5 - seen) < 0.6;
+    if (!ok) fail++;
+    console.log(ok ? 'ok  ' : 'FAIL', 'combat log renew', i + 1, 'tick', (c.hit / 5).toFixed(2), 'vs seen', seen, '| share kept', c.keep.toFixed(2));
+  });
+}
 const w = M.weights(M.DEFAULTS);
 for (const k in w.out) if (!isFinite(w.out[k].blend)) { fail++; console.log('FAIL weight', k); }
 console.log(fail ? fail + ' failed' : 'all passed');
