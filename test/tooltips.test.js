@@ -16,6 +16,25 @@ for (const [k, r, heal, mana] of cases) {
   if (!ok) fail++;
   console.log(ok ? 'ok  ' : 'FAIL', k, r, 'heal', c.hit.toFixed(1), 'vs', heal, '| mana', c.cost.toFixed(1), 'vs', mana);
 }
+// Tooltips and combat log read in game on 8 Dec 2026 (Divine Fury 4/5 at the time).
+// Tooltip heal is the middle of the range shown. Geared: 551 healing power. Naked: 31 healing power.
+function panel(hp, int, spirit, crit) {
+  const s = JSON.parse(JSON.stringify(st));
+  Object.assign(s, { hp, int, spirit, crit }); s.t.dFury = 4;
+  return M.applyBuffs(s);
+}
+const dec8 = [ // label, state, spell, rank, tooltip heal, tooltip mana, tooltip cast time
+  ['geared', panel(551, 286, 242, 5.6), 'gh', 4, 2496, 557, 2.6], ['geared', panel(551, 286, 242, 5.6), 'fh', 7, 1186, 380, 1.5],
+  ['geared', panel(551, 286, 242, 5.6), 'poh', 4, 815, 1030, 3],
+  ['naked', panel(31, 135, 125, 3.1), 'gh', 4, 2006, 557, 2.6], ['naked', panel(31, 135, 125, 3.1), 'fh', 7, 940.5, 380, 1.5],
+  ['naked', panel(31, 135, 125, 3.1), 'poh', 4, 651, 1030, 3],
+];
+for (const [label, s, k, r, heal, mana, cast] of dec8) {
+  const c = M.spellCalc(s, M.SPELL_BY_KEY[k], r, 1, 0);
+  const ok = Math.abs(c.hit - heal) < 1 && Math.abs(c.cost - mana) < 1 && Math.abs(c.time - cast) < 0.01;
+  if (!ok) fail++;
+  console.log(ok ? 'ok  ' : 'FAIL', label, k, r, 'heal', c.hit.toFixed(1), 'vs', heal, '| mana', c.cost.toFixed(1), 'vs', mana, '| cast', c.time.toFixed(2), 'vs', cast);
+}
 const w = M.weights(M.DEFAULTS);
 for (const k in w.out) if (!isFinite(w.out[k].blend)) { fail++; console.log('FAIL weight', k); }
 console.log(fail ? fail + ' failed' : 'all passed');
