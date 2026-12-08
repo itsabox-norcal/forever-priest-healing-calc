@@ -34,6 +34,7 @@ a{color:inherit} button,select,input{font:inherit;color:inherit} :focus-visible{
   <h1>Forever Priest Gear Planner</h1>
   <p class="muted">The healing and shadow priest gear lists in one place. Tick the items you own under each slot, and the page counts what is still an upgrade from each dungeon and source.</p>
   <div class="ctl"><label>Rank healing items by <select id="hlist"><option value="mana">My weights: mana is the limit</option><option value="mid">My weights: middle of the slider</option><option value="time">My weights: time is the limit</option><option value="rl">Sheet order: long fights</option><option value="rs">Sheet order: short fights</option></select></label><span id="wbox"></span><span id="tally" class="muted"></span></div>
+  <p class="muted" id="syncnote" style="font-size:13px;margin-top:8px">Your ticks are saved in this browser.</p>
 </header>
 
 <style>
@@ -73,9 +74,21 @@ const DATA=[{"n":"Mooncloth Circlet","s":"Head","k":"item","t":"other","g":"Craf
 const KEY='fpgear-v1',$=s=>document.querySelector(s),el=(t,a={},h='')=>{const e=document.createElement(t);for(const k in a)e.setAttribute(k,a[k]);e.innerHTML=h;return e};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const PRE={mana:{int:.96,spi:1.15,mp5:2.56,crit:7.1},mid:{int:.55,spi:.71,mp5:1.28,crit:7.08},time:{int:.14,spi:.27,mp5:0,crit:7.1}},WL={int:'Intellect',spi:'Spirit',mp5:'MP5',crit:'Crit 1%'};let W=Object.assign({},PRE.mana);
-let own=new Set(["One-Handed Weapons|lorespinner","Trinkets|royal seal of eldre'thalas","Trinkets|second wind"]),hl='mana',open=new Set(),shut=new Set();
-try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s){own=new Set(s.own);if(s.v2){hl=s.hl||'mana';if(s.W)W=s.W}if(s.shut)shut=new Set(s.shut)}}catch(e){}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({own:[...own],hl,W,v2:1,shut:[...shut]}))}catch(e){}};
+let own=new Set(["One-Handed Weapons|lorespinner","Trinkets|royal seal of eldre'thalas","Trinkets|second wind"]),hl='mana',open=new Set(),shut=new Set(),ts=0,last=null,cloud=null,writing=false,queued=false,timer=null;
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s){own=new Set(s.own);if(s.v2){hl=s.hl||'mana';if(s.W)W=s.W}if(s.shut)shut=new Set(s.shut);ts=s.ts||0}}catch(e){}
+const snapState=()=>({own:[...own].sort(),hl,W,shut:[...shut].sort()});
+const store=()=>{try{localStorage.setItem(KEY,JSON.stringify({own:[...own],hl,W,v2:1,shut:[...shut],ts}))}catch(e){}};
+// Every real change is stamped with the time, kept in this browser, and sent to the viewer's private cloud copy.
+const save=()=>{const cur=JSON.stringify(snapState());if(last!==null&&cur!==last){ts=Date.now();push()}last=cur;store()};
+const note=m=>{const n=document.querySelector('#syncnote');if(n)n.textContent=m};
+function push(){if(!cloud)return;clearTimeout(timer);timer=setTimeout(async()=>{if(writing){queued=true;return}writing=true;try{await cloud.set(Object.assign(snapState(),{ts}));note('Your ticks are saved to your account and follow you between computers.')}catch(e){note('Could not reach your saved copy just now. Your ticks are still saved in this browser.')}writing=false;if(queued){queued=false;push()}},700)}
+async function initSync(){try{if(!window.claude||!claude.use)return;const [db,user]=await Promise.all([claude.use('db'),claude.use('user')]);if(!db||!user)return;const uid=await user.id();if(!uid)return;
+  const ref=db.doc('data/users/'+uid+'/planner'),snap=await ref.get();cloud=ref;
+  if(snap.exists){const r=snap.data()||{},rts=r.ts||0;
+    if(ts===0){(r.own||[]).forEach(x=>own.add(x));ts=Date.now();last=null;draw();push()}   // a browser from before syncing existed: merge its ticks in, never drop them
+    else if(rts>ts){own=new Set(r.own||[]);hl=r.hl||hl;if(r.W)W=Object.assign({},r.W);shut=new Set(r.shut||[]);ts=rts;last=null;$('#hlist').value=hl;wbox();draw();note('Loaded your ticks from your account.')}
+    else if(rts<ts)push();else note('Your ticks are saved to your account and follow you between computers.')}
+  else{if(!ts)ts=1;push()}}catch(e){}}
 const id=d=>d.s+'|'+d.n.toLowerCase(), SLOTS=[...new Set(DATA.map(d=>d.s))], TWO=new Set(['Rings','Trinkets']);
 $('#hlist').value=hl;$('#hlist').addEventListener('change',e=>{hl=e.target.value;if(PRE[hl])W=Object.assign({},PRE[hl]);wbox();draw()});
 function wbox(){const b=$('#wbox');b.innerHTML='';b.appendChild(el('span',{class:'muted'},'Healing power 1, '));for(const k in WL){const l=el('label',{},WL[k]+' '),i=el('input',{type:'number',step:.01,id:'w-'+k});i.value=W[k];i.addEventListener('input',()=>{const v=parseFloat(i.value);if(isFinite(v)){W[k]=v;draw()}});l.appendChild(i);b.appendChild(l)}}
@@ -106,7 +119,7 @@ function draw(){
 }
 $('#exp-all').addEventListener('click',()=>{shut.clear();draw()});$('#col-all').addEventListener('click',()=>{shut=new Set(SLOTS);draw()});
 const j=$('#jump');for(const s of SLOTS){const a=el('a',{href:'#slot-'+s.replace(/[^a-z]/gi,'')},esc(s.replace(' Weapons','')));a.addEventListener('click',()=>{if(shut.has(s)){shut.delete(s);draw()}});j.appendChild(a)}
-wbox();draw();
+wbox();draw();initSync();
 })();
 </script>
 </body>

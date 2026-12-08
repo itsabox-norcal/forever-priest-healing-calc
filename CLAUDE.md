@@ -68,7 +68,7 @@ Gnome priest, level 60. Unbuffed panel: 547 healing power, 281 Intellect, 242 Sp
 - His off-hand item is unknown.
 - Link the planner to the calculator's model (see the planner section).
 - No shadow stat weights exist, so shadow items are in sheet order; Virtuous Cord was placed last for shadow by judgment.
-- Planner ticks and calculator settings are saved per browser, so they do not follow Peter between his home and work computers.
+- The planner now syncs ticks to Peter's account (artifact `db` and `user` capabilities, one private document at `data/users/<id>/planner`, newest change wins, browsers from before syncing merge their ticks in). The calculator's settings are still saved per browser only.
 - Ideas raised but not built: importing a Warcraft Logs report, scoring a full gear database, a second-by-second fight sim.
 
 ## Other tools compared along the way
