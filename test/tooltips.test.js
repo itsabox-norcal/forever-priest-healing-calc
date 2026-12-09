@@ -16,6 +16,61 @@ for (const [k, r, heal, mana] of cases) {
   if (!ok) fail++;
   console.log(ok ? 'ok  ' : 'FAIL', k, r, 'heal', c.hit.toFixed(1), 'vs', heal, '| mana', c.cost.toFixed(1), 'vs', mana);
 }
+// Tooltips and combat log read in game on 8 Dec 2026 (Divine Fury 4/5 at the time).
+// Tooltip heal is the middle of the range shown. Geared: 551 healing power. Naked: 31 healing power.
+function panel(hp, int, spirit, crit) {
+  const s = JSON.parse(JSON.stringify(st));
+  Object.assign(s, { hp, int, spirit, crit }); s.t.dFury = 4;
+  return M.applyBuffs(s);
+}
+const dec8 = [ // label, state, spell, rank, tooltip heal, tooltip mana, tooltip cast time
+  ['geared', panel(551, 286, 242, 5.6), 'gh', 4, 2496, 557, 2.6], ['geared', panel(551, 286, 242, 5.6), 'fh', 7, 1186, 380, 1.5],
+  ['geared', panel(551, 286, 242, 5.6), 'poh', 4, 815, 1030, 3],
+  ['geared', panel(555, 286, 258, 5.6), 'fh', 7, 1188, 380, 1.5],
+  ['geared', panel(555, 286, 258, 5.6), 'pom', 3, 752, 298, 1.5], ['geared', panel(555, 286, 258, 5.6), 'renew', 9, 1627, 328, 1.5],
+  ['geared', panel(555, 286, 258, 5.6), 'renew', 8, 1414, 274, 1.5], ['geared', panel(555, 286, 258, 5.6), 'renew', 7, 1228, 225, 1.5], // instants: 1.5 is the global cooldown
+  ['naked', panel(31, 135, 125, 3.1), 'gh', 4, 2006, 557, 2.6], ['naked', panel(31, 135, 125, 3.1), 'fh', 7, 940.5, 380, 1.5],
+  ['naked', panel(31, 135, 125, 3.1), 'poh', 4, 651, 1030, 3],
+  ['naked', panel(31, 135, 125, 3.1), 'fh', 1, 225.5, 125, 1.5], // old rank at the 10% floor
+];
+for (const [label, s, k, r, heal, mana, cast] of dec8) {
+  const c = M.spellCalc(s, M.SPELL_BY_KEY[k], r, 1, 0);
+  const ok = Math.abs(c.hit - heal) < 1 && Math.abs(c.cost - mana) < 1 && Math.abs(c.time - cast) < 0.01;
+  if (!ok) fail++;
+  console.log(ok ? 'ok  ' : 'FAIL', label, k, r, 'heal', c.hit.toFixed(1), 'vs', heal, '| mana', c.cost.toFixed(1), 'vs', mana, '| cast', c.time.toFixed(2), 'vs', cast);
+}
+// Downranking, from real casts (8 Dec 2026). The tooltip ignores the downrank penalty, so it is not used here.
+// Greater Heal rank 1 at 555 healing power: 10 casts averaged 1,409.6 (crit divided by 1.5). Tooltip claimed 1,424 to 1,535.
+{
+  const c = M.spellCalc(panel(555, 286, 258, 5.6), M.SPELL_BY_KEY.gh, 1, 1, 0), seen = 1409.6;
+  const ok = Math.abs(c.hit - seen) < 21 && Math.abs(c.cost - 314) < 1;   // 21 = two standard errors of a 10 cast average
+  if (!ok) fail++;
+  console.log(ok ? 'ok  ' : 'FAIL', 'combat log gh 1 heal', c.hit.toFixed(1), 'vs average seen', seen, '| mana', c.cost.toFixed(1), 'vs 314');
+}
+// Greater Heal rank 2 at 551 healing power: 10 casts averaged 1,756.5. No penalty at this rank.
+{
+  const c = M.spellCalc(panel(551, 286, 242, 5.6), M.SPELL_BY_KEY.gh, 2, 1, 0), seen = 1756.5;
+  const ok = Math.abs(c.hit - seen) < 25;
+  if (!ok) fail++;
+  console.log(ok ? 'ok  ' : 'FAIL', 'combat log gh 2 heal', c.hit.toFixed(1), 'vs average seen', seen);
+}
+// Flash Heal rank 1 at 555 healing power: 7 casts averaged 250.9. This is the 10% floor (a 0% floor would give 224).
+{
+  const c = M.spellCalc(panel(555, 286, 258, 5.6), M.SPELL_BY_KEY.fh, 1, 1, 0), seen = 250.9;
+  const ok = Math.abs(c.hit - seen) < 10;                                  // 10 = two standard errors of a 7 cast average
+  if (!ok) fail++;
+  console.log(ok ? 'ok  ' : 'FAIL', 'combat log fh 1 heal', c.hit.toFixed(1), 'vs average seen', seen);
+}
+// Renew, one cast of every rank at 551 healing power: average non-crit tick seen in the combat log (5 ticks per cast).
+// Ticks have no random spread, so this checks the whole downranking curve (10%, 10%, 10%, 15%, 45%, 75%, 100%, 100%, 100%).
+{
+  const ticks = [26.25, 34.4, 48, 64.2, 120, 181.5, 245, 281.8, 324.3], s = panel(551, 286, 242, 5.6);
+  ticks.forEach((seen, i) => {
+    const c = M.spellCalc(s, M.SPELL_BY_KEY.renew, i + 1, 1, 0), ok = Math.abs(c.hit / 5 - seen) < 0.6;
+    if (!ok) fail++;
+    console.log(ok ? 'ok  ' : 'FAIL', 'combat log renew', i + 1, 'tick', (c.hit / 5).toFixed(2), 'vs seen', seen, '| share kept', c.keep.toFixed(2));
+  });
+}
 const w = M.weights(M.DEFAULTS);
 for (const k in w.out) if (!isFinite(w.out[k].blend)) { fail++; console.log('FAIL weight', k); }
 console.log(fail ? fail + ' failed' : 'all passed');
