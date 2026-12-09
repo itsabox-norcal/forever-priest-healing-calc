@@ -103,8 +103,8 @@ function rankHeal(){for(const s of SLOTS){const L=DATA.filter(d=>d.s===s&&d.k===
 function thresholds(){const t={};for(const s of SLOTS){for(const key of ['hr','dr']){const r=DATA.filter(d=>d.s===s&&d.k==='item'&&d[key]&&own.has(id(d))).map(d=>d[key]).sort((a,b)=>a-b);const need=TWO.has(s)?2:1;t[s+key]=r.length>=need?r[need-1]:Infinity}}return t}
 function draw(){
   rankHeal();rankShadow();
-  const t=thresholds(),upH=d=>d.k==='item'&&d.hr&&!own.has(id(d))&&d.hr<t[d.s+'hr'],upD=d=>d.k==='item'&&d.dr&&!own.has(id(d))&&d.dr<t[d.s+'dr'];
-  const groups={};for(const d of DATA){if(d.k!=='item')continue;const g=groups[d.t+'|'+d.g]||(groups[d.t+'|'+d.g]={t:d.t,g:d.g,items:[]});g.items.push(d)}
+  const t=thresholds(),upH=d=>d.k==='item'&&!d.x&&d.hr&&!own.has(id(d))&&d.hr<t[d.s+'hr'],upD=d=>d.k==='item'&&!d.x&&d.dr&&!own.has(id(d))&&d.dr<t[d.s+'dr'];
+  const groups={};for(const d of DATA){if(d.k!=='item'||d.x)continue;const g=groups[d.t+'|'+d.g]||(groups[d.t+'|'+d.g]={t:d.t,g:d.g,items:[]});g.items.push(d)}
   const rows=Object.values(groups).map(g=>{const h=g.items.filter(upH),s=g.items.filter(upD),both=h.filter(x=>s.includes(x));return Object.assign(g,{h:h.length,d:s.length,both:both.length,tot:new Set([...h,...s]).size})}).sort((a,b)=>b.tot-a.tot||b.h-a.h||a.g.localeCompare(b.g));
   const max=Math.max(1,...rows.map(r=>r.tot));
   for(const typ of ['dungeon','other']){const tb=$('#w-'+typ);tb.innerHTML='';

@@ -60,6 +60,8 @@ items.append({'name':"Thaurissan's Royal Scepter",'slot':'Off-Hands','kind':'ite
   'holy':{'stats':'7 Stamina, 6 Intellect, 10 Spirit / 22 Healing Power','difficulty':'Medium'}})
 DROP=re.compile(r"(^|/|\s)(Master's|Eternal)\s|of Shadow Wrath",re.I)
 items=[i for i in items if not (DROP.search(i['name']) and 'Wand of Eternal Light' not in i['name'])]
+# Items Peter wants kept in the slot lists but left out of the "Where your upgrades are" table and counts.
+NOUP={'redemption'}
 DROP2=re.compile(r"cassandra's grace|earthenweave crown|tearfall bracers of healing|flameweave cuffs of healing|revelosh'?s? gloves of healing|crimson felt hat|felcloth hood|brewmancer nightcap|rosewine circle|glowing brightwood staff|archivist cape of healing|embrace of the wind serpent|orb of the darkmoon|tooth of gnarr|glowing eye of mordresh|theramore.*wraps|briny sash|earthenweave cord|gilded waistcord|mooncloth leggings|outrider's silk leggings / sentinel|premier mooncloth boots|runed ring.*healing",re.I)   # removed at Peter's request
 items=[i for i in items if not DROP2.search(i['name'])]
 # Removed at Peter's request: anything that needs Exalted with a battleground faction.
@@ -78,7 +80,7 @@ for i in items:
     if i['slot']=='Trinkets' and i['kind']=='biome' and i.get('holy'): i['kind']='item'
     typ,grp,det=classify(i['source'])
     h=i.get('holy',{}); sh=i.get('shadow',{}); r=i['ranks']
-    data.append({'n':i['name'],'s':i['slot'],'k':i['kind'],'t':typ,'g':grp,'b':det,'l':wowhead(i),
+    data.append({'x':1 if i['name'].lower() in NOUP else 0,'n':i['name'],'s':i['slot'],'k':i['kind'],'t':typ,'g':grp,'b':det,'l':wowhead(i),
       'rs':r.get('holyShort',0),'rl':r.get('holyLong',0),'rd':r.get('shadow',0),
       'hs':h.get('stats',''),'ds':sh.get('stats',''),'f':h.get('focus',''),'d':h.get('difficulty') or sh.get('difficulty') or '','v':stats(h.get('stats')) if h else None,'tv':TV.get(i['name'].lower()),'w':stats_sh(sh.get('stats')) if sh else None})
 html=open(os.path.join(HERE,'template.html')).read().replace('/*DATA*/',json.dumps(data,separators=(',',':'),ensure_ascii=False))
