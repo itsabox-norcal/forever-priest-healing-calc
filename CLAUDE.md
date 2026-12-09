@@ -53,7 +53,7 @@ Power Word: Shield 10 = 982 for 450 mana. Shield 9 = 823 for 382. Renew 9 = 1,61
 
 ## Peter's character (the page defaults)
 
-Gnome priest, level 60. Unbuffed panel: 547 healing power, 281 Intellect, 242 Spirit, 5.5% crit, 12 MP5 on gear, 5,577 mana. Spec 17 Discipline / 33 Holy: Twin Disciplines 5, Mental Strength 5, Mental Agility 3, Inner Focus, Meditation 3, Improved Renew 3, Holy Specialization 5, Divine Fury 5, Holy Nova, Improved Healing 3, Holy Binding, Litany of Light 2, Spirit of Redemption, Spiritual Guidance 5, Spiritual Healing 3, Prayer of Mending. Main hand Lorespinner (one-hander), no weapon enchant yet, no dungeon set bonus yet. Trinkets: Royal Seal of Eldre'Thalas and Second Wind. He never stops casting in raids (zero time outside the five-second rule) and keeps Prayer of Mending on cooldown.
+Gnome priest, level 60. Unbuffed panel: 547 healing power, 281 Intellect, 242 Spirit, 5.5% crit, 12 MP5 on gear, 5,577 mana. Spec 17 Discipline / 34 Holy (respec of 8 Dec 2026, read from his talent screenshot): Twin Disciplines 5, Mental Strength 5, Mental Agility 3, Inner Focus, Meditation 3, Twilight Focus 3, Improved Renew 3, Holy Specialization 5, Divine Fury 5, Inspiration 2, Improved Healing 3, Holy Binding, Litany of Light 2, Spirit of Redemption, Spiritual Guidance 5, Spiritual Healing 3, Prayer of Mending. He dropped Holy Nova in that respec; before it Divine Fury was 4 and Greater Heal took 2.6 s. Twilight Focus (pushback) and Inspiration (armor) do not change healing in the model. Main hand Lorespinner (one-hander), off-hand Thaurissan's Royal Scepter, no weapon enchant yet, no dungeon set bonus yet. Trinkets: Royal Seal of Eldre'Thalas and Second Wind. He never stops casting in raids (zero time outside the five-second rule) and keeps Prayer of Mending on cooldown.
 
 ## Decisions Peter has made
 
@@ -66,7 +66,6 @@ Gnome priest, level 60. Unbuffed panel: 547 healing power, 281 Intellect, 242 Sp
 
 - The cast list is still a preset. Replace it with a real raid log when Peter has one (casts per spell and rank, overheal, fight length, mana left). This decides where the slider belongs.
 - Trinket effects other than Royal Seal and Second Wind are from a community sheet, not yet checked against game data.
-- His off-hand item is unknown.
 - Link the planner to the calculator's model (see the planner section).
 - Shadow weights are a fixed Pawn string, not computed from Peter's shadow gear.
 - The planner now syncs ticks to Peter's account (artifact `db` and `user` capabilities, one private document at `data/users/<id>/planner`, newest change wins, browsers from before syncing merge their ticks in). The calculator's settings are still saved per browser only.
