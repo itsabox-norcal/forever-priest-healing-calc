@@ -66,7 +66,7 @@ DROP=re.compile(r"(^|/|\s)(Master's|Eternal)\s|of Shadow Wrath",re.I)
 items=[i for i in items if not (DROP.search(i['name']) and 'Wand of Eternal Light' not in i['name'])]
 # Items Peter wants kept in the slot lists but left out of the "Where your upgrades are" table and counts.
 NOUP={'redemption'}
-DROP2=re.compile(r"cassandra's grace|earthenweave crown|tearfall bracers of healing|flameweave cuffs of healing|revelosh'?s? gloves of healing|crimson felt hat|felcloth hood|brewmancer nightcap|rosewine circle|glowing brightwood staff|archivist cape of healing|embrace of the wind serpent|orb of the darkmoon|tooth of gnarr|glowing eye of mordresh|theramore.*wraps|briny sash|earthenweave cord|gilded waistcord|mooncloth leggings|outrider's silk leggings / sentinel|premier mooncloth boots|runed ring.*healing",re.I)   # removed at Peter's request
+DROP2=re.compile(r"cassandra's grace|earthenweave crown|tearfall bracers of healing|flameweave cuffs of healing|revelosh'?s? gloves of healing|crimson felt hat|felcloth hood|brewmancer nightcap|rosewine circle|glowing brightwood staff|archivist cape of healing|embrace of the wind serpent|orb of the darkmoon|tooth of gnarr|glowing eye of mordresh|theramore.*wraps|briny sash|earthenweave cord|gilded waistcord|mooncloth leggings|outrider's silk leggings / sentinel|premier mooncloth boots|runed ring.*healing|green lens of healing|earthenweave cuffs|oblivion's touch|drakestone of healing|shaper's robe|black horn necklace",re.I)   # removed at Peter's request
 items=[i for i in items if not DROP2.search(i['name'])]
 # Removed at Peter's request: anything that needs Exalted with a battleground faction.
 PVP_EX=lambda s: bool(re.search(r'exalted',s or '',re.I) and re.search(r'warsong|alterac|arathi',s or '',re.I))
