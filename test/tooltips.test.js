@@ -88,5 +88,8 @@ for (const [label, raw] of [['top priests', M.DEFAULTS], ['my raids', Object.ass
 }
 const w = M.weights(M.DEFAULTS);
 for (const k in w.out) if (!isFinite(w.out[k].blend)) { fail++; console.log('FAIL weight', k); }
+// Consumable values: the picked choice is 0, Sage's Tea (+44 healing) is worth about 44, switching back flips the sign
+{ const cv = M.consValues(M.DEFAULTS), t = JSON.parse(JSON.stringify(M.DEFAULTS)); t.cons.food = 'tea'; const cv2 = M.consValues(t);
+  if (cv.food.none !== 0 || Math.abs(cv.food.tea - 44) > 1.5 || cv2.food.tea !== 0 || Math.abs(cv2.food.none + 44) > 1.5 || !(cv.pot.none < 0)) { fail++; console.log('FAIL consumable values', cv.food, cv2.food); } }
 console.log(fail ? fail + ' failed' : 'all passed');
 process.exit(fail ? 1 : 0);

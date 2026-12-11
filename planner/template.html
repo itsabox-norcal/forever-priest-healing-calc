@@ -73,11 +73,14 @@ const DATA=/*DATA*/;
 (function(){
 const KEY='fpgear-v1',$=s=>document.querySelector(s),el=(t,a={},h='')=>{const e=document.createElement(t);for(const k in a)e.setAttribute(k,a[k]);e.innerHTML=h;return e};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const PRE={mana:{int:.96,spi:1.15,mp5:2.56,crit:7.1},mid:{int:.55,spi:.71,mp5:1.28,crit:7.08},time:{int:.14,spi:.27,mp5:0,crit:7.1}},WL={int:'Intellect',spi:'Spirit',mp5:'MP5',crit:'Crit 1%'};let W=Object.assign({},PRE.mana);
+// PRE is filled in by build.py from weights.json, which weights.js works out from the calculator's model.
+// OLDPRE: the 7 Dec 2026 snapshot. A browser or account that still holds those exact numbers is moved to the new ones.
+const PRE=/*WEIGHTS*/,OLDPRE=[[.96,1.15,2.56,7.1],[.55,.71,1.28,7.08],[.14,.27,0,7.1]],fixW=()=>{if(PRE[hl]&&OLDPRE.some(o=>o[0]===W.int&&o[1]===W.spi&&o[2]===W.mp5&&o[3]===W.crit))W=Object.assign({},PRE[hl])},WL={int:'Intellect',spi:'Spirit',mp5:'MP5',crit:'Crit 1%'};let W=Object.assign({},PRE.mana);
 // Shadow weights from Peter's Pawn string "DPS WoWSims Weights": spell damage 1, per 1% for hit and crit.
 const SW={int:.238,spi:.005,crit:13.009,hit:9.608,pen:2.514,mp5:.003};let sl='w';
 let own=new Set(["One-Handed Weapons|lorespinner","Trinkets|royal seal of eldre'thalas","Trinkets|second wind"]),hl='mana',open=new Set(),shut=new Set(),ts=0,last=null,cloud=null,writing=false,queued=false,timer=null;
 try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s){own=new Set(s.own);if(s.v2){hl=s.hl||'mana';if(s.W)W=s.W}if(s.shut)shut=new Set(s.shut);if(s.sl)sl=s.sl;ts=s.ts||0}}catch(e){}
+fixW();
 const snapState=()=>({own:[...own].sort(),hl,sl,W,shut:[...shut].sort()});
 const store=()=>{try{localStorage.setItem(KEY,JSON.stringify({own:[...own],hl,sl,W,v2:1,shut:[...shut],ts}))}catch(e){}};
 // Every real change is stamped with the time, kept in this browser, and sent to the viewer's private cloud copy.
@@ -88,7 +91,7 @@ async function initSync(){try{if(!window.claude||!claude.use)return;const [db,us
   const ref=db.doc('data/users/'+uid+'/planner'),snap=await ref.get();cloud=ref;
   if(snap.exists){const r=snap.data()||{},rts=r.ts||0;
     if(ts===0){(r.own||[]).forEach(x=>own.add(x));ts=Date.now();last=null;draw();push()}   // a browser from before syncing existed: merge its ticks in, never drop them
-    else if(rts>ts){own=new Set(r.own||[]);hl=r.hl||hl;sl=r.sl||sl;$('#slist').value=sl;if(r.W)W=Object.assign({},r.W);shut=new Set(r.shut||[]);ts=rts;last=null;$('#hlist').value=hl;wbox();draw();note('Loaded your ticks from your account.')}
+    else if(rts>ts){own=new Set(r.own||[]);hl=r.hl||hl;sl=r.sl||sl;$('#slist').value=sl;if(r.W)W=Object.assign({},r.W);fixW();shut=new Set(r.shut||[]);ts=rts;last=null;$('#hlist').value=hl;wbox();draw();note('Loaded your ticks from your account.')}
     else if(rts<ts)push();else note('Your ticks are saved to your account and follow you between computers.')}
   else{if(!ts)ts=1;push()}}catch(e){}}
 DATA.forEach(d=>{d.shr=d.rd});

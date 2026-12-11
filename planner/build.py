@@ -48,7 +48,11 @@ def stats_sh(s):
         elif 'pierce' in t: o['pen']+=v
         elif t.startswith('mana per'): o['mp5']+=v
     return o
+# Stat weights and trinket values come from the calculator's model (src/model.js) through weights.js.
+import subprocess
+subprocess.run(['node',os.path.join(HERE,'weights.js')],check=True,stdout=subprocess.DEVNULL)
 TV=json.load(open(os.path.join(HERE,'trinkets.json')))
+WEIGHTS=open(os.path.join(HERE,'weights.json')).read().strip()
 # Added by hand at Peter's request; stats from the wowsims item database (item 226948), not from either sheet.
 items.append({'name':'Virtuous Belt','slot':'Waist','kind':'item','ranks':{},'source':'0.5 Questline','link':'https://forever.warcraftdb.com/data/item/226948',
   'holy':{'stats':'12 Stamina, 13 Intellect, 12 Spirit / 2 Mana Per 5 Seconds, 20 Healing Power','difficulty':'Hard'}})
@@ -62,7 +66,7 @@ DROP=re.compile(r"(^|/|\s)(Master's|Eternal)\s|of Shadow Wrath",re.I)
 items=[i for i in items if not (DROP.search(i['name']) and 'Wand of Eternal Light' not in i['name'])]
 # Items Peter wants kept in the slot lists but left out of the "Where your upgrades are" table and counts.
 NOUP={'redemption'}
-DROP2=re.compile(r"cassandra's grace|earthenweave crown|tearfall bracers of healing|flameweave cuffs of healing|revelosh'?s? gloves of healing|crimson felt hat|felcloth hood|brewmancer nightcap|rosewine circle|glowing brightwood staff|archivist cape of healing|embrace of the wind serpent|orb of the darkmoon|tooth of gnarr|glowing eye of mordresh|theramore.*wraps|briny sash|earthenweave cord|gilded waistcord|mooncloth leggings|outrider's silk leggings / sentinel|premier mooncloth boots|runed ring.*healing",re.I)   # removed at Peter's request
+DROP2=re.compile(r"cassandra's grace|earthenweave crown|tearfall bracers of healing|flameweave cuffs of healing|revelosh'?s? gloves of healing|crimson felt hat|felcloth hood|brewmancer nightcap|rosewine circle|glowing brightwood staff|archivist cape of healing|embrace of the wind serpent|orb of the darkmoon|tooth of gnarr|glowing eye of mordresh|theramore.*wraps|briny sash|earthenweave cord|gilded waistcord|mooncloth leggings|outrider's silk leggings / sentinel|premier mooncloth boots|runed ring.*healing|green lens of healing|earthenweave cuffs|oblivion's touch|drakestone of healing|shaper's robe|black horn necklace",re.I)   # removed at Peter's request
 items=[i for i in items if not DROP2.search(i['name'])]
 # Removed at Peter's request: anything that needs Exalted with a battleground faction.
 PVP_EX=lambda s: bool(re.search(r'exalted',s or '',re.I) and re.search(r'warsong|alterac|arathi',s or '',re.I))
@@ -83,6 +87,6 @@ for i in items:
     data.append({'x':1 if i['name'].lower() in NOUP else 0,'n':i['name'],'s':i['slot'],'k':i['kind'],'t':typ,'g':grp,'b':det,'l':wowhead(i),
       'rs':r.get('holyShort',0),'rl':r.get('holyLong',0),'rd':r.get('shadow',0),
       'hs':h.get('stats',''),'ds':sh.get('stats',''),'f':h.get('focus',''),'d':h.get('difficulty') or sh.get('difficulty') or '','v':stats(h.get('stats')) if h else None,'tv':TV.get(i['name'].lower()),'w':stats_sh(sh.get('stats')) if sh else None})
-html=open(os.path.join(HERE,'template.html')).read().replace('/*DATA*/',json.dumps(data,separators=(',',':'),ensure_ascii=False))
+html=open(os.path.join(HERE,'template.html')).read().replace('/*DATA*/',json.dumps(data,separators=(',',':'),ensure_ascii=False)).replace('/*WEIGHTS*/',WEIGHTS)
 os.makedirs(os.path.join(HERE,'dist'),exist_ok=True)
 open(os.path.join(HERE,'dist','index.html'),'w').write(html); print('built planner/dist/index.html',len(html),'bytes')

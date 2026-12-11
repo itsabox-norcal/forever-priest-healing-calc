@@ -18,12 +18,12 @@ A separate page that merges two community gear lists (healing priest and shadow 
 - `planner/build.py`: filters and classifies the items and writes `planner/dist/index.html`. Run `python3 planner/build.py`. Items Peter asked to remove or add by hand are listed near the top of this file (`DROP`, `DROP2`, and the `items.append` blocks), each with a comment.
 - `planner/template.html`: the page. `/*DATA*/` marks where the item data is inlined.
 - `planner/item_ids.json`: item and spell IDs looked up once from the wowsims game data, used to link each item to `wowhead.com/forever/item=<id>`. Items without an ID link to a Wowhead search.
-- `planner/trinkets.json`: trinket values copied from the calculator's trinket panel (mana, middle, time).
+- `planner/weights.js`: works out the stat weights and trinket values from `src/model.js`; writes `planner/weights.json` and `planner/trinkets.json`.
 - `planner/parse_sheets.py`: reference only, how `items.json` was made from the downloaded .xlsx sheets.
 
 How it ranks: healing items get a score in healing power (healing power + Intellect, Spirit, MP5 and crit times stat weights) and are ranked by it within each slot. Shadow items are scored in spell damage with the Pawn weights Peter supplied ("DPS WoWSims Weights": Intellect 0.238, Spirit 0.005, hit 9.608 and crit 13.009 per 1%, spell penetration 2.514, MP5 0.003; `SW` in `template.html`), with the shadow sheet's order as an option. Damage that only applies against one creature type, and use or proc effects, are not scored. An item is an upgrade if it ranks above the best owned item in its slot (second best for rings and trinkets). On the healing sheet, "Spell Damage" and "Spell Power" count as healing power. Set bonuses are left out of scores on purpose.
 
-**The planner does not use the calculator's math yet.** Its stat weights (in `PRE` inside `template.html`: Intellect 0.96, Spirit 1.15, MP5 2.56, crit 7.1 when mana is the limit) and `trinkets.json` are a snapshot copied on 7 Dec 2026 from the calculator at Peter's stats. Next task: have the planner compute them from `src/model.js` so one change to his stats updates both pages.
+**The planner takes its numbers from the calculator's model.** `planner/weights.js` loads `src/model.js` at the page defaults (Peter's stats, all-boss cast list, one Innervate, Insight) and writes `planner/weights.json` (Intellect, Spirit, MP5 and crit for mana, middle and time) and `planner/trinkets.json`. `planner/build.py` runs it first and puts the weights into the page at `/*WEIGHTS*/`. So after any change to the model or to Peter's defaults, run `python3 planner/build.py` and republish the planner. As of 11 Dec 2026 the mana weights are Intellect 0.93, Spirit 1.80, MP5 2.76, crit 7.21. A browser or account still holding the exact 7 Dec snapshot (0.96 / 1.15 / 2.56 / 7.1 and its two siblings, `OLDPRE` in the template) is moved to the new numbers on load; weights Peter typed himself are kept. The planner does not follow the calculator's settings live in the browser; it uses the defaults in the repo.
 
 ## How the model works
 
@@ -31,7 +31,7 @@ How it ranks: healing items get a score in healing power (healing power + Intell
 2. `spellCalc` gives one cast's heal, mana cost and cast time.
 3. `evaluate` runs the cast list two ways: `E` is total healing if all available mana is spent (mana is the limit), `R` is healing in the same casting time (time is the limit). Rows marked Fixed (cooldown spells) keep their count; the rest scale to use the budget.
 4. `weights` nudges each stat by a small amount and reports the change relative to 1 healing power, for both limits and for a blend set by the slider.
-5. `talentValues`, `enchantValues`, `trinketValues` reuse the same evaluation.
+5. `talentValues`, `enchantValues`, `trinketValues`, `consValues` reuse the same evaluation. `consValues` gives every consumable option's worth in healing power against the option currently picked in its slot; the page shows it inside each consumable drop-down only (green plus for a gain, parentheses for a loss; the drop-downs are custom built because a normal one cannot colour part of a line), at Peter's request of 11 Dec 2026.
 
 ## Rules and where they come from
 
@@ -101,7 +101,6 @@ Gnome priest, level 60. Unbuffed panel: 547 healing power, 281 Intellect, 242 Sp
 - The Litany of Light share is a typed number set by the fight choice (50 to 65% for top priests, 75% Peter). It could be worked out from the cast list instead: 1 minus the sum of squared cast shares gives 80% for Peter's mix (logs say about 75%) and tends to run a little high for Renew-heavy mixes, because Renews come in runs.
 - The Tank and Dungeon cast lists are still guesses.
 - Trinket effects other than Royal Seal and Second Wind are from a community sheet, not yet checked against game data.
-- Link the planner to the calculator's model (see the planner section).
 - Shadow weights are a fixed Pawn string, not computed from Peter's shadow gear.
 - The planner now syncs ticks to Peter's account (artifact `db` and `user` capabilities, one private document at `data/users/<id>/planner`, newest change wins, browsers from before syncing merge their ticks in). The calculator's settings are still saved per browser only.
 - Ideas raised but not built: importing a Warcraft Logs report, scoring a full gear database, a second-by-second fight sim.
