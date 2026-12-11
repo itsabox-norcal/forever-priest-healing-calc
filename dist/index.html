@@ -67,6 +67,7 @@ header h1{font-size:32px;letter-spacing:-.01em} header p{max-width:68ch;margin:8
 .buffs label{display:flex;gap:8px;align-items:flex-start;padding:7px 9px;border:1px solid var(--line);border-radius:7px;font-size:13.5px;cursor:pointer}
 .buffs label small{display:block;color:var(--muted)} .buffs input{accent-color:var(--accent);margin-top:3px}
 #totals{margin-top:12px;padding:10px 12px;border-radius:8px;background:var(--accent-soft);font-size:14px}
+.cv{display:block;font-size:11.5px;color:var(--muted);margin-top:3px;line-height:1.5} .cv b{font-family:var(--mono);font-weight:600} .cv .pos{color:var(--good)} .cv .neg{color:var(--warn)}
 .tv{font-family:var(--mono);font-size:12px} .tv.pos{color:var(--good)} .tv.neg{color:var(--warn)}
 .fields.wide{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
 .tag{display:inline-block;font-size:11px;padding:1px 6px;border-radius:9px;background:var(--accent-soft);color:var(--ink)}
@@ -80,6 +81,7 @@ header h1{font-size:32px;letter-spacing:-.01em} header p{max-width:68ch;margin:8
     <div class="buffs" id="f-buffs"></div>
     <h2 style="margin-top:18px">Consumables</h2>
     <div class="fields wide" id="f-cons"></div>
+    <p class="hint">Under each choice: what every other option is worth in healing power compared with the one picked, for the current stats, cast list and slider. Green with a plus is a gain, a number in parentheses is a loss.</p>
     <p class="hint" id="potnote"></p>
     <p class="hint">Anything not listed, as plain totals:</p>
     <div class="fields" id="f-extra"></div>
@@ -473,6 +475,17 @@ function enchantValues(raw) {
   for (const k of ['insight', 'mighty']) { const a = JSON.parse(JSON.stringify(none)); a.enchant = k; const v = val(evaluate(applyBuffs(a), b0.time)); out[k] = { pct: (Math.exp(v) - 1) * 100, hp: v / perHp }; }
   return out;
 }
+// Worth of every consumable choice in healing power, against the choice currently picked in its slot
+function consValues(raw) {
+  const w = raw.blend / 100, b0 = evaluate(applyBuffs(raw)), out = {};
+  const val = b => w * Math.log(b.E / b0.E) + (1 - w) * Math.log(b.R / b0.R);
+  const hp1 = JSON.parse(JSON.stringify(raw)); hp1.extra.hp += 1; const perHp = val(evaluate(applyBuffs(hp1), b0.time));
+  for (const slot in CONS) { out[slot] = {}; for (const k in CONS[slot][1]) {
+    if (k === (raw.cons[slot] || 'none')) { out[slot][k] = 0; continue; }
+    const a = JSON.parse(JSON.stringify(raw)); a.cons[slot] = k; out[slot][k] = val(evaluate(applyBuffs(a), b0.time)) / perHp;
+  } }
+  return out;
+}
 // Trinkets: each is turned into average stats and mana over the fight, then valued like any other gear.
 // Effects as listed on the BIS sheet the user supplied. z = zone bonus active, ready = on-use effects off cooldown at the pull.
 const TRINKETS = [
@@ -532,7 +545,7 @@ for(const id in F){const box=$('#'+id);for(const [p,lab,step] of F[id]){const l=
  const bb=$('#f-buffs');for(const b of BUFFS){const l=el('label'),c=el('input',{type:'checkbox',id:'buff-'+b[0]});c.checked=!!st.buffs[b[0]];c.addEventListener('change',()=>{st.buffs[b[0]]=c.checked;run()});l.appendChild(c);l.appendChild(el('span',{},b[1]+'<small>'+b[2]+'</small>'));bb.appendChild(l)}}
 {const s=$('#enchant');s.value=st.enchant;s.addEventListener('change',()=>{st.enchant=s.value;run()})}
 {const c=$('#setproc');c.checked=st.setMana>0;c.addEventListener('change',()=>{st.setMana=c.checked?10:0;run()})}
-{const box=$('#f-cons');for(const slot in CONS){const l=el('label',{},CONS[slot][0]),s=el('select',{id:'cons-'+slot});for(const k in CONS[slot][1])s.appendChild(el('option',{value:k},CONS[slot][1][k][0]));s.value=st.cons[slot]||'none';s.addEventListener('change',()=>{st.cons[slot]=s.value;run()});l.appendChild(s);box.appendChild(l)}}
+{const box=$('#f-cons');for(const slot in CONS){const l=el('label',{},CONS[slot][0]),s=el('select',{id:'cons-'+slot});for(const k in CONS[slot][1])s.appendChild(el('option',{value:k},CONS[slot][1][k][0]));s.value=st.cons[slot]||'none';s.addEventListener('change',()=>{st.cons[slot]=s.value;run()});l.appendChild(s);l.appendChild(el('span',{class:'cv',id:'cv-'+slot}));box.appendChild(l)}}
 for(const id of ['tk-zone','tk-ready'])$('#'+id).addEventListener('change',run);
 const bl=$('#blend');bl.value=st.blend;bl.addEventListener('input',()=>{st.blend=+bl.value;run()});
 
@@ -583,6 +596,7 @@ function run(){
   const ms=b.supply;$('#regenpred').textContent=fmt(ms.spiritRegen+E.mp5)+' mana per 5 s not casting and '+fmt(ms.spiritRegen*[0,.17,.33,.5][st.t.med]+E.mp5)+' while casting';
   $('#totals').innerHTML=`<b>Buffed totals the weights use:</b> healing power <span class="num">${fmt(E.hp)}</span>, Intellect <span class="num">${fmt(E.int)}</span>, Spirit <span class="num">${fmt(E.spirit)}</span>, crit <span class="num">${fmt(E.crit,1)}%</span>, MP5 <span class="num">${fmt(E.mp5)}</span>, mana <span class="num">${fmt(E.mana)}</span>. One Intellect on gear becomes ${fmt(E.intMult,2)} and one Spirit becomes ${fmt(E.spiMult,2)}.`;
   const tv=talentValues(st,Object.fromEntries(TAL.map(x=>[x[0],x[2]])));for(const k in tv){const e=$('#tv-'+k),v=tv[k];e.className='tv '+(v.pct>0.005?'pos':v.pct<-0.005?'neg':'');e.textContent=(v.taken?'without: ':'if maxed: ')+(v.pct>0?'+':'')+fmt(v.pct,1)+'%'}
+  {const cv=consValues(st),sg=v=>{const r=Math.round(v);return r>0?'+'+fmt(r):r<0?'('+fmt(r).replace('-','\u2212')+')':'0'};for(const slot in CONS){const sel=$('#cons-'+slot),cur=st.cons[slot]||'none',parts=[];for(const o of sel.options){const k=o.value,name=CONS[slot][1][k][0];if(k===cur){o.textContent=name;continue}const v=cv[slot][k],r=Math.round(v);o.textContent=name+'   '+sg(v);parts.push(`${name.split(':')[0]} <b class="${r>0?'pos':r<0?'neg':''}">${sg(v)}</b>`)}$('#cv-'+slot).innerHTML=parts.join(' &middot; ')}}
   const ev=enchantValues(st);$('#enchval').innerHTML=`Against no enchant, for this cast list and slider: Insight is worth <b class="num">${fmt(ev.insight.hp)}</b> healing power (${fmt(ev.insight.pct,1)}% healing), 2H Mighty Healing is worth <b class="num">${fmt(ev.mighty.hp)}</b> (${fmt(ev.mighty.pct,1)}%). Insight doubles Spirit for 10 s, at most once every 45 s`+(E.insightUp?`, about ${fmt(E.insightUp*100)}% of the fight here.`:'.');
   {const n=st.rows.reduce((a,r)=>a+r.n,0),p=n*.05,sd=Math.sqrt(n*.05*.95);$('#setval').textContent=`With ${fmt(n)} casts that is ${fmt(p,1)} procs on average, ${fmt(p*200)} mana. Luck moves it: two fights in three land between ${fmt(Math.max(0,p-sd)*200)} and ${fmt((p+sd)*200)} mana. There is no cooldown on the proc, and it rolls once per cast whatever the spell or rank.`}
   {const tv=trinketValues(st,$('#tk-zone').checked,$('#tk-ready').checked).sort((a,b)=>b.blend.hp-a.blend.hp),tb=$('#ttable tbody');tb.innerHTML='';for(const x of tv)tb.appendChild(el('tr',{},`<td class="tn">${x.n}</td><td class="td">${x.d}</td><td class="v">${fmt(x.mana.hp)}</td><td class="v">${fmt(x.time.hp)}</td><td class="vb">${fmt(x.blend.hp)}</td><td class="v">${fmt(x.blend.hps,1)}</td>`))}

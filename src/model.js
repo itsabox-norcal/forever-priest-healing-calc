@@ -280,6 +280,17 @@ function enchantValues(raw) {
   for (const k of ['insight', 'mighty']) { const a = JSON.parse(JSON.stringify(none)); a.enchant = k; const v = val(evaluate(applyBuffs(a), b0.time)); out[k] = { pct: (Math.exp(v) - 1) * 100, hp: v / perHp }; }
   return out;
 }
+// Worth of every consumable choice in healing power, against the choice currently picked in its slot
+function consValues(raw) {
+  const w = raw.blend / 100, b0 = evaluate(applyBuffs(raw)), out = {};
+  const val = b => w * Math.log(b.E / b0.E) + (1 - w) * Math.log(b.R / b0.R);
+  const hp1 = JSON.parse(JSON.stringify(raw)); hp1.extra.hp += 1; const perHp = val(evaluate(applyBuffs(hp1), b0.time));
+  for (const slot in CONS) { out[slot] = {}; for (const k in CONS[slot][1]) {
+    if (k === (raw.cons[slot] || 'none')) { out[slot][k] = 0; continue; }
+    const a = JSON.parse(JSON.stringify(raw)); a.cons[slot] = k; out[slot][k] = val(evaluate(applyBuffs(a), b0.time)) / perHp;
+  } }
+  return out;
+}
 // Trinkets: each is turned into average stats and mana over the fight, then valued like any other gear.
 // Effects as listed on the BIS sheet the user supplied. z = zone bonus active, ready = on-use effects off cooldown at the pull.
 const TRINKETS = [
@@ -313,4 +324,4 @@ function trinketValues(raw, z, ready) {
     return o;
   });
 }
-if (typeof module !== 'undefined') module.exports = { MY_ROWS, FIGHTS, SPELLS, SPELL_BY_KEY, DEFAULTS, kept, spellCalc, manaSupply, evaluate, weights, bump, applyBuffs, BUFFS, talentValues, enchantValues, trinketValues, TRINKETS, CONS };
+if (typeof module !== 'undefined') module.exports = { MY_ROWS, FIGHTS, SPELLS, SPELL_BY_KEY, DEFAULTS, kept, spellCalc, manaSupply, evaluate, weights, bump, applyBuffs, BUFFS, talentValues, enchantValues, trinketValues, consValues, TRINKETS, CONS };
