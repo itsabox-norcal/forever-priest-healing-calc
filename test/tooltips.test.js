@@ -71,6 +71,12 @@ for (const [label, s, k, r, heal, mana, cast] of dec8) {
     console.log(ok ? 'ok  ' : 'FAIL', 'combat log renew', i + 1, 'tick', (c.hit / 5).toFixed(2), 'vs seen', seen, '| share kept', c.keep.toFixed(2));
   });
 }
+// The log-based cast lists must fit inside their fight (no more casting time than the fight has).
+for (const [label, raw] of [['top priests', M.DEFAULTS], ['my raids', Object.assign({}, M.DEFAULTS, M.MY_ROWS)]]) {
+  const b = M.evaluate(M.applyBuffs(raw)), ok = b.time <= raw.fight && b.time > 0.4 * raw.fight;
+  if (!ok) fail++;
+  console.log(ok ? 'ok  ' : 'FAIL', 'cast list', label, 'casting', b.time.toFixed(0), 's of', raw.fight, '| mana', b.mana.toFixed(0), 'of', b.supply.total.toFixed(0));
+}
 const w = M.weights(M.DEFAULTS);
 for (const k in w.out) if (!isFinite(w.out[k].blend)) { fail++; console.log('FAIL weight', k); }
 console.log(fail ? fail + ' failed' : 'all passed');

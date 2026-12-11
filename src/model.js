@@ -32,17 +32,34 @@ const DEFAULTS = {
   buffs: { ai:true, motw:true, ds:true, kings:true, wis:true, spring:true, moonkin:false, di:false },
   extra: { hp:0, int:0, spirit:0, mp5:0, crit:0, mana:0 },
   cons: { flask:'none', elixH:'none', elixM:'none', elixC:'none', food:'none', oil:'none', drink:'none', pot:'mana', rune:'none' },
-  fight: 300, outFsrSec: 0, setMana: 0, enchant: 'none', flatMana: 0, blend: 50,
+  fight: 240, outFsrSec: 0, setMana: 0, enchant: 'none', flatMana: 0, blend: 50,
   t: { twin:5, impPws:0, mAgi:3, med:3, soulWard:0, rHope:0, da:0, impRenew:3, dFury:5, impHeal:3, litany:2, sGuid:5, sHeal:3, mStr:5, hSpec:5 },
-  litanyUp: 80, wsUp: 0,
+  litanyUp: 45, wsUp: 0,
   adv: { level:60, grace:12, perLevel:5, floor:10, regenA:31.25, regenB:0.625, intPerCrit:59.5, manaPerInt:15, critBonus:50, gcd:1.5, hasteGcd:1 },
+  // Default cast list: the average of 13 raid boss kills by three top priests (Warcraft Logs, 9 to 11 Dec 2026),
+  // scaled to the average fight of 240 s. Overheal and hits per cast are from the same logs. See CLAUDE.md.
   rows: [
-    { s:'pom', r:3, n:30, hits:4, oh:15, fixed:true },
-    { s:'gh', r:4, n:10, hits:1, oh:25, fixed:false },
-    { s:'fh', r:7, n:10, hits:1.5, oh:25, fixed:false },
-    { s:'renew', r:9, n:60, hits:1, oh:25, fixed:false },
+    { s:'pom', r:3, n:18, hits:4.7, oh:15, fixed:true },
+    { s:'renew', r:9, n:70, hits:1, oh:32, fixed:false },
+    { s:'fh', r:7, n:11, hits:1, oh:8, fixed:false },
+    { s:'poh', r:4, n:4, hits:5, oh:22, fixed:false },
+    { s:'gh', r:4, n:2, hits:1, oh:5, fixed:false },
+    { s:'gh', r:2, n:2, hits:1, oh:25, fixed:false },
+    { s:'pws', r:10, n:3, hits:1, oh:10, fixed:false },
+    { s:'fh', r:1, n:3, hits:1, oh:25, fixed:false },
   ],
 };
+
+// Peter's own average over his first 3 raid boss kills (9 to 11 Dec 2026), to compare with the default list
+const MY_ROWS = { fight: 225, litanyUp: 75, rows: [
+  { s:'pom', r:3, n:16, hits:4.1, oh:9, fixed:true },
+  { s:'renew', r:9, n:23, hits:1, oh:27, fixed:false },
+  { s:'fh', r:7, n:16, hits:1, oh:1, fixed:false },
+  { s:'poh', r:4, n:6, hits:5, oh:31, fixed:false },
+  { s:'gh', r:4, n:1, hits:1, oh:0, fixed:false },
+  { s:'gh', r:2, n:2, hits:1, oh:30, fixed:false },
+  { s:'pws', r:10, n:4, hits:1, oh:29, fixed:false },
+] };
 
 function maxLevel(sp, row) {
   if (sp.mx === null) return null;
@@ -247,4 +264,4 @@ function trinketValues(raw, z, ready) {
     return o;
   });
 }
-if (typeof module !== 'undefined') module.exports = { SPELLS, SPELL_BY_KEY, DEFAULTS, kept, spellCalc, manaSupply, evaluate, weights, bump, applyBuffs, BUFFS, talentValues, enchantValues, trinketValues, TRINKETS, CONS };
+if (typeof module !== 'undefined') module.exports = { MY_ROWS, SPELLS, SPELL_BY_KEY, DEFAULTS, kept, spellCalc, manaSupply, evaluate, weights, bump, applyBuffs, BUFFS, talentValues, enchantValues, trinketValues, TRINKETS, CONS };

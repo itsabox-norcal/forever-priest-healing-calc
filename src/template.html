@@ -109,12 +109,12 @@ button.x{padding:2px 8px;color:var(--warn)}
 </style>
 <section class="panel" id="profile">
   <div class="top"><h2>Spells cast in the fight</h2>
-    <div class="btns"><button id="p-raid">Raid: Mending and Renew</button><button id="p-tank">Tank: Greater Heal</button><button id="p-dung">Dungeon pull</button><button id="p-add">Add a spell</button></div></div>
+    <div class="btns"><button id="p-raid">Top priests (13 raid logs)</button><button id="p-mine">My raids (3 logs)</button><button id="p-tank">Tank: Greater Heal</button><button id="p-dung">Dungeon pull</button><button id="p-add">Add a spell</button></div></div>
   <div class="scroll"><table id="ptable">
     <thead><tr><th>Spell</th><th>Rank</th><th>Casts</th><th>Hits per cast</th><th>Overheal %</th><th>Fixed</th><th>Heal per cast</th><th>Mana</th><th>Per mana</th><th>Share</th><th></th></tr></thead>
     <tbody></tbody>
   </table></div>
-  <p class="hint">Copy casts, hits and overheal from a log of a real fight if you have one. Tick Fixed for spells you cast on cooldown no matter what (Prayer of Mending, Penance). Spare mana or spare time goes to the spells that are not fixed, which is what gives Intellect, Spirit, MP5 and haste their value. For Flash Heal with Holy Binding, set hits to 1.5 when the self heal is useful.</p>
+  <p class="hint">"Top priests" is the average of 13 raid boss kills by three top priests, scaled to their average fight of 4 minutes. "My raids" is your own average over your first 3 kills. Both come from Warcraft Logs, 9 to 11 Dec 2026, and both also set fight length and the Litany of Light share. You can still type in casts, hits and overheal from any fight. Tick Fixed for spells you cast on cooldown no matter what (Prayer of Mending, Penance). Spare mana or spare time goes to the spells that are not fixed, which is what gives Intellect, Spirit, MP5 and haste their value. For Flash Heal with Holy Binding, set hits to 1.5 when the self heal is useful.</p>
 </section>
 
 <style>
@@ -221,10 +221,11 @@ for(const id of ['tk-zone','tk-ready'])$('#'+id).addEventListener('change',run);
 const bl=$('#blend');bl.value=st.blend;bl.addEventListener('input',()=>{st.blend=+bl.value;run()});
 
 const PRE={
- raid:{fight:300,rows:DEFAULTS.rows},
+ raid:{fight:DEFAULTS.fight,litanyUp:DEFAULTS.litanyUp,rows:DEFAULTS.rows},
+ mine:MY_ROWS,
  tank:{fight:300,rows:[{s:'pom',r:3,n:30,hits:3,oh:15,fixed:true},{s:'gh',r:4,n:40,hits:1,oh:35,fixed:false},{s:'gh',r:2,n:20,hits:1,oh:30,fixed:false},{s:'renew',r:9,n:18,hits:1,oh:20,fixed:false},{s:'pws',r:10,n:8,hits:1,oh:5,fixed:false}]},
  dung:{fight:90,rows:[{s:'pom',r:3,n:8,hits:4,oh:15,fixed:true},{s:'renew',r:9,n:8,hits:1,oh:25,fixed:false},{s:'fh',r:7,n:10,hits:1,oh:20,fixed:false},{s:'gh',r:4,n:6,hits:1,oh:30,fixed:false},{s:'poh',r:4,n:3,hits:4,oh:35,fixed:false}]}};
-for(const k in PRE)$('#p-'+k).addEventListener('click',()=>{st.rows=clone(PRE[k].rows);st.fight=PRE[k].fight;$('#in-fight').value=st.fight;drawRows();run()});
+for(const k in PRE)$('#p-'+k).addEventListener('click',()=>{st.rows=clone(PRE[k].rows);st.fight=PRE[k].fight;$('#in-fight').value=st.fight;if(PRE[k].litanyUp!==undefined){st.litanyUp=PRE[k].litanyUp;$('#in-litanyUp').value=st.litanyUp}drawRows();run()});
 $('#p-add').addEventListener('click',()=>{st.rows.push({s:'fh',r:7,n:5,hits:1,oh:25,fixed:false});drawRows();run()});
 
 function drawRows(){const tb=$('#ptable tbody');tb.innerHTML='';st.rows.forEach((rw,i)=>{const tr=el('tr');

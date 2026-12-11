@@ -61,6 +61,16 @@ Greater Heal rank 2 at 551 healing power: 10 casts averaged 1,756.5 against the 
 
 Real hits spread a little wider than the tooltip range. Three hits so far fell just outside it: Flash Heal 7 for 1,098 (minimum 1,113), Greater Heal 2 for 1,843 (maximum 1,831), Greater Heal 3 for 2,007 (minimum 2,010). A guess that fits all three: the game rolls its random spread on the whole heal including the healing power bonus, while the tooltip only spreads the base. Averages are what the model uses, so nothing changes.
 
+## Cast lists from raid logs (11 Dec 2026)
+
+Warcraft Logs has a Forever site (forever.warcraftlogs.com). Public reports can be read without signing in once Peter clicks its "I am a human" check in the browser. Spell IDs give the ranks; mana over time and mana gains by source are shown; Spirit regen is not itemised.
+
+The default cast list ("Top priests" button, `DEFAULTS.rows`) is the average of 13 raid boss kills in 20-player raids by three top priests Peter picked (Meow Xo, Mike Jordan, Rise Shine; all 17/34 like him), scaled to their average kill time of 240 s (range 149 to 409 s). Per minute they cast: Renew rank 9 17.5, Prayer of Mending 4.5, Flash Heal rank 7 2.7, Prayer of Healing rank 4 1.0, Greater Heal rank 4 0.6, Greater Heal rank 1 or 2 0.6, Power Word: Shield 0.6, Flash Heal rank 1 0.6. About 28 healing casts a minute, casting 70 to 90% of the fight, almost no time outside the five-second rule. Overheal by casts: Renew 32% (5 to 58% by boss), Prayer of Mending 15%, Prayer of Healing 22%, Flash Heal 8%. Prayer of Mending lands 4.7 hits a cast and is cast about every 13 s, not on cooldown. Litany of Light refunded about 45% of its maximum.
+
+`MY_ROWS` ("My raids" button) is Peter's own average over his first 3 kills (character Box Xd, average 225 s): Renew 6.0 a minute, Prayer of Mending 4.4, Flash Heal 4.4, Prayer of Healing 1.6, Shield 1.0, about 19 healing casts a minute, casting 51 to 59% of the fight, under 15% mana about halfway through. Litany of Light about 75%.
+
+Checks the logs gave on the model: Renew ticks and Prayer of Mending hits imply the same healing power; crits are exactly 1.5 times; the Insight enchant was up 20 to 23% of every fight against the model's 19.8%. Peter's own cast list costs about 25,600 mana against a modelled supply of 19,300; the gap is about what his flask, Innervate and Second Wind gave him, which the page defaults leave out.
+
 ## Peter's character (the page defaults)
 
 Gnome priest, level 60. Unbuffed panel: 547 healing power, 281 Intellect, 242 Spirit, 5.5% crit, 12 MP5 on gear, 5,577 mana. Spec 17 Discipline / 34 Holy (respec of 8 Dec 2026, read from his talent screenshot): Twin Disciplines 5, Mental Strength 5, Mental Agility 3, Inner Focus, Meditation 3, Twilight Focus 3, Improved Renew 3, Holy Specialization 5, Divine Fury 5, Inspiration 2, Improved Healing 3, Holy Binding, Litany of Light 2, Spirit of Redemption, Spiritual Guidance 5, Spiritual Healing 3, Prayer of Mending. He dropped Holy Nova in that respec; before it Divine Fury was 4 and Greater Heal took 2.6 s. Twilight Focus (pushback) and Inspiration (armor) do not change healing in the model. Main hand Lorespinner (one-hander), off-hand Thaurissan's Royal Scepter, no weapon enchant yet, no dungeon set bonus yet. Trinkets: Royal Seal of Eldre'Thalas and Second Wind. He never stops casting in raids (zero time outside the five-second rule) and keeps Prayer of Mending on cooldown.
@@ -74,7 +84,9 @@ Gnome priest, level 60. Unbuffed panel: 547 healing power, 281 Intellect, 242 Sp
 
 ## Open items
 
-- The cast list is still a preset. Replace it with a real raid log when Peter has one (casts per spell and rank, overheal, fight length, mana left). This decides where the slider belongs.
+- Mana supply is still short of what logs show. The top priests' cast list costs about twice the mana the model gives Peter. Sources not modelled: Innervate, Mana Tide, Judgement of Wisdom, Second Wind's mana, Dark Sacrifice (undead only, so not for Peter), and a more honest potion and rune count. Inner Focus stays out by Peter's decision.
+- The Litany of Light share is a typed number set by the cast list buttons (45% top priests, 75% Peter). It could be worked out from the cast list instead: 1 minus the sum of squared cast shares gives 80% for Peter's mix (logs say about 75%) but 57% for the Renew-heavy mix (logs say about 45%, because Renews come in runs).
+- The Tank and Dungeon cast lists are still guesses.
 - Trinket effects other than Royal Seal and Second Wind are from a community sheet, not yet checked against game data.
 - Link the planner to the calculator's model (see the planner section).
 - Shadow weights are a fixed Pawn string, not computed from Peter's shadow gear.
