@@ -28,12 +28,14 @@ a{color:inherit} button,select,input{font:inherit;color:inherit} :focus-visible{
 </head>
 <body>
 <main>
-<style>header p{max-width:70ch;margin:8px 0 0} .ctl{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin-top:14px;font-size:14px} .ctl input{width:62px;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:3px 6px;font-family:var(--mono)} #wbox{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}
+<style>header p{max-width:70ch;margin:8px 0 0} .ctl{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin-top:14px;font-size:14px} .ctl input{width:62px;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:3px 6px;font-family:var(--mono)} #wbox{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center} [hidden]{display:none!important} .blendrow{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;margin-top:14px;font-size:13.5px;max-width:640px} .blendrow input{width:100%;accent-color:var(--heal)}
 .ctl select{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:4px 8px}</style>
 <header>
   <h1>Forever Priest Gear Planner</h1>
   <p class="muted">The healing and shadow priest gear lists in one place. Tick the items you own under each slot, and the page counts what is still an upgrade from each dungeon and source.</p>
-  <div class="ctl"><label>Rank healing items by <select id="hlist"><option value="mana">My weights: mana is the limit</option><option value="mid">My weights: middle of the slider</option><option value="time">My weights: time is the limit</option><option value="rl">Sheet order: long fights</option><option value="rs">Sheet order: short fights</option></select></label><span id="wbox"></span><label>Rank shadow items by <select id="slist"><option value="w">Pawn weights (WoWSims DPS)</option><option value="sheet">Sheet order</option></select></label><span id="tally" class="muted"></span></div>
+  <div class="ctl"><label>Rank healing items by <select id="hlist"><option value="mana">My stat weights (slider)</option><option value="rl">Sheet order: long fights</option><option value="rs">Sheet order: short fights</option></select></label><span id="wbox"></span><label>Rank shadow items by <select id="slist"><option value="w">Pawn weights (WoWSims DPS)</option><option value="sheet">Sheet order</option></select></label><span id="tally" class="muted"></span></div>
+  <div class="blendrow" id="blrow"><span>Time is the limit</span><input type="range" id="blend" min="0" max="100" step="5" aria-label="Blend between time-limited and mana-limited stat weights"><span>Mana is the limit</span></div>
+  <p class="muted" id="blnote" style="margin:6px 0 0;font-size:12.5px;max-width:72ch">Same slider as the calculator: it sets the healing stat weights and trinket values from your character there. A weight you type yourself stays until you move the slider.</p>
   <p class="muted" id="syncnote" style="font-size:13px;margin-top:8px">Your ticks are saved in this browser.</p>
 </header>
 
@@ -75,14 +77,16 @@ const KEY='fpgear-v1',$=s=>document.querySelector(s),el=(t,a={},h='')=>{const e=
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 // PRE is filled in by build.py from weights.json, which weights.js works out from the calculator's model.
 // OLDPRE: the 7 Dec 2026 snapshot. A browser or account that still holds those exact numbers is moved to the new ones.
-const PRE=/*WEIGHTS*/,OLDPRE=[[.96,1.15,2.56,7.1],[.55,.71,1.28,7.08],[.14,.27,0,7.1]],fixW=()=>{if(PRE[hl]&&OLDPRE.some(o=>o[0]===W.int&&o[1]===W.spi&&o[2]===W.mp5&&o[3]===W.crit))W=Object.assign({},PRE[hl])},WL={int:'Intellect',spi:'Spirit',mp5:'MP5',crit:'Crit 1%'};let W=Object.assign({},PRE.mana);
+const PRE=/*WEIGHTS*/,OLDPRE=[[.96,1.15,2.56,7.1],[.55,.71,1.28,7.08],[.14,.27,0,7.1]],sameW=o=>o.int===W.int&&o.spi===W.spi&&o.mp5===W.mp5&&o.crit===W.crit,stepW=()=>Object.assign({},PRE.steps[Math.round(bl/5)]),
+// fixW: tidy a saved state. Old saves named three presets instead of a slider position; weights nobody typed always follow the slider.
+fixW=()=>{if(bl==null)bl=hl==='time'?0:hl==='mid'?50:100;bl=Math.max(0,Math.min(100,Math.round(bl/5)*5));if(hl==='mid'||hl==='time')hl='mana';if(cw==null)cw=!(OLDPRE.some(o=>sameW({int:o[0],spi:o[1],mp5:o[2],crit:o[3]}))||[PRE.mana,PRE.mid,PRE.time].concat(PRE.steps).some(sameW));if(!cw)W=stepW()},WL={int:'Intellect',spi:'Spirit',mp5:'MP5',crit:'Crit 1%'};let W=Object.assign({},PRE.mana),bl=null,cw=null;
 // Shadow weights from Peter's Pawn string "DPS WoWSims Weights": spell damage 1, per 1% for hit and crit.
 const SW={int:.238,spi:.005,crit:13.009,hit:9.608,pen:2.514,mp5:.003};let sl='w';
 let own=new Set(["One-Handed Weapons|lorespinner","Trinkets|royal seal of eldre'thalas","Trinkets|second wind"]),hl='mana',open=new Set(),shut=new Set(),ts=0,last=null,cloud=null,writing=false,queued=false,timer=null;
-try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s){own=new Set(s.own);if(s.v2){hl=s.hl||'mana';if(s.W)W=s.W}if(s.shut)shut=new Set(s.shut);if(s.sl)sl=s.sl;ts=s.ts||0}}catch(e){}
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s){own=new Set(s.own);if(s.v2){hl=s.hl||'mana';if(s.W)W=s.W;if(s.bl!=null)bl=s.bl;if(s.cw!=null)cw=s.cw}if(s.shut)shut=new Set(s.shut);if(s.sl)sl=s.sl;ts=s.ts||0}}catch(e){}
 fixW();
-const snapState=()=>({own:[...own].sort(),hl,sl,W,shut:[...shut].sort()});
-const store=()=>{try{localStorage.setItem(KEY,JSON.stringify({own:[...own],hl,sl,W,v2:1,shut:[...shut],ts}))}catch(e){}};
+const snapState=()=>({own:[...own].sort(),hl,sl,W,bl,cw,shut:[...shut].sort()});
+const store=()=>{try{localStorage.setItem(KEY,JSON.stringify({own:[...own],hl,sl,W,bl,cw,v2:1,shut:[...shut],ts}))}catch(e){}};
 // Every real change is stamped with the time, kept in this browser, and sent to the viewer's private cloud copy.
 const save=()=>{const cur=JSON.stringify(snapState());if(last!==null&&cur!==last){ts=Date.now();push()}last=cur;store()};
 const note=m=>{const n=document.querySelector('#syncnote');if(n)n.textContent=m};
@@ -91,17 +95,19 @@ async function initSync(){try{if(!window.claude||!claude.use)return;const [db,us
   const ref=db.doc('data/users/'+uid+'/planner'),snap=await ref.get();cloud=ref;
   if(snap.exists){const r=snap.data()||{},rts=r.ts||0;
     if(ts===0){(r.own||[]).forEach(x=>own.add(x));ts=Date.now();last=null;draw();push()}   // a browser from before syncing existed: merge its ticks in, never drop them
-    else if(rts>ts){own=new Set(r.own||[]);hl=r.hl||hl;sl=r.sl||sl;$('#slist').value=sl;if(r.W)W=Object.assign({},r.W);fixW();shut=new Set(r.shut||[]);ts=rts;last=null;$('#hlist').value=hl;wbox();draw();note('Loaded your ticks from your account.')}
+    else if(rts>ts){own=new Set(r.own||[]);hl=r.hl||hl;sl=r.sl||sl;$('#slist').value=sl;if(r.W)W=Object.assign({},r.W);bl=r.bl!=null?r.bl:null;cw=r.cw!=null?r.cw:null;fixW();shut=new Set(r.shut||[]);ts=rts;last=null;$('#hlist').value=hl;blui();wbox();draw();note('Loaded your ticks from your account.')}
     else if(rts<ts)push();else note('Your ticks are saved to your account and follow you between computers.')}
   else{if(!ts)ts=1;push()}}catch(e){}}
 DATA.forEach(d=>{d.shr=d.rd});
 const id=d=>d.s+'|'+d.n.toLowerCase(), SLOTS=[...new Set(DATA.map(d=>d.s))], TWO=new Set(['Rings','Trinkets']);
-$('#hlist').value=hl;$('#hlist').addEventListener('change',e=>{hl=e.target.value;if(PRE[hl])W=Object.assign({},PRE[hl]);wbox();draw()});
+const blui=()=>{$('#blend').value=bl;$('#blrow').hidden=$('#blnote').hidden=!PRE[hl]};
+$('#hlist').value=hl;$('#hlist').addEventListener('change',e=>{hl=e.target.value;blui();wbox();draw()});
+$('#blend').addEventListener('input',e=>{bl=+e.target.value;cw=false;W=stepW();wbox();draw()});blui();
 $('#slist').value=sl;$('#slist').addEventListener('change',e=>{sl=e.target.value;draw()});
 const sscore=d=>d.w?d.w.sd+SW.int*d.w.int+SW.spi*d.w.spi+SW.crit*d.w.crit+SW.hit*d.w.hit+SW.pen*d.w.pen+SW.mp5*d.w.mp5:0;
 function rankShadow(){for(const s of SLOTS){const L=DATA.filter(d=>d.s===s&&d.k==='item'&&d.w);L.forEach(d=>d.dsc=sscore(d));if(sl==='w')L.slice().sort((a,b)=>b.dsc-a.dsc).forEach((d,i)=>d.dr=i+1);else{let n=Math.max(0,...L.map(d=>d.rd||0));L.forEach(d=>d.dr=d.rd||++n)}}}
-function wbox(){const b=$('#wbox');b.innerHTML='';b.appendChild(el('span',{class:'muted'},'Healing power 1, '));for(const k in WL){const l=el('label',{},WL[k]+' '),i=el('input',{type:'number',step:.01,id:'w-'+k});i.value=W[k];i.addEventListener('input',()=>{const v=parseFloat(i.value);if(isFinite(v)){W[k]=v;draw()}});l.appendChild(i);b.appendChild(l)}}
-const score=d=>d.tv?(d.tv[hl]??d.tv.mana):d.v?d.v.hp+W.int*d.v.int+W.spi*d.v.spi+W.mp5*d.v.mp5+W.crit*d.v.crit:0;
+function wbox(){const b=$('#wbox');b.innerHTML='';b.appendChild(el('span',{class:'muted'},'Healing power 1, '));for(const k in WL){const l=el('label',{},WL[k]+' '),i=el('input',{type:'number',step:.01,id:'w-'+k});i.value=W[k];i.addEventListener('input',()=>{const v=parseFloat(i.value);if(isFinite(v)){W[k]=v;cw=true;draw()}});l.appendChild(i);b.appendChild(l)}}
+const score=d=>d.tv?(d.tv.b?d.tv.b[Math.round(bl/5)]:d.tv.mana):d.v?d.v.hp+W.int*d.v.int+W.spi*d.v.spi+W.mp5*d.v.mp5+W.crit*d.v.crit:0;
 function rankHeal(){for(const s of SLOTS){const L=DATA.filter(d=>d.s===s&&d.k==='item'&&d.v&&(PRE[hl]||d[hl]));if(PRE[hl]){L.sort((a,b)=>score(b)-score(a)).forEach((d,i)=>{d.hr=i+1;d.sc=score(d)})}else {let n=Math.max(0,...L.map(d=>d[hl]||0));L.forEach(d=>{d.hr=d[hl]||0;d.sc=score(d)});DATA.filter(d=>d.s===s&&d.k==='item'&&d.v&&!d[hl]&&!d.tv).forEach(d=>{d.hr=++n;d.sc=score(d)})}}DATA.forEach(d=>{if(!PRE[hl]&&!d[hl]&&d.tv)d.hr=0})}
 function thresholds(){const t={};for(const s of SLOTS){for(const key of ['hr','dr']){const r=DATA.filter(d=>d.s===s&&d.k==='item'&&d[key]&&own.has(id(d))).map(d=>d[key]).sort((a,b)=>a-b);const need=TWO.has(s)?2:1;t[s+key]=r.length>=need?r[need-1]:Infinity}}return t}
 function draw(){
