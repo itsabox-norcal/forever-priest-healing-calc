@@ -48,7 +48,11 @@ def stats_sh(s):
         elif 'pierce' in t: o['pen']+=v
         elif t.startswith('mana per'): o['mp5']+=v
     return o
+# Stat weights and trinket values come from the calculator's model (src/model.js) through weights.js.
+import subprocess
+subprocess.run(['node',os.path.join(HERE,'weights.js')],check=True,stdout=subprocess.DEVNULL)
 TV=json.load(open(os.path.join(HERE,'trinkets.json')))
+WEIGHTS=open(os.path.join(HERE,'weights.json')).read().strip()
 # Added by hand at Peter's request; stats from the wowsims item database (item 226948), not from either sheet.
 items.append({'name':'Virtuous Belt','slot':'Waist','kind':'item','ranks':{},'source':'0.5 Questline','link':'https://forever.warcraftdb.com/data/item/226948',
   'holy':{'stats':'12 Stamina, 13 Intellect, 12 Spirit / 2 Mana Per 5 Seconds, 20 Healing Power','difficulty':'Hard'}})
@@ -83,6 +87,6 @@ for i in items:
     data.append({'x':1 if i['name'].lower() in NOUP else 0,'n':i['name'],'s':i['slot'],'k':i['kind'],'t':typ,'g':grp,'b':det,'l':wowhead(i),
       'rs':r.get('holyShort',0),'rl':r.get('holyLong',0),'rd':r.get('shadow',0),
       'hs':h.get('stats',''),'ds':sh.get('stats',''),'f':h.get('focus',''),'d':h.get('difficulty') or sh.get('difficulty') or '','v':stats(h.get('stats')) if h else None,'tv':TV.get(i['name'].lower()),'w':stats_sh(sh.get('stats')) if sh else None})
-html=open(os.path.join(HERE,'template.html')).read().replace('/*DATA*/',json.dumps(data,separators=(',',':'),ensure_ascii=False))
+html=open(os.path.join(HERE,'template.html')).read().replace('/*DATA*/',json.dumps(data,separators=(',',':'),ensure_ascii=False)).replace('/*WEIGHTS*/',WEIGHTS)
 os.makedirs(os.path.join(HERE,'dist'),exist_ok=True)
 open(os.path.join(HERE,'dist','index.html'),'w').write(html); print('built planner/dist/index.html',len(html),'bytes')
