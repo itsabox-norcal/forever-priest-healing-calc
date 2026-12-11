@@ -32,7 +32,7 @@ const DEFAULTS = {
   buffs: { ai:true, motw:true, ds:true, kings:true, wis:true, spring:true, moonkin:false, di:false },
   extra: { hp:0, int:0, spirit:0, mp5:0, crit:0, mana:0 },
   cons: { flask:'none', elixH:'none', elixM:'none', elixC:'none', food:'none', oil:'none', drink:'none', pot:'mana', rune:'none' },
-  fight: 255, outFsrSec: 0, setMana: 0, enchant: 'none', flatMana: 0, blend: 50,
+  fight: 255, innervates: 1, manaTides: 0, outFsrSec: 0, setMana: 0, enchant: 'none', flatMana: 0, blend: 50,
   t: { twin:5, impPws:0, mAgi:3, med:3, soulWard:0, rHope:0, da:0, impRenew:3, dFury:5, impHeal:3, litany:2, sGuid:5, sHeal:3, mStr:5, hSpec:5 },
   litanyUp: 60, wsUp: 0,
   adv: { level:60, grace:12, perLevel:5, floor:10, regenA:31.25, regenB:0.625, intPerCrit:59.5, manaPerInt:15, critBonus:50, gcd:1.5, hasteGcd:1 },
@@ -149,13 +149,21 @@ function spellCalc(st, sp, r, hits, ohPct) {
   return { keep, coef, mult, hit, critChance: c, critFactor, cost, time, heal, raw: hit * critFactor * hits };
 }
 
+// Innervate (wowsims EV-0114): for 20 s, regen is 5 x (Spirit regen + MP5 from gear and consumables), all of it while
+// casting. Blessing of Wisdom and Mana Spring tick as usual under it, so they are left out of the 5 x.
+// Mana Tide Totem: 290 mana every 3 s for 12 s, 1,160 a totem (seen as 1,160 in raid logs).
+const INNERVATE_SEC = 20, MANA_TIDE = 1160;
 function manaSupply(st) {
   const adv = st.adv, f = Math.min(1, Math.max(0, (st.outFsrSec || 0) / st.fight));
   const spiritRegen = adv.regenA + adv.regenB * st.spirit;                      // per 5 s, not casting
   const inFight = spiritRegen * (f + TMED[st.t.med] * (1 - f));
   const fromSpirit = inFight * st.fight / 5, fromMp5 = st.mp5 * st.fight / 5;
-  return { pool: st.mana, fromSpirit, fromMp5, flat: st.flatMana, spiritRegen, inFight,
-           total: st.mana + fromSpirit + fromMp5 + st.flatMana };
+  const gearMp5 = st.mp5 - (st.mp5Tick || 0);                                   // MP5 that Innervate multiplies
+  const innSec = Math.min(st.fight, INNERVATE_SEC * Math.max(0, st.innervates || 0));
+  const fromInnervate = innSec / 5 * (5 * (spiritRegen + gearMp5) - (inFight + gearMp5));   // on top of normal regen
+  const fromTide = MANA_TIDE * Math.max(0, st.manaTides || 0);
+  return { pool: st.mana, fromSpirit, fromMp5, fromInnervate, fromTide, flat: st.flatMana, spiritRegen, inFight,
+           total: st.mana + fromSpirit + fromMp5 + fromInnervate + fromTide + st.flatMana };
 }
 
 // Evaluate the cast profile. timeBudget (seconds of casting) is held fixed when stats are perturbed.
@@ -220,6 +228,7 @@ function applyBuffs(st) {
   e.hp = hp0 + add.hp + spiB * 0.05 * st.t.sGuid;
   e.crit = st.crit + (st.t.hSpec || 0) + add.crit + (intB - st.int) / adv.intPerCrit;
   e.mp5 = st.mp5 + add.mp5;
+  e.mp5Tick = (st.buffs.wis ? 40 : 0) + (st.buffs.spring ? 25 : 0);   // periodic mana ticks, not multiplied by Innervate
   e.mana = st.mana + (intB - st.int) * adv.manaPerInt * gnome + add.mana;
   e.flatMana = st.flatMana + potMana; e.potUses = potUses; e.potMana = potMana;
   e.intMult = ms * k; e.spiMult = human * k * di * ins; e.insightUp = insightUp; e.manaMult = gnome;

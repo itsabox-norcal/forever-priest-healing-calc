@@ -45,6 +45,8 @@ Spell base values, per-level scaling, coefficients, costs and max levels are gam
 - Cost talents multiply each other (Improved Healing 15% then Mental Agility 10%). Litany of Light refunds 10% of base cost when the previous heal was a different spell.
 - Dungeon set mana proc (Virtuous 4-piece, Devout 5-piece): 5% per cast, 200 mana, no cooldown, so 10 mana per cast on average.
 - Insight enchant: 35% per cast, 45 s internal cooldown, 10 s of doubled Spirit.
+- Innervate: for 20 s, regen is 5 x (Spirit regen + MP5 from gear and consumables), all of it while casting. Blessing of Wisdom and Mana Spring tick as usual under it and are not multiplied. (wowsims EV-0114.) The page has a count, default 1 (Peter can get one). For Peter it is about 4,400 mana. With mana as the limit, going from 0 to 1 Innervate raises Spirit from 1.13 to 1.55 and MP5 from 2.48 to 2.86, and lowers Intellect from 1.07 to 0.96.
+- Mana Tide Totem: 1,160 mana a totem (290 every 3 s for 12 s; raid logs show 1,160). The page has a count, default 0 (Peter's raid has no restoration shaman).
 - Consumable values are from the wowsims item database (`assets/database/db.json`).
 
 ## Verified in game (4 Dec 2026, 547 healing power, unbuffed)
@@ -76,7 +78,7 @@ The default cast list (`DEFAULTS.rows`, "All bosses" in the Fight drop-down) is 
 - Group bursts (about 3 min): Old Gloomlurker, Kathris, Anara Chillwind, Sylvestris Dusksong. Prayer of Healing is 20 to 29% of healing.
 - Spot healing (about 5 min): Ancient of Decay, Council of Thorns, Elder Minderel. Flash Heal and Greater Heal are 34 to 39% of healing.
 
-With mana as the limit and Peter's stats, the types give Intellect 1.21 / 0.86 / 1.38 / 1.16, Spirit 0.99 / 1.12 / 1.13 / 1.33, MP5 2.07 / 2.47 / 2.50 / 3.06, crit 6.7 / 7.0 / 7.5 / 7.6. Intellect follows fight length (the starting pool matters more in a short fight); Spirit, MP5 and crit are highest where direct heals dominate. To regroup, rerun the per-boss weights from the data file. The Rootspire and Barrow Deeps bosses are not in the data yet.
+With mana as the limit, Peter's stats and one Innervate, the types give Intellect 1.04 / 0.79 / 1.21 / 1.04, Spirit 1.47 / 1.45 / 1.70 / 1.78, MP5 2.51 / 2.76 / 3.03 / 3.44, crit 6.7 / 6.9 / 7.6 / 7.7. Intellect follows fight length (the starting pool matters more in a short fight); Spirit, MP5 and crit are highest where direct heals dominate. To regroup, rerun the per-boss weights from the data file. The Rootspire and Barrow Deeps bosses are not in the data yet.
 
 `MY_ROWS` ("My raids" button) is Peter's own average over his first 3 kills (character Box Xd, average 225 s): Renew 6.0 a minute, Prayer of Mending 4.4, Flash Heal 4.4, Prayer of Healing 1.6, Shield 1.0, about 19 healing casts a minute, casting 51 to 59% of the fight, under 15% mana about halfway through. Litany of Light about 75%.
 
@@ -95,7 +97,7 @@ Gnome priest, level 60. Unbuffed panel: 547 healing power, 281 Intellect, 242 Sp
 
 ## Open items
 
-- Mana supply is still short of what logs show. The top priests' cast list costs about twice the mana the model gives Peter. Sources not modelled: Innervate, Mana Tide, Judgement of Wisdom, Second Wind's mana, Dark Sacrifice (undead only, so not for Peter), and a more honest potion and rune count. Inner Focus stays out by Peter's decision.
+- Mana supply is still short of what logs show: the top priests' cast lists cost about 40% more mana than the model gives Peter with one Innervate. Not modelled: Judgement of Wisdom, the mana from Second Wind and Serenity Field, Dark Sacrifice (undead only, so not for Peter), and a more honest potion and rune count. Inner Focus stays out by Peter's decision.
 - The Litany of Light share is a typed number set by the fight choice (50 to 65% for top priests, 75% Peter). It could be worked out from the cast list instead: 1 minus the sum of squared cast shares gives 80% for Peter's mix (logs say about 75%) and tends to run a little high for Renew-heavy mixes, because Renews come in runs.
 - The Tank and Dungeon cast lists are still guesses.
 - Trinket effects other than Royal Seal and Second Wind are from a community sheet, not yet checked against game data.
