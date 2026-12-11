@@ -32,17 +32,74 @@ const DEFAULTS = {
   buffs: { ai:true, motw:true, ds:true, kings:true, wis:true, spring:true, moonkin:false, di:false },
   extra: { hp:0, int:0, spirit:0, mp5:0, crit:0, mana:0 },
   cons: { flask:'none', elixH:'none', elixM:'none', elixC:'none', food:'none', oil:'none', drink:'none', pot:'mana', rune:'none' },
-  fight: 300, outFsrSec: 0, setMana: 0, enchant: 'none', flatMana: 0, blend: 50,
+  fight: 255, innervates: 1, manaTides: 0, outFsrSec: 0, setMana: 0, enchant: 'insight', flatMana: 0, blend: 50,
   t: { twin:5, impPws:0, mAgi:3, med:3, soulWard:0, rHope:0, da:0, impRenew:3, dFury:5, impHeal:3, litany:2, sGuid:5, sHeal:3, mStr:5, hSpec:5 },
-  litanyUp: 80, wsUp: 0,
+  litanyUp: 60, wsUp: 0,
   adv: { level:60, grace:12, perLevel:5, floor:10, regenA:31.25, regenB:0.625, intPerCrit:59.5, manaPerInt:15, critBonus:50, gcd:1.5, hasteGcd:1 },
+  // Default cast list: the average of all 65 kills above, at their average length. Overheal and hits per cast are
+  // from the same logs. See CLAUDE.md.
   rows: [
-    { s:'pom', r:3, n:30, hits:4, oh:15, fixed:true },
-    { s:'gh', r:4, n:10, hits:1, oh:25, fixed:false },
-    { s:'fh', r:7, n:10, hits:1.5, oh:25, fixed:false },
-    { s:'renew', r:9, n:60, hits:1, oh:25, fixed:false },
+    { s:'pom', r:3, n:19, hits:4.3, oh:14, fixed:true },
+    { s:'renew', r:9, n:60, hits:1, oh:28, fixed:false },
+    { s:'renew', r:7, n:2.7, hits:1, oh:32, fixed:false },
+    { s:'fh', r:7, n:13, hits:1, oh:9, fixed:false },
+    { s:'poh', r:4, n:4, hits:5.3, oh:18, fixed:false },
+    { s:'gh', r:4, n:5, hits:1, oh:9, fixed:false },
+    { s:'pws', r:10, n:4, hits:1, oh:7, fixed:false },
   ],
 };
+
+// Peter's own average over his first 3 raid boss kills (9 to 11 Dec 2026), to compare with the default list
+const MY_ROWS = { fight: 225, litanyUp: 75, rows: [
+  { s:'pom', r:3, n:16, hits:4.1, oh:9, fixed:true },
+  { s:'renew', r:9, n:23, hits:1, oh:27, fixed:false },
+  { s:'fh', r:7, n:16, hits:1, oh:1, fixed:false },
+  { s:'poh', r:4, n:6, hits:5, oh:31, fixed:false },
+  { s:'gh', r:4, n:1, hits:1, oh:0, fixed:false },
+  { s:'gh', r:2, n:2, hits:1, oh:30, fixed:false },
+  { s:'pws', r:10, n:4, hits:1, oh:29, fixed:false },
+] };
+
+// Fight types, from the top 5 ranked Holy priest kills on each of the 13 Hyjal Summit bosses (65 kills, 41 priests,
+// Warcraft Logs rankings read 11 Dec 2026; raw per-boss numbers in data/top_priest_kills.json). Bosses whose cast mix
+// and length give similar stat weights share a type. Litany share = mana refunded / the most it could refund.
+const FIGHTS = [
+  { name:"Short Renew blanket", bosses:["Bandalar, Summit Guardian", "Gharalis the Abyssal"], logs:10, fight:184, litanyUp:50, rows:[
+    { s:'pom', r:3, n:15, hits:4.9, oh:6, fixed:true },
+    { s:'renew', r:9, n:63, hits:1, oh:12, fixed:false },
+    { s:'fh', r:7, n:5, hits:1, oh:6, fixed:false },
+    { s:'fh', r:1, n:0.8, hits:1, oh:25, fixed:false },
+    { s:'poh', r:4, n:3, hits:5.3, oh:15, fixed:false },
+    { s:'pws', r:10, n:4, hits:1, oh:8, fixed:false } ] },
+  { name:"Long Renew blanket", bosses:["Tracker Stillwind", "Nythus the Dreambound", "Time-Lost Battalion", "The Wild King"], logs:20, fight:327, litanyUp:50, rows:[
+    { s:'pom', r:3, n:26, hits:4.5, oh:14, fixed:true },
+    { s:'renew', r:9, n:86, hits:1, oh:30, fixed:false },
+    { s:'renew', r:7, n:7, hits:1, oh:30, fixed:false },
+    { s:'fh', r:7, n:17, hits:1, oh:13, fixed:false },
+    { s:'poh', r:4, n:4, hits:5.2, oh:20, fixed:false },
+    { s:'gh', r:4, n:2.5, hits:1, oh:4, fixed:false },
+    { s:'pws', r:10, n:4, hits:1, oh:2, fixed:false } ] },
+  { name:"Group bursts (Prayer of Healing)", bosses:["Old Gloomlurker", "Kathris the Haunted", "Anara Chillwind", "Sylvestris Dusksong"], logs:20, fight:194, litanyUp:60, rows:[
+    { s:'pom', r:3, n:12, hits:4.5, oh:14, fixed:true },
+    { s:'pom', r:2, n:1.0, hits:4.7, oh:9, fixed:true },
+    { s:'renew', r:9, n:37, hits:1, oh:29, fixed:false },
+    { s:'renew', r:7, n:1.4, hits:1, oh:37, fixed:false },
+    { s:'fh', r:7, n:10, hits:1, oh:6, fixed:false },
+    { s:'fh', r:6, n:2.1, hits:1, oh:19, fixed:false },
+    { s:'fh', r:1, n:1.7, hits:1, oh:28, fixed:false },
+    { s:'poh', r:4, n:9, hits:5.3, oh:17, fixed:false },
+    { s:'poh', r:3, n:0.9, hits:5.9, oh:22, fixed:false },
+    { s:'pws', r:10, n:5, hits:1, oh:10, fixed:false } ] },
+  { name:"Spot healing (Flash and Greater Heal)", bosses:["Ancient of Decay", "Council of Thorns", "Elder Minderel"], logs:15, fight:289, litanyUp:65, rows:[
+    { s:'pom', r:3, n:21, hits:3.7, oh:19, fixed:true },
+    { s:'renew', r:9, n:53, hits:1, oh:34, fixed:false },
+    { s:'fh', r:7, n:18, hits:1, oh:8, fixed:false },
+    { s:'gh', r:4, n:17, hits:1, oh:10, fixed:false },
+    { s:'gh', r:2, n:3, hits:1, oh:24, fixed:false },
+    { s:'gh', r:1, n:1.9, hits:1, oh:19, fixed:false },
+    { s:'heal', r:4, n:1.8, hits:1, oh:0, fixed:false },
+    { s:'pws', r:10, n:5, hits:1, oh:8, fixed:false } ] },
+];
 
 function maxLevel(sp, row) {
   if (sp.mx === null) return null;
@@ -92,13 +149,21 @@ function spellCalc(st, sp, r, hits, ohPct) {
   return { keep, coef, mult, hit, critChance: c, critFactor, cost, time, heal, raw: hit * critFactor * hits };
 }
 
+// Innervate (wowsims EV-0114): for 20 s, regen is 5 x (Spirit regen + MP5 from gear and consumables), all of it while
+// casting. Blessing of Wisdom and Mana Spring tick as usual under it, so they are left out of the 5 x.
+// Mana Tide Totem: 290 mana every 3 s for 12 s, 1,160 a totem (seen as 1,160 in raid logs).
+const INNERVATE_SEC = 20, MANA_TIDE = 1160;
 function manaSupply(st) {
   const adv = st.adv, f = Math.min(1, Math.max(0, (st.outFsrSec || 0) / st.fight));
   const spiritRegen = adv.regenA + adv.regenB * st.spirit;                      // per 5 s, not casting
   const inFight = spiritRegen * (f + TMED[st.t.med] * (1 - f));
   const fromSpirit = inFight * st.fight / 5, fromMp5 = st.mp5 * st.fight / 5;
-  return { pool: st.mana, fromSpirit, fromMp5, flat: st.flatMana, spiritRegen, inFight,
-           total: st.mana + fromSpirit + fromMp5 + st.flatMana };
+  const gearMp5 = st.mp5 - (st.mp5Tick || 0);                                   // MP5 that Innervate multiplies
+  const innSec = Math.min(st.fight, INNERVATE_SEC * Math.max(0, st.innervates || 0));
+  const fromInnervate = innSec / 5 * (5 * (spiritRegen + gearMp5) - (inFight + gearMp5));   // on top of normal regen
+  const fromTide = MANA_TIDE * Math.max(0, st.manaTides || 0);
+  return { pool: st.mana, fromSpirit, fromMp5, fromInnervate, fromTide, flat: st.flatMana, spiritRegen, inFight,
+           total: st.mana + fromSpirit + fromMp5 + fromInnervate + fromTide + st.flatMana };
 }
 
 // Evaluate the cast profile. timeBudget (seconds of casting) is held fixed when stats are perturbed.
@@ -163,6 +228,7 @@ function applyBuffs(st) {
   e.hp = hp0 + add.hp + spiB * 0.05 * st.t.sGuid;
   e.crit = st.crit + (st.t.hSpec || 0) + add.crit + (intB - st.int) / adv.intPerCrit;
   e.mp5 = st.mp5 + add.mp5;
+  e.mp5Tick = (st.buffs.wis ? 40 : 0) + (st.buffs.spring ? 25 : 0);   // periodic mana ticks, not multiplied by Innervate
   e.mana = st.mana + (intB - st.int) * adv.manaPerInt * gnome + add.mana;
   e.flatMana = st.flatMana + potMana; e.potUses = potUses; e.potMana = potMana;
   e.intMult = ms * k; e.spiMult = human * k * di * ins; e.insightUp = insightUp; e.manaMult = gnome;
@@ -247,4 +313,4 @@ function trinketValues(raw, z, ready) {
     return o;
   });
 }
-if (typeof module !== 'undefined') module.exports = { SPELLS, SPELL_BY_KEY, DEFAULTS, kept, spellCalc, manaSupply, evaluate, weights, bump, applyBuffs, BUFFS, talentValues, enchantValues, trinketValues, TRINKETS, CONS };
+if (typeof module !== 'undefined') module.exports = { MY_ROWS, FIGHTS, SPELLS, SPELL_BY_KEY, DEFAULTS, kept, spellCalc, manaSupply, evaluate, weights, bump, applyBuffs, BUFFS, talentValues, enchantValues, trinketValues, TRINKETS, CONS };

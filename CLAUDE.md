@@ -45,6 +45,8 @@ Spell base values, per-level scaling, coefficients, costs and max levels are gam
 - Cost talents multiply each other (Improved Healing 15% then Mental Agility 10%). Litany of Light refunds 10% of base cost when the previous heal was a different spell.
 - Dungeon set mana proc (Virtuous 4-piece, Devout 5-piece): 5% per cast, 200 mana, no cooldown, so 10 mana per cast on average.
 - Insight enchant: 35% per cast, 45 s internal cooldown, 10 s of doubled Spirit.
+- Innervate: for 20 s, regen is 5 x (Spirit regen + MP5 from gear and consumables), all of it while casting. Blessing of Wisdom and Mana Spring tick as usual under it and are not multiplied. (wowsims EV-0114.) The page has a count, default 1 (Peter can get one). For Peter it is about 4,400 mana. With mana as the limit and no weapon enchant, going from 0 to 1 Innervate raises Spirit from 1.13 to 1.55 and MP5 from 2.48 to 2.86, and lowers Intellect from 1.07 to 0.96.
+- Mana Tide Totem: 1,160 mana a totem (290 every 3 s for 12 s; raid logs show 1,160). The page has a count, default 0 (Peter's raid has no restoration shaman).
 - Consumable values are from the wowsims item database (`assets/database/db.json`).
 
 ## Verified in game (4 Dec 2026, 547 healing power, unbuffed)
@@ -61,9 +63,30 @@ Greater Heal rank 2 at 551 healing power: 10 casts averaged 1,756.5 against the 
 
 Real hits spread a little wider than the tooltip range. Three hits so far fell just outside it: Flash Heal 7 for 1,098 (minimum 1,113), Greater Heal 2 for 1,843 (maximum 1,831), Greater Heal 3 for 2,007 (minimum 2,010). A guess that fits all three: the game rolls its random spread on the whole heal including the healing power bonus, while the tooltip only spreads the base. Averages are what the model uses, so nothing changes.
 
+## Cast lists from raid logs (11 Dec 2026)
+
+Warcraft Logs has a Forever site (forever.warcraftlogs.com). Public reports can be read without signing in once Peter clicks its "I am a human" check in the browser. Spell IDs give the ranks; mana over time and mana gains by source are shown; Spirit regen is not itemised.
+
+The cast lists come from the Hyjal Summit Holy priest healing rankings (https://forever.warcraftlogs.com/zone/rankings/3002?class=Priest&metric=hps&spec=Holy, a link Peter supplied): the top 5 ranked kills on each of the 13 bosses, 65 kills by 41 different priests, 20-player raids. The per-boss numbers (casts per minute, hits per cast, overheal, kill time, potions and runes used) are saved in `data/top_priest_kills.json`. An earlier version used 13 kills by three priests Peter picked; the rankings replaced it.
+
+The default cast list (`DEFAULTS.rows`, "All bosses" in the Fight drop-down) is the average of all 65 kills at their average length of 255 s (bosses average 149 to 411 s). Per minute: Renew rank 9 14.1, Renew rank 7 0.7, Prayer of Mending 4.4, Flash Heal rank 7 3.1, Greater Heal rank 4 1.2, Prayer of Healing rank 4 1.1, Power Word: Shield 1.0. About 26 healing casts a minute. Overheal: Renew 28%, Prayer of Mending 14% (4.3 hits a cast), Prayer of Healing 19%, Flash Heal 9%, Greater Heal 10%. Litany of Light refunded about 60% of its maximum. They used 1.8 potions and 1.5 runes a kill. Some top priests do cast Renew rank 7, mostly on the long fights.
+
+`FIGHTS` in `src/model.js` (the Fight drop-down) groups the bosses into four fight types. Peter asked for toggles only where fights are very different, so bosses whose cast mix and length give similar stat weights share a type:
+
+- Short Renew blanket (about 3 min): Bandalar, Gharalis. Over half the healing is Renew.
+- Long Renew blanket (about 5.5 min): Tracker Stillwind, Nythus, Time-Lost Battalion, The Wild King.
+- Group bursts (about 3 min): Old Gloomlurker, Kathris, Anara Chillwind, Sylvestris Dusksong. Prayer of Healing is 20 to 29% of healing.
+- Spot healing (about 5 min): Ancient of Decay, Council of Thorns, Elder Minderel. Flash Heal and Greater Heal are 34 to 39% of healing.
+
+With mana as the limit, Peter's stats, one Innervate and the Insight enchant (the page defaults), the types give Intellect 1.01 / 0.76 / 1.17 / 1.01, Spirit 1.70 / 1.69 / 1.96 / 2.05, MP5 2.42 / 2.66 / 2.92 / 3.31, crit 6.7 / 7.0 / 7.7 / 7.8; all bosses: 0.93 / 1.80 / 2.76 / 7.2. Intellect follows fight length (the starting pool matters more in a short fight); Spirit, MP5 and crit are highest where direct heals dominate. To regroup, rerun the per-boss weights from the data file. The Rootspire and Barrow Deeps bosses are not in the data yet.
+
+`MY_ROWS` ("My raids" button) is Peter's own average over his first 3 kills (character Box Xd, average 225 s): Renew 6.0 a minute, Prayer of Mending 4.4, Flash Heal 4.4, Prayer of Healing 1.6, Shield 1.0, about 19 healing casts a minute, casting 51 to 59% of the fight, under 15% mana about halfway through. Litany of Light about 75%.
+
+Checks the first logs gave on the model (13 kills by Meow Xo, Mike Jordan and Rise Shine): Renew ticks and Prayer of Mending hits imply the same healing power; crits are exactly 1.5 times; the Insight enchant was up 20 to 23% of every fight against the model's 19.8%. Peter's own cast list costs about 25,600 mana against a modelled supply of 19,300; the gap is about what his flask, Innervate and Second Wind gave him, which the page defaults leave out.
+
 ## Peter's character (the page defaults)
 
-Gnome priest, level 60. Unbuffed panel: 547 healing power, 281 Intellect, 242 Spirit, 5.5% crit, 12 MP5 on gear, 5,577 mana. Spec 17 Discipline / 34 Holy (respec of 8 Dec 2026, read from his talent screenshot): Twin Disciplines 5, Mental Strength 5, Mental Agility 3, Inner Focus, Meditation 3, Twilight Focus 3, Improved Renew 3, Holy Specialization 5, Divine Fury 5, Inspiration 2, Improved Healing 3, Holy Binding, Litany of Light 2, Spirit of Redemption, Spiritual Guidance 5, Spiritual Healing 3, Prayer of Mending. He dropped Holy Nova in that respec; before it Divine Fury was 4 and Greater Heal took 2.6 s. Twilight Focus (pushback) and Inspiration (armor) do not change healing in the model. Main hand Lorespinner (one-hander), off-hand Thaurissan's Royal Scepter, no weapon enchant yet, no dungeon set bonus yet. Trinkets: Royal Seal of Eldre'Thalas and Second Wind. He never stops casting in raids (zero time outside the five-second rule) and keeps Prayer of Mending on cooldown.
+Gnome priest, level 60. Unbuffed panel: 547 healing power, 281 Intellect, 242 Spirit, 5.5% crit, 12 MP5 on gear, 5,577 mana. Spec 17 Discipline / 34 Holy (respec of 8 Dec 2026, read from his talent screenshot): Twin Disciplines 5, Mental Strength 5, Mental Agility 3, Inner Focus, Meditation 3, Twilight Focus 3, Improved Renew 3, Holy Specialization 5, Divine Fury 5, Inspiration 2, Improved Healing 3, Holy Binding, Litany of Light 2, Spirit of Redemption, Spiritual Guidance 5, Spiritual Healing 3, Prayer of Mending. He dropped Holy Nova in that respec; before it Divine Fury was 4 and Greater Heal took 2.6 s. Twilight Focus (pushback) and Inspiration (armor) do not change healing in the model. Main hand Lorespinner (one-hander), off-hand Thaurissan's Royal Scepter, no weapon enchant yet (the page defaults to Insight at his request, 11 Dec 2026, since he plans to get it), no dungeon set bonus yet. Trinkets: he alternates, mainly Royal Seal of Eldre'Thalas and Serenity Field (said 11 Dec 2026; Second Wind before that). He can get an Innervate in raids; his raid has no restoration shaman, so no Mana Tide. He plans to use elixirs, Major Mana Potions and Dark Runes from now on. He never stops casting in raids (zero time outside the five-second rule) and keeps Prayer of Mending on cooldown.
 
 ## Decisions Peter has made
 
@@ -74,7 +97,9 @@ Gnome priest, level 60. Unbuffed panel: 547 healing power, 281 Intellect, 242 Sp
 
 ## Open items
 
-- The cast list is still a preset. Replace it with a real raid log when Peter has one (casts per spell and rank, overheal, fight length, mana left). This decides where the slider belongs.
+- Mana supply is still short of what logs show: the top priests' cast lists cost about 40% more mana than the model gives Peter with one Innervate. Not modelled: Judgement of Wisdom, the mana from Second Wind and Serenity Field, Dark Sacrifice (undead only, so not for Peter), and a more honest potion and rune count. Inner Focus stays out by Peter's decision.
+- The Litany of Light share is a typed number set by the fight choice (50 to 65% for top priests, 75% Peter). It could be worked out from the cast list instead: 1 minus the sum of squared cast shares gives 80% for Peter's mix (logs say about 75%) and tends to run a little high for Renew-heavy mixes, because Renews come in runs.
+- The Tank and Dungeon cast lists are still guesses.
 - Trinket effects other than Royal Seal and Second Wind are from a community sheet, not yet checked against game data.
 - Link the planner to the calculator's model (see the planner section).
 - Shadow weights are a fixed Pawn string, not computed from Peter's shadow gear.

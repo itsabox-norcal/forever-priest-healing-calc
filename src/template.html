@@ -106,15 +106,16 @@ header h1{font-size:32px;letter-spacing:-.01em} header p{max-width:68ch;margin:8
 #ptable td.out{font-family:var(--mono);font-variant-numeric:tabular-nums}
 .btns{display:flex;flex-wrap:wrap;gap:8px}
 button.x{padding:2px 8px;color:var(--warn)}
+.fsel{display:inline-flex;align-items:center;gap:6px}
 </style>
 <section class="panel" id="profile">
   <div class="top"><h2>Spells cast in the fight</h2>
-    <div class="btns"><button id="p-raid">Raid: Mending and Renew</button><button id="p-tank">Tank: Greater Heal</button><button id="p-dung">Dungeon pull</button><button id="p-add">Add a spell</button></div></div>
+    <div class="btns"><label class="fsel">Fight <select id="p-fight"></select></label><button id="p-mine">My raids (3 logs)</button><button id="p-tank">Tank: Greater Heal</button><button id="p-dung">Dungeon pull</button><button id="p-add">Add a spell</button></div></div>
   <div class="scroll"><table id="ptable">
     <thead><tr><th>Spell</th><th>Rank</th><th>Casts</th><th>Hits per cast</th><th>Overheal %</th><th>Fixed</th><th>Heal per cast</th><th>Mana</th><th>Per mana</th><th>Share</th><th></th></tr></thead>
     <tbody></tbody>
   </table></div>
-  <p class="hint">Copy casts, hits and overheal from a log of a real fight if you have one. Tick Fixed for spells you cast on cooldown no matter what (Prayer of Mending, Penance). Spare mana or spare time goes to the spells that are not fixed, which is what gives Intellect, Spirit, MP5 and haste their value. For Flash Heal with Holy Binding, set hits to 1.5 when the self heal is useful.</p>
+  <p class="hint">The Fight list loads what top Holy priests cast, from the top 5 ranked kills on each of the 13 Hyjal Summit bosses (65 kills, Warcraft Logs, 11 Dec 2026). Bosses that come out with similar stat weights share one fight type. <span id="fightlist"></span> "My raids" is your own average over your first 3 kills. Each choice also sets fight length and the Litany of Light share. You can still type in casts, hits and overheal from any fight. Tick Fixed for spells you cast on cooldown no matter what (Prayer of Mending, Penance). Spare mana or spare time goes to the spells that are not fixed, which is what gives Intellect, Spirit, MP5 and haste their value. For Flash Heal with Holy Binding, set hits to 1.5 when the self heal is useful.</p>
 </section>
 
 <style>
@@ -197,15 +198,15 @@ details{margin-top:14px} summary{cursor:pointer;font-weight:600}
 const KEY='fpsw-v2', $=s=>document.querySelector(s), el=(t,a={},h='')=>{const e=document.createElement(t);for(const k in a)e.setAttribute(k,a[k]);e.innerHTML=h;return e};
 const clone=o=>JSON.parse(JSON.stringify(o));
 let st=clone(DEFAULTS), cmp={a:{hp:40,int:10,spirit:12,mp5:0,crit:0,haste:0},b:{hp:22,int:14,spirit:10,mp5:6,crit:1,haste:0}};
-try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.st){st=Object.assign(clone(DEFAULTS),s.st);st.t=Object.assign(clone(DEFAULTS.t),s.st.t);st.adv=Object.assign(clone(DEFAULTS.adv),s.st.adv);st.buffs=Object.assign(clone(DEFAULTS.buffs),s.st.buffs);st.extra=Object.assign(clone(DEFAULTS.extra),s.st.extra);st.cons=Object.assign(clone(DEFAULTS.cons),s.st.cons);if(s.cmp)cmp=s.cmp;if(!s.g)st.race='gnome';if(!s.f)st.outFsr=0;if(!s.c){st.adv=clone(DEFAULTS.adv)}if(!s.p&&st.hp===760&&st.int===300){for(const k of ['hp','int','spirit','crit','mp5','mana'])st[k]=DEFAULTS[k]}if(!s.h&&st.crit===10.5)st.crit=5.5;if(!s.m&&st.mp5===3)st.mp5=12;if(!s.k&&st.flatMana===6560)st.flatMana=0;if(!s.e){st.outFsrSec=0;st.setMana=0;st.enchant='none'}}}catch(e){}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({st,cmp,g:1,f:1,c:1,e:1,k:1,p:1,h:1,m:1}))}catch(e){}};
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.st){st=Object.assign(clone(DEFAULTS),s.st);st.t=Object.assign(clone(DEFAULTS.t),s.st.t);st.adv=Object.assign(clone(DEFAULTS.adv),s.st.adv);st.buffs=Object.assign(clone(DEFAULTS.buffs),s.st.buffs);st.extra=Object.assign(clone(DEFAULTS.extra),s.st.extra);st.cons=Object.assign(clone(DEFAULTS.cons),s.st.cons);if(s.cmp)cmp=s.cmp;if(!s.g)st.race='gnome';if(!s.f)st.outFsr=0;if(!s.c){st.adv=clone(DEFAULTS.adv)}if(!s.p&&st.hp===760&&st.int===300){for(const k of ['hp','int','spirit','crit','mp5','mana'])st[k]=DEFAULTS[k]}if(!s.h&&st.crit===10.5)st.crit=5.5;if(!s.m&&st.mp5===3)st.mp5=12;if(!s.k&&st.flatMana===6560)st.flatMana=0;if(!s.e){st.outFsrSec=0;st.setMana=0;st.enchant='none'}if(!s.i)st.enchant='insight'}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({st,cmp,g:1,f:1,c:1,e:1,k:1,p:1,h:1,m:1,i:1}))}catch(e){}};
 const fmt=(x,d=0)=>isFinite(x)?x.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d}):'n/a';
 const get=p=>p.split('.').reduce((o,k)=>o[k],st), set=(p,v)=>{const ks=p.split('.'),l=ks.pop();ks.reduce((o,k)=>o[k],st)[l]=v};
 
 const F={
  'f-char':[['hp','Healing power'],['int','Intellect'],['spirit','Spirit'],['crit','Spell crit % on panel',.1],['mp5','MP5 from gear'],['mana','Maximum mana'],['haste','Spell haste %',.1]],
  'f-extra':[['extra.hp','Healing power'],['extra.int','Intellect'],['extra.spirit','Spirit'],['extra.mp5','MP5'],['extra.crit','Crit %',.1],['extra.mana','Maximum mana']],
- 'f-fight':[['fight','Fight length (s)'],['flatMana','Extra mana'],['outFsrSec','Seconds spent outside the 5-second rule'],['litanyUp','Litany of Light: % of heals that follow a different spell'],['wsUp','Renewed Hope: % of heals landing on Weakened Soul']],
+ 'f-fight':[['fight','Fight length (s)'],['innervates','Innervates you receive'],['manaTides','Mana Tide Totems in your group'],['flatMana','Extra mana'],['outFsrSec','Seconds spent outside the 5-second rule'],['litanyUp','Litany of Light: % of heals that follow a different spell'],['wsUp','Renewed Hope: % of heals landing on Weakened Soul']],
  'f-adv':[['adv.grace','Levels past a rank\'s max level before it loses bonus'],['adv.perLevel','Bonus lost per level after that %'],['adv.floor','Lowest bonus a rank keeps %'],['adv.regenA','Spirit regen base per 5 s',.01],['adv.regenB','Spirit regen per Spirit per 5 s',.001],['adv.manaPerInt','Mana per Intellect'],['adv.intPerCrit','Intellect per 1% crit',.1],['adv.critBonus','Crit heal bonus %'],['adv.gcd','Global cooldown (s)',.1],['adv.hasteGcd','Haste shortens the GCD (1 yes, 0 no)'],['readSg','Spiritual Guidance points when you read your panel'],['readMs','Mental Strength points when you read your panel']]};
 const TAL=[['sHeal','Spiritual Healing',3],['sGuid','Spiritual Guidance',5],['impRenew','Improved Renew',3],['hSpec','Holy Specialization',5],['impHeal','Improved Healing',3],['dFury','Divine Fury',5],['litany','Litany of Light',2],['twin','Twin Disciplines',5],['mAgi','Mental Agility',3],['med','Meditation',3],['mStr','Mental Strength',5],['impPws','Improved PW: Shield',3],['soulWard','Soul Warding',1],['rHope','Renewed Hope',5],['da','Divine Aegis',3]];
 for(const id in F){const box=$('#'+id);for(const [p,lab,step] of F[id]){const l=el('label',{},lab);const i=el('input',{type:'number',id:'in-'+p.replace('.','-'),step:step||1});i.value=get(p);i.addEventListener('input',()=>{const v=parseFloat(i.value);if(isFinite(v)){set(p,v);run()}});l.appendChild(i);box.appendChild(l)}}
@@ -221,10 +222,17 @@ for(const id of ['tk-zone','tk-ready'])$('#'+id).addEventListener('change',run);
 const bl=$('#blend');bl.value=st.blend;bl.addEventListener('input',()=>{st.blend=+bl.value;run()});
 
 const PRE={
- raid:{fight:300,rows:DEFAULTS.rows},
+ mine:MY_ROWS,
  tank:{fight:300,rows:[{s:'pom',r:3,n:30,hits:3,oh:15,fixed:true},{s:'gh',r:4,n:40,hits:1,oh:35,fixed:false},{s:'gh',r:2,n:20,hits:1,oh:30,fixed:false},{s:'renew',r:9,n:18,hits:1,oh:20,fixed:false},{s:'pws',r:10,n:8,hits:1,oh:5,fixed:false}]},
  dung:{fight:90,rows:[{s:'pom',r:3,n:8,hits:4,oh:15,fixed:true},{s:'renew',r:9,n:8,hits:1,oh:25,fixed:false},{s:'fh',r:7,n:10,hits:1,oh:20,fixed:false},{s:'gh',r:4,n:6,hits:1,oh:30,fixed:false},{s:'poh',r:4,n:3,hits:4,oh:35,fixed:false}]}};
-for(const k in PRE)$('#p-'+k).addEventListener('click',()=>{st.rows=clone(PRE[k].rows);st.fight=PRE[k].fight;$('#in-fight').value=st.fight;drawRows();run()});
+const loadList=p=>{st.rows=clone(p.rows);st.fight=p.fight;$('#in-fight').value=st.fight;if(p.litanyUp!==undefined){st.litanyUp=p.litanyUp;$('#in-litanyUp').value=st.litanyUp}drawRows();run()};
+for(const k in PRE)$('#p-'+k).addEventListener('click',()=>{$('#p-fight').value='';loadList(PRE[k])});
+{const sel=$('#p-fight'),mmss=t=>Math.floor(t/60)+':'+String(t%60).padStart(2,'0');
+ sel.appendChild(el('option',{value:''},'Choose a fight'));
+ sel.appendChild(el('option',{value:'avg'},'All bosses, average of 65 kills ('+mmss(DEFAULTS.fight)+')'));
+ FIGHTS.forEach((f,i)=>sel.appendChild(el('option',{value:i},f.name+' ('+mmss(f.fight)+')')));
+ $('#fightlist').innerHTML=FIGHTS.map(f=>'<b>'+f.name+':</b> '+f.bosses.join(', ')+'.').join(' ');
+ sel.addEventListener('change',()=>{if(sel.value==='')return;loadList(sel.value==='avg'?{fight:DEFAULTS.fight,litanyUp:DEFAULTS.litanyUp,rows:DEFAULTS.rows}:FIGHTS[+sel.value])})}
 $('#p-add').addEventListener('click',()=>{st.rows.push({s:'fh',r:7,n:5,hits:1,oh:25,fixed:false});drawRows();run()});
 
 function drawRows(){const tb=$('#ptable tbody');tb.innerHTML='';st.rows.forEach((rw,i)=>{const tr=el('tr');
@@ -251,7 +259,7 @@ function run(){
   const use=b.mana/b.supply.total,act=b.time/st.fight;
   let adv=use>=.95?'You would run dry, so lean the slider toward mana.':use<=.7?'You finish with mana to spare, so lean the slider toward time.':'Mana is tight but not gone. The middle of the slider fits.';
   if(act>1.02)adv+=' These casts take longer than the fight. Lower the cast counts or lengthen the fight.';
-  $('#manacheck').innerHTML=`These casts cost <b class="num">${fmt(b.mana)}</b> mana. Over ${fmt(st.fight)} s you have <b class="num">${fmt(b.supply.total)}</b>: pool ${fmt(b.supply.pool)}, Spirit ${fmt(b.supply.fromSpirit)}, MP5 ${fmt(b.supply.fromMp5)}, extra ${fmt(b.supply.flat)}. That is <b class="num">${fmt(use*100)}%</b> of your mana, with <b class="num">${fmt(act*100)}%</b> of the fight spent casting, for <b class="num">${fmt(b.heal/st.fight)}</b> effective healing per second. ${adv}`;
+  $('#manacheck').innerHTML=`These casts cost <b class="num">${fmt(b.mana)}</b> mana. Over ${fmt(st.fight)} s you have <b class="num">${fmt(b.supply.total)}</b>: pool ${fmt(b.supply.pool)}, Spirit ${fmt(b.supply.fromSpirit)}, MP5 ${fmt(b.supply.fromMp5)}, Innervate ${fmt(b.supply.fromInnervate)}, Mana Tide ${fmt(b.supply.fromTide)}, extra ${fmt(b.supply.flat)}. That is <b class="num">${fmt(use*100)}%</b> of your mana, with <b class="num">${fmt(act*100)}%</b> of the fight spent casting, for <b class="num">${fmt(b.heal/st.fight)}</b> effective healing per second. ${adv}`;
   const rows=$('#ptable tbody').children;b.per.forEach((p,i)=>{const c=rows[i].querySelectorAll('td.out');c[0].textContent=fmt(p.heal);c[1].textContent=fmt(p.cost);c[2].textContent=fmt(p.heal/p.cost,2);c[3].textContent=fmt(100*p.row.n*p.heal/b.heal)+'%'});
   const sc={};for(const who of ['a','b']){sc[who]=CK.reduce((a,k)=>a+cmp[who][k]*w.out[k].blend,0);$('#score-'+who).textContent=fmt(sc[who],1)}
   const diff=sc.a-sc.b;$('#cmpverdict').textContent=Math.abs(diff)<.05?'These two items are worth the same here.':`Item ${diff>0?'A':'B'} is ahead by ${fmt(Math.abs(diff),1)} healing power worth of stats.`;

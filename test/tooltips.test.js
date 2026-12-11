@@ -71,6 +71,21 @@ for (const [label, s, k, r, heal, mana, cast] of dec8) {
     console.log(ok ? 'ok  ' : 'FAIL', 'combat log renew', i + 1, 'tick', (c.hit / 5).toFixed(2), 'vs seen', seen, '| share kept', c.keep.toFixed(2));
   });
 }
+// The log-based cast lists must fit inside their fight (no more casting time than the fight has).
+for (const [label, raw] of [['top priests', M.DEFAULTS], ['my raids', Object.assign({}, M.DEFAULTS, M.MY_ROWS)]].concat(M.FIGHTS.map(f => [f.name, Object.assign({}, M.DEFAULTS, f)]))) {
+  const b = M.evaluate(M.applyBuffs(raw)), ok = b.time <= raw.fight && b.time > 0.4 * raw.fight;
+  if (!ok) fail++;
+  console.log(ok ? 'ok  ' : 'FAIL', 'cast list', label, 'casting', b.time.toFixed(0), 's of', raw.fight, '| mana', b.mana.toFixed(0), 'of', b.supply.total.toFixed(0));
+}
+// Innervate: 20 s at 5 x (Spirit regen + gear MP5), minus the regen already counted for those 20 s. Mana Tide: 1,160 each.
+{
+  const one = M.applyBuffs(M.DEFAULTS), none = M.applyBuffs(Object.assign({}, M.DEFAULTS, { innervates: 0 })), tide = M.applyBuffs(Object.assign({}, M.DEFAULTS, { manaTides: 2 }));
+  const a = M.manaSupply(one), b = M.manaSupply(none), c = M.manaSupply(tide), gear = one.mp5 - 65;
+  const want = 4 * (5 * (a.spiritRegen + gear) - (a.inFight + gear));
+  const ok = Math.abs(a.fromInnervate - want) < 0.01 && b.fromInnervate === 0 && Math.abs(a.total - b.total - want) < 0.01 && c.fromTide === 2320;
+  if (!ok) fail++;
+  console.log(ok ? 'ok  ' : 'FAIL', 'innervate', a.fromInnervate.toFixed(0), 'mana, none', b.fromInnervate, '| two mana tides', c.fromTide);
+}
 const w = M.weights(M.DEFAULTS);
 for (const k in w.out) if (!isFinite(w.out[k].blend)) { fail++; console.log('FAIL weight', k); }
 console.log(fail ? fail + ' failed' : 'all passed');
