@@ -115,7 +115,7 @@ button.x{padding:2px 8px;color:var(--warn)}
     <thead><tr><th>Spell</th><th>Rank</th><th>Casts</th><th>Hits per cast</th><th>Overheal %</th><th>Fixed</th><th>Heal per cast</th><th>Mana</th><th>Per mana</th><th>Share</th><th></th></tr></thead>
     <tbody></tbody>
   </table></div>
-  <p class="hint">The Fight list loads what three top priests cast on that boss, from Warcraft Logs (13 kills, 9 to 11 Dec 2026), or the average of all 13 kills. Bosses differ a lot, so the stat weights change with the fight you pick. "My raids" is your own average over your first 3 kills. Each choice also sets fight length and the Litany of Light share. You can still type in casts, hits and overheal from any fight. Tick Fixed for spells you cast on cooldown no matter what (Prayer of Mending, Penance). Spare mana or spare time goes to the spells that are not fixed, which is what gives Intellect, Spirit, MP5 and haste their value. For Flash Heal with Holy Binding, set hits to 1.5 when the self heal is useful.</p>
+  <p class="hint">The Fight list loads what top Holy priests cast, from the top 5 ranked kills on each of the 13 Hyjal Summit bosses (65 kills, Warcraft Logs, 11 Dec 2026). Bosses that come out with similar stat weights share one fight type. <span id="fightlist"></span> "My raids" is your own average over your first 3 kills. Each choice also sets fight length and the Litany of Light share. You can still type in casts, hits and overheal from any fight. Tick Fixed for spells you cast on cooldown no matter what (Prayer of Mending, Penance). Spare mana or spare time goes to the spells that are not fixed, which is what gives Intellect, Spirit, MP5 and haste their value. For Flash Heal with Holy Binding, set hits to 1.5 when the self heal is useful.</p>
 </section>
 
 <style>
@@ -229,8 +229,9 @@ const loadList=p=>{st.rows=clone(p.rows);st.fight=p.fight;$('#in-fight').value=s
 for(const k in PRE)$('#p-'+k).addEventListener('click',()=>{$('#p-fight').value='';loadList(PRE[k])});
 {const sel=$('#p-fight'),mmss=t=>Math.floor(t/60)+':'+String(t%60).padStart(2,'0');
  sel.appendChild(el('option',{value:''},'Choose a fight'));
- sel.appendChild(el('option',{value:'avg'},'Average of all 13 kills ('+mmss(DEFAULTS.fight)+')'));
- FIGHTS.forEach((f,i)=>sel.appendChild(el('option',{value:i},f.name+' ('+mmss(f.fight)+', '+f.logs+(f.logs>1?' logs)':' log)'))));
+ sel.appendChild(el('option',{value:'avg'},'All bosses, average of 65 kills ('+mmss(DEFAULTS.fight)+')'));
+ FIGHTS.forEach((f,i)=>sel.appendChild(el('option',{value:i},f.name+' ('+mmss(f.fight)+')')));
+ $('#fightlist').innerHTML=FIGHTS.map(f=>'<b>'+f.name+':</b> '+f.bosses.join(', ')+'.').join(' ');
  sel.addEventListener('change',()=>{if(sel.value==='')return;loadList(sel.value==='avg'?{fight:DEFAULTS.fight,litanyUp:DEFAULTS.litanyUp,rows:DEFAULTS.rows}:FIGHTS[+sel.value])})}
 $('#p-add').addEventListener('click',()=>{st.rows.push({s:'fh',r:7,n:5,hits:1,oh:25,fixed:false});drawRows();run()});
 

@@ -32,21 +32,20 @@ const DEFAULTS = {
   buffs: { ai:true, motw:true, ds:true, kings:true, wis:true, spring:true, moonkin:false, di:false },
   extra: { hp:0, int:0, spirit:0, mp5:0, crit:0, mana:0 },
   cons: { flask:'none', elixH:'none', elixM:'none', elixC:'none', food:'none', oil:'none', drink:'none', pot:'mana', rune:'none' },
-  fight: 240, outFsrSec: 0, setMana: 0, enchant: 'none', flatMana: 0, blend: 50,
+  fight: 255, outFsrSec: 0, setMana: 0, enchant: 'none', flatMana: 0, blend: 50,
   t: { twin:5, impPws:0, mAgi:3, med:3, soulWard:0, rHope:0, da:0, impRenew:3, dFury:5, impHeal:3, litany:2, sGuid:5, sHeal:3, mStr:5, hSpec:5 },
-  litanyUp: 45, wsUp: 0,
+  litanyUp: 60, wsUp: 0,
   adv: { level:60, grace:12, perLevel:5, floor:10, regenA:31.25, regenB:0.625, intPerCrit:59.5, manaPerInt:15, critBonus:50, gcd:1.5, hasteGcd:1 },
-  // Default cast list: the average of 13 raid boss kills by three top priests (Warcraft Logs, 9 to 11 Dec 2026),
-  // scaled to the average fight of 240 s. Overheal and hits per cast are from the same logs. See CLAUDE.md.
+  // Default cast list: the average of all 65 kills above, at their average length. Overheal and hits per cast are
+  // from the same logs. See CLAUDE.md.
   rows: [
-    { s:'pom', r:3, n:18, hits:4.7, oh:15, fixed:true },
-    { s:'renew', r:9, n:70, hits:1, oh:32, fixed:false },
-    { s:'fh', r:7, n:11, hits:1, oh:8, fixed:false },
-    { s:'poh', r:4, n:4, hits:5, oh:22, fixed:false },
-    { s:'gh', r:4, n:2, hits:1, oh:5, fixed:false },
-    { s:'gh', r:2, n:2, hits:1, oh:25, fixed:false },
-    { s:'pws', r:10, n:3, hits:1, oh:10, fixed:false },
-    { s:'fh', r:1, n:3, hits:1, oh:25, fixed:false },
+    { s:'pom', r:3, n:19, hits:4.3, oh:14, fixed:true },
+    { s:'renew', r:9, n:60, hits:1, oh:28, fixed:false },
+    { s:'renew', r:7, n:2.7, hits:1, oh:32, fixed:false },
+    { s:'fh', r:7, n:13, hits:1, oh:9, fixed:false },
+    { s:'poh', r:4, n:4, hits:5.3, oh:18, fixed:false },
+    { s:'gh', r:4, n:5, hits:1, oh:9, fixed:false },
+    { s:'pws', r:10, n:4, hits:1, oh:7, fixed:false },
   ],
 };
 
@@ -61,78 +60,45 @@ const MY_ROWS = { fight: 225, litanyUp: 75, rows: [
   { s:'pws', r:10, n:4, hits:1, oh:29, fixed:false },
 ] };
 
-// One cast list per boss, from the same 13 top priest kills (Hyjal Summit and The Rootspire era raids, 9 to 11 Dec 2026).
-// Where two priests killed the same boss their casts are averaged. Litany share = mana refunded / the most it could refund.
+// Fight types, from the top 5 ranked Holy priest kills on each of the 13 Hyjal Summit bosses (65 kills, 41 priests,
+// Warcraft Logs rankings read 11 Dec 2026; raw per-boss numbers in data/top_priest_kills.json). Bosses whose cast mix
+// and length give similar stat weights share a type. Litany share = mana refunded / the most it could refund.
 const FIGHTS = [
-  { name:"Ancient of Decay", logs:2, fight:195, litanyUp:65, rows:[
-    { s:'pom', r:3, n:16, hits:4.0, oh:25, fixed:true },
-    { s:'renew', r:9, n:42, hits:1, oh:40, fixed:false },
-    { s:'fh', r:7, n:13, hits:1, oh:2, fixed:false },
-    { s:'gh', r:4, n:1, hits:1, oh:0, fixed:false },
-    { s:'gh', r:2, n:4, hits:1, oh:34, fixed:false },
-    { s:'pws', r:10, n:3, hits:1, oh:8, fixed:false } ] },
-  { name:"Council of Thorns", logs:1, fight:296, litanyUp:55, rows:[
-    { s:'pom', r:3, n:19, hits:4.3, oh:21, fixed:true },
-    { s:'renew', r:9, n:69, hits:1, oh:36, fixed:false },
-    { s:'fh', r:7, n:19, hits:1, oh:2, fixed:false },
-    { s:'gh', r:4, n:1, hits:1, oh:42, fixed:false },
-    { s:'gh', r:1, n:7, hits:1, oh:35, fixed:false },
-    { s:'pws', r:10, n:9, hits:1, oh:4, fixed:false },
-    { s:'fh', r:1, n:5, hits:1, oh:40, fixed:false } ] },
-  { name:"Gharalis the Abyssal", logs:2, fight:164, litanyUp:50, rows:[
-    { s:'pom', r:3, n:13, hits:4.8, oh:6, fixed:true },
-    { s:'renew', r:9, n:55, hits:1, oh:9, fixed:false },
-    { s:'fh', r:7, n:6, hits:1, oh:3, fixed:false },
-    { s:'poh', r:4, n:4, hits:5.0, oh:12, fixed:false },
-    { s:'pws', r:10, n:2, hits:1, oh:0, fixed:false },
-    { s:'fh', r:1, n:1, hits:1, oh:0, fixed:false } ] },
-  { name:"Kathris the Haunted", logs:2, fight:220, litanyUp:55, rows:[
-    { s:'pom', r:3, n:16, hits:4.8, oh:20, fixed:true },
-    { s:'renew', r:9, n:50, hits:1, oh:53, fixed:false },
-    { s:'fh', r:7, n:12, hits:1, oh:13, fixed:false },
-    { s:'poh', r:4, n:8, hits:5.4, oh:23, fixed:false },
-    { s:'gh', r:2, n:1, hits:1, oh:0, fixed:false },
-    { s:'pws', r:10, n:2, hits:1, oh:7, fixed:false },
-    { s:'fh', r:1, n:10, hits:1, oh:28, fixed:false } ] },
-  { name:"Nythus the Dreambound", logs:1, fight:291, litanyUp:45, rows:[
-    { s:'pom', r:3, n:25, hits:4.9, oh:15, fixed:true },
-    { s:'renew', r:9, n:115, hits:1, oh:41, fixed:false },
-    { s:'fh', r:7, n:27, hits:1, oh:17, fixed:false },
-    { s:'poh', r:4, n:1, hits:4.0, oh:45, fixed:false },
-    { s:'gh', r:1, n:2, hits:1, oh:18, fixed:false },
-    { s:'pws', r:10, n:3, hits:1, oh:0, fixed:false } ] },
-  { name:"Old Gloomlurker", logs:1, fight:151, litanyUp:35, rows:[
-    { s:'pom', r:3, n:11, hits:4.5, oh:15, fixed:true },
-    { s:'renew', r:9, n:57, hits:1, oh:25, fixed:false },
-    { s:'fh', r:7, n:1, hits:1, oh:0, fixed:false },
-    { s:'poh', r:4, n:3, hits:5.7, oh:24, fixed:false } ] },
-  { name:"Sylvestris and Stormwraith", logs:1, fight:252, litanyUp:55, rows:[
-    { s:'pom', r:3, n:17, hits:4.4, oh:28, fixed:true },
-    { s:'renew', r:9, n:68, hits:1, oh:44, fixed:false },
-    { s:'fh', r:7, n:9, hits:1, oh:12, fixed:false },
-    { s:'poh', r:4, n:7, hits:4.6, oh:6, fixed:false },
-    { s:'gh', r:4, n:3, hits:1, oh:0, fixed:false },
-    { s:'gh', r:2, n:7, hits:1, oh:22, fixed:false },
-    { s:'pws', r:10, n:5, hits:1, oh:26, fixed:false } ] },
-  { name:"The Restoration of Ala'ro", logs:1, fight:336, litanyUp:50, rows:[
-    { s:'pom', r:3, n:21, hits:4.7, oh:3, fixed:true },
-    { s:'renew', r:9, n:90, hits:1, oh:18, fixed:false },
-    { s:'fh', r:7, n:14, hits:1, oh:0, fixed:false },
-    { s:'poh', r:4, n:9, hits:5.0, oh:29, fixed:false },
-    { s:'gh', r:4, n:25, hits:1, oh:0, fixed:false },
-    { s:'fh', r:1, n:5, hits:1, oh:0, fixed:false } ] },
-  { name:"The Wild King", logs:1, fight:409, litanyUp:45, rows:[
-    { s:'pom', r:3, n:34, hits:4.9, oh:4, fixed:true },
-    { s:'renew', r:9, n:134, hits:1, oh:23, fixed:false },
-    { s:'fh', r:7, n:3, hits:1, oh:0, fixed:false },
-    { s:'poh', r:4, n:2, hits:5.0, oh:12, fixed:false },
-    { s:'gh', r:1, n:4, hits:1, oh:32, fixed:false } ] },
-  { name:"Tracker Stillwind", logs:1, fight:226, litanyUp:50, rows:[
-    { s:'pom', r:3, n:21, hits:5.2, oh:14, fixed:true },
-    { s:'renew', r:9, n:83, hits:1, oh:38, fixed:false },
-    { s:'fh', r:7, n:4, hits:1, oh:22, fixed:false },
-    { s:'poh', r:4, n:5, hits:5.0, oh:40, fixed:false },
-    { s:'pws', r:10, n:1, hits:1, oh:0, fixed:false } ] },
+  { name:"Short Renew blanket", bosses:["Bandalar, Summit Guardian", "Gharalis the Abyssal"], logs:10, fight:184, litanyUp:50, rows:[
+    { s:'pom', r:3, n:15, hits:4.9, oh:6, fixed:true },
+    { s:'renew', r:9, n:63, hits:1, oh:12, fixed:false },
+    { s:'fh', r:7, n:5, hits:1, oh:6, fixed:false },
+    { s:'fh', r:1, n:0.8, hits:1, oh:25, fixed:false },
+    { s:'poh', r:4, n:3, hits:5.3, oh:15, fixed:false },
+    { s:'pws', r:10, n:4, hits:1, oh:8, fixed:false } ] },
+  { name:"Long Renew blanket", bosses:["Tracker Stillwind", "Nythus the Dreambound", "Time-Lost Battalion", "The Wild King"], logs:20, fight:327, litanyUp:50, rows:[
+    { s:'pom', r:3, n:26, hits:4.5, oh:14, fixed:true },
+    { s:'renew', r:9, n:86, hits:1, oh:30, fixed:false },
+    { s:'renew', r:7, n:7, hits:1, oh:30, fixed:false },
+    { s:'fh', r:7, n:17, hits:1, oh:13, fixed:false },
+    { s:'poh', r:4, n:4, hits:5.2, oh:20, fixed:false },
+    { s:'gh', r:4, n:2.5, hits:1, oh:4, fixed:false },
+    { s:'pws', r:10, n:4, hits:1, oh:2, fixed:false } ] },
+  { name:"Group bursts (Prayer of Healing)", bosses:["Old Gloomlurker", "Kathris the Haunted", "Anara Chillwind", "Sylvestris Dusksong"], logs:20, fight:194, litanyUp:60, rows:[
+    { s:'pom', r:3, n:12, hits:4.5, oh:14, fixed:true },
+    { s:'pom', r:2, n:1.0, hits:4.7, oh:9, fixed:true },
+    { s:'renew', r:9, n:37, hits:1, oh:29, fixed:false },
+    { s:'renew', r:7, n:1.4, hits:1, oh:37, fixed:false },
+    { s:'fh', r:7, n:10, hits:1, oh:6, fixed:false },
+    { s:'fh', r:6, n:2.1, hits:1, oh:19, fixed:false },
+    { s:'fh', r:1, n:1.7, hits:1, oh:28, fixed:false },
+    { s:'poh', r:4, n:9, hits:5.3, oh:17, fixed:false },
+    { s:'poh', r:3, n:0.9, hits:5.9, oh:22, fixed:false },
+    { s:'pws', r:10, n:5, hits:1, oh:10, fixed:false } ] },
+  { name:"Spot healing (Flash and Greater Heal)", bosses:["Ancient of Decay", "Council of Thorns", "Elder Minderel"], logs:15, fight:289, litanyUp:65, rows:[
+    { s:'pom', r:3, n:21, hits:3.7, oh:19, fixed:true },
+    { s:'renew', r:9, n:53, hits:1, oh:34, fixed:false },
+    { s:'fh', r:7, n:18, hits:1, oh:8, fixed:false },
+    { s:'gh', r:4, n:17, hits:1, oh:10, fixed:false },
+    { s:'gh', r:2, n:3, hits:1, oh:24, fixed:false },
+    { s:'gh', r:1, n:1.9, hits:1, oh:19, fixed:false },
+    { s:'heal', r:4, n:1.8, hits:1, oh:0, fixed:false },
+    { s:'pws', r:10, n:5, hits:1, oh:8, fixed:false } ] },
 ];
 
 function maxLevel(sp, row) {
