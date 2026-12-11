@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Forever Priest Stat Weights</title>
+<title>Forever Priest Stat Weights and Gear</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* Layout idea: a working bench. Answer (weights) on top, the three things you edit below it, the audit trail last. */
-:root{--bg:#eef0f4;--panel:#fbfcfd;--ink:#1a2233;--muted:#5d6779;--line:#d5dae3;--accent:#a8700f;--accent-soft:#f3e6c9;--mana:#22708f;--mana-soft:#d6e9f0;--warn:#b3541e;--good:#2f7d4f;
+:root{--bg:#eef0f4;--panel:#fbfcfd;--ink:#1a2233;--muted:#5d6779;--line:#d5dae3;--accent:#a8700f;--accent-soft:#f3e6c9;--mana:#22708f;--mana-soft:#d6e9f0;--warn:#b3541e;--good:#2f7d4f;--heal:var(--accent);--heal-soft:var(--accent-soft);--shadow:#6a4bb0;--shadow-soft:#e6defa;
   --display:"Bricolage Grotesque","IBM Plex Sans",system-ui,sans-serif;--body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#11141b;--panel:#191e28;--ink:#e7eaf0;--muted:#98a2b5;--line:#2c3443;--accent:#e2b24d;--accent-soft:#3a2f16;--mana:#62b6d6;--mana-soft:#173644;--warn:#ef9a63;--good:#6fca93}}
-:root[data-theme="dark"]{color-scheme:dark;--bg:#11141b;--panel:#191e28;--ink:#e7eaf0;--muted:#98a2b5;--line:#2c3443;--accent:#e2b24d;--accent-soft:#3a2f16;--mana:#62b6d6;--mana-soft:#173644;--warn:#ef9a63;--good:#6fca93}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#11141b;--panel:#191e28;--ink:#e7eaf0;--muted:#98a2b5;--line:#2c3443;--accent:#e2b24d;--accent-soft:#3a2f16;--mana:#62b6d6;--mana-soft:#173644;--warn:#ef9a63;--good:#6fca93;--shadow:#b39bf0;--shadow-soft:#2b2247}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#11141b;--panel:#191e28;--ink:#e7eaf0;--muted:#98a2b5;--line:#2c3443;--accent:#e2b24d;--accent-soft:#3a2f16;--mana:#62b6d6;--mana-soft:#173644;--warn:#ef9a63;--good:#6fca93;--shadow:#b39bf0;--shadow-soft:#2b2247}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--body)}
 main{max-width:1120px;margin:0 auto;padding:28px 18px 64px;display:flex;flex-direction:column;gap:20px}
@@ -31,12 +31,22 @@ button:hover{border-color:var(--accent)} :focus-visible{outline:2px solid var(--
 <main>
 
 <style>
-header h1{font-size:32px;letter-spacing:-.01em} header p{max-width:68ch;margin:8px 0 0}
+header h1{font-size:32px;letter-spacing:-.01em} .intro{max-width:68ch;margin:0}
+[hidden]{display:none!important}
+.tabs{display:flex;gap:6px;margin-top:14px;border-bottom:1px solid var(--line)}
+.tabs button{border:1px solid transparent;border-bottom:none;border-radius:8px 8px 0 0;background:none;padding:8px 16px;font-family:var(--display);font-size:16px;font-weight:600;color:var(--muted);margin-bottom:-1px}
+.tabs button[aria-selected=true]{background:var(--panel);border-color:var(--line);color:var(--ink);box-shadow:inset 0 3px 0 var(--accent)}
+.tab{display:flex;flex-direction:column;gap:20px}
+.pill{display:inline-block;min-width:26px;text-align:center;font-family:var(--mono);font-size:12.5px;padding:1px 7px;border-radius:10px}
+.pill.h{background:var(--heal-soft)} .pill.d{background:var(--shadow-soft)} .pill.up{font-weight:600;outline:1.5px solid currentColor}
+.h-ink{color:var(--heal)} .d-ink{color:var(--shadow)}
 </style>
 <header>
-  <h1>Forever Priest Stat Weights</h1>
-  <p class="muted">Healing priest, level 60. Enter your unbuffed character sheet numbers, tick the buffs you raid with, and list the spells you cast in a fight. Every weight is measured against 1 point of healing power, and every number the model uses is open for you to check against the game.</p>
+  <h1>Forever Priest Stat Weights and Gear</h1>
+  <div class="tabs" role="tablist"><button role="tab" id="tb-calc" aria-controls="tab-calc" aria-selected="true">Stat weights</button><button role="tab" id="tb-gear" aria-controls="tab-gear" aria-selected="false">Gear planner</button></div>
 </header>
+<div class="tab" id="tab-calc" role="tabpanel" aria-labelledby="tb-calc">
+<p class="muted intro">Healing priest, level 60. Enter your unbuffed character sheet numbers, tick the buffs you raid with, and list the spells you cast in a fight. Every weight is measured against 1 point of healing power, and every number the model uses is open for you to check against the game. The Gear planner tab ranks gear with the weights you see here.</p>
 
 <style>
 #weights .top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:baseline;justify-content:space-between;margin-bottom:10px}
@@ -195,6 +205,10 @@ details{margin-top:14px} summary{cursor:pointer;font-weight:600}
     <li><b>Still open:</b> trinket effects other than Royal Seal and Second Wind. <b>Not modeled yet:</b> trinket procs and set bonuses. <b>Left out on purpose:</b> Inspiration armor, Inner Focus and Power Infusion.</li>
   </ul>
 </section>
+</div>
+<div class="tab" id="tab-gear" role="tabpanel" aria-labelledby="tb-gear" hidden>
+<!--GEAR-->
+</div>
 
 </main>
 <script>
@@ -227,6 +241,8 @@ for(const id in F){const box=$('#'+id);for(const [p,lab,step] of F[id]){const l=
 {const box=$('#f-cons');for(const slot in CONS){const l=el('div',{class:'lab'},CONS[slot][0]),d=el('div',{class:'dd',id:'cons-'+slot}),b=el('button',{type:'button',class:'ddb','aria-haspopup':'listbox','aria-expanded':'false','aria-label':CONS[slot][0]},'<span></span>'),m=el('div',{class:'ddm',role:'listbox',hidden:''});const shut=()=>{m.hidden=true;b.setAttribute('aria-expanded','false')};b.addEventListener('click',()=>{const o=m.hidden;document.querySelectorAll('.ddm').forEach(x=>x.hidden=true);m.hidden=!o;b.setAttribute('aria-expanded',o?'true':'false');if(o){const c=m.querySelector('.cur');c&&c.focus()}});for(const k in CONS[slot][1]){const o=el('button',{type:'button',class:'ddo',role:'option','data-k':k});o.addEventListener('click',()=>{st.cons[slot]=k;shut();b.focus();run()});m.appendChild(o)}d.addEventListener('keydown',e=>{if(e.key==='Escape'){shut();b.focus()}else if(!m.hidden&&(e.key==='ArrowDown'||e.key==='ArrowUp')){e.preventDefault();const os=[...m.children],n=os.indexOf(document.activeElement)+(e.key==='ArrowDown'?1:-1);os[Math.max(0,Math.min(os.length-1,n))].focus()}});d.appendChild(b);d.appendChild(m);l.appendChild(d);box.appendChild(l)}document.addEventListener('click',e=>{if(!e.target.closest('.dd'))document.querySelectorAll('.ddm').forEach(x=>{x.hidden=true;x.previousSibling.setAttribute('aria-expanded','false')})})}
 for(const id of ['tk-zone','tk-ready'])$('#'+id).addEventListener('change',run);
 const bl=$('#blend');bl.value=st.blend;bl.addEventListener('input',()=>{st.blend=+bl.value;run()});
+// The gear tab has a copy of this slider; it calls setBlend.
+window.setBlend=v=>{st.blend=v;bl.value=v;run()};
 
 const PRE={
  mine:MY_ROWS,
@@ -278,11 +294,16 @@ function run(){
   {const cv=consValues(st),sg=v=>{const r=Math.round(v);return r>0?'+'+fmt(r):r<0?'('+fmt(r).replace('-','\u2212')+')':'0'};for(const slot in CONS){const d=$('#cons-'+slot),cur=st.cons[slot]||'none';d.querySelector('.ddb span').textContent=CONS[slot][1][cur][0];for(const o of d.querySelectorAll('.ddo')){const k=o.dataset.k,v=cv[slot][k],r=Math.round(v),name=CONS[slot][1][k][0].replace(/&/g,'&amp;').replace(/</g,'&lt;');o.classList.toggle('cur',k===cur);o.setAttribute('aria-selected',k===cur);o.innerHTML='<span>'+name+'</span>'+(k===cur?'':`<b class="${r>0?'pos':r<0?'neg':''}">${sg(v)}</b>`)}}}
   const ev=enchantValues(st);$('#enchval').innerHTML=`Against no enchant, for this cast list and slider: Insight is worth <b class="num">${fmt(ev.insight.hp)}</b> healing power (${fmt(ev.insight.pct,1)}% healing), 2H Mighty Healing is worth <b class="num">${fmt(ev.mighty.hp)}</b> (${fmt(ev.mighty.pct,1)}%). Insight doubles Spirit for 10 s, at most once every 45 s`+(E.insightUp?`, about ${fmt(E.insightUp*100)}% of the fight here.`:'.');
   {const n=st.rows.reduce((a,r)=>a+r.n,0),p=n*.05,sd=Math.sqrt(n*.05*.95);$('#setval').textContent=`With ${fmt(n)} casts that is ${fmt(p,1)} procs on average, ${fmt(p*200)} mana. Luck moves it: two fights in three land between ${fmt(Math.max(0,p-sd)*200)} and ${fmt((p+sd)*200)} mana. There is no cooldown on the proc, and it rolls once per cast whatever the spell or rank.`}
-  {const tv=trinketValues(st,$('#tk-zone').checked,$('#tk-ready').checked).sort((a,b)=>b.blend.hp-a.blend.hp),tb=$('#ttable tbody');tb.innerHTML='';for(const x of tv)tb.appendChild(el('tr',{},`<td class="tn">${x.n}</td><td class="td">${x.d}</td><td class="v">${fmt(x.mana.hp)}</td><td class="v">${fmt(x.time.hp)}</td><td class="vb">${fmt(x.blend.hp)}</td><td class="v">${fmt(x.blend.hps,1)}</td>`))}
+  {const tv=trinketValues(st,$('#tk-zone').checked,$('#tk-ready').checked).sort((a,b)=>b.blend.hp-a.blend.hp),tb=$('#ttable tbody');tb.innerHTML='';
+   // LIVE: what the gear tab ranks with (blended weights and trinket values, at the current settings).
+   window.LIVE={blend:st.blend,W:{int:w.out.int.blend,spi:w.out.spirit.blend,mp5:w.out.mp5.blend,crit:w.out.crit.blend},tv:Object.fromEntries(tv.map(x=>[x.n.toLowerCase(),x.blend.hp]))};for(const x of tv)tb.appendChild(el('tr',{},`<td class="tn">${x.n}</td><td class="td">${x.d}</td><td class="v">${fmt(x.mana.hp)}</td><td class="v">${fmt(x.time.hp)}</td><td class="vb">${fmt(x.blend.hp)}</td><td class="v">${fmt(x.blend.hps,1)}</td>`))}
   $('#potnote').textContent=E.potMana?`Potions and runes: ${E.potUses} of each chosen in a ${fmt(st.fight)} s fight (one at the start, then every 2 minutes), ${fmt(E.potMana)} mana in total.`:'No mana potions or runes counted.';
   save();
+  if(window.onLive)window.onLive();else if(window.gearBoot)window.gearBoot();
 }
 drawRows();run();
+// Tabs. The gear tab is built once the calculator has its first numbers.
+{const TK='fp-tab',show=t=>{for(const k of ['calc','gear']){$('#tab-'+k).hidden=k!==t;$('#tb-'+k).setAttribute('aria-selected',k===t)}try{localStorage.setItem(TK,t)}catch(e){}};for(const k of ['calc','gear'])$('#tb-'+k).addEventListener('click',()=>show(k));let t='calc';try{t=localStorage.getItem(TK)||t}catch(e){}if(location.hash.startsWith('#slot-'))t='gear';window.gearBoot=()=>{if(window.gearInit&&window.LIVE&&!window.onLive)window.gearInit()};window.gearBoot();show(t==='gear'?'gear':'calc')}
 })();
 </script>
 </body>
