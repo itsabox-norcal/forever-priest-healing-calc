@@ -31,7 +31,7 @@ How it ranks: healing items get a score in healing power (healing power + Intell
 2. `spellCalc` gives one cast's heal, mana cost and cast time.
 3. `evaluate` runs the cast list two ways: `E` is total healing if all available mana is spent (mana is the limit), `R` is healing in the same casting time (time is the limit). Rows marked Fixed (cooldown spells) keep their count; the rest scale to use the budget.
 4. `weights` nudges each stat by a small amount and reports the change relative to 1 healing power, for both limits and for a blend set by the slider.
-5. `talentValues`, `enchantValues`, `trinketValues`, `consValues` reuse the same evaluation. `consValues` gives every consumable option's worth in healing power against the option currently picked in its slot; the page shows it under each consumable drop-down and in the option text (green plus for a gain, parentheses for a loss), at Peter's request of 11 Dec 2026.
+5. `talentValues`, `enchantValues`, `trinketValues`, `consValues` reuse the same evaluation. `consValues` gives every consumable option's worth in healing power against the option currently picked in its slot; the page shows it inside each consumable drop-down only (green plus for a gain, parentheses for a loss; the drop-downs are custom built because a normal one cannot colour part of a line), at Peter's request of 11 Dec 2026.
 
 ## Rules and where they come from
 
