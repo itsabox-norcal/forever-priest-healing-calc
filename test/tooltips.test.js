@@ -72,7 +72,7 @@ for (const [label, s, k, r, heal, mana, cast] of dec8) {
   });
 }
 // The log-based cast lists must fit inside their fight (no more casting time than the fight has).
-for (const [label, raw] of [['top priests', M.DEFAULTS], ['my raids', Object.assign({}, M.DEFAULTS, M.MY_ROWS)]]) {
+for (const [label, raw] of [['top priests', M.DEFAULTS], ['my raids', Object.assign({}, M.DEFAULTS, M.MY_ROWS)]].concat(M.FIGHTS.map(f => [f.name, Object.assign({}, M.DEFAULTS, f)]))) {
   const b = M.evaluate(M.applyBuffs(raw)), ok = b.time <= raw.fight && b.time > 0.4 * raw.fight;
   if (!ok) fail++;
   console.log(ok ? 'ok  ' : 'FAIL', 'cast list', label, 'casting', b.time.toFixed(0), 's of', raw.fight, '| mana', b.mana.toFixed(0), 'of', b.supply.total.toFixed(0));

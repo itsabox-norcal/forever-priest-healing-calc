@@ -61,6 +61,80 @@ const MY_ROWS = { fight: 225, litanyUp: 75, rows: [
   { s:'pws', r:10, n:4, hits:1, oh:29, fixed:false },
 ] };
 
+// One cast list per boss, from the same 13 top priest kills (Hyjal Summit and The Rootspire era raids, 9 to 11 Dec 2026).
+// Where two priests killed the same boss their casts are averaged. Litany share = mana refunded / the most it could refund.
+const FIGHTS = [
+  { name:"Ancient of Decay", logs:2, fight:195, litanyUp:65, rows:[
+    { s:'pom', r:3, n:16, hits:4.0, oh:25, fixed:true },
+    { s:'renew', r:9, n:42, hits:1, oh:40, fixed:false },
+    { s:'fh', r:7, n:13, hits:1, oh:2, fixed:false },
+    { s:'gh', r:4, n:1, hits:1, oh:0, fixed:false },
+    { s:'gh', r:2, n:4, hits:1, oh:34, fixed:false },
+    { s:'pws', r:10, n:3, hits:1, oh:8, fixed:false } ] },
+  { name:"Council of Thorns", logs:1, fight:296, litanyUp:55, rows:[
+    { s:'pom', r:3, n:19, hits:4.3, oh:21, fixed:true },
+    { s:'renew', r:9, n:69, hits:1, oh:36, fixed:false },
+    { s:'fh', r:7, n:19, hits:1, oh:2, fixed:false },
+    { s:'gh', r:4, n:1, hits:1, oh:42, fixed:false },
+    { s:'gh', r:1, n:7, hits:1, oh:35, fixed:false },
+    { s:'pws', r:10, n:9, hits:1, oh:4, fixed:false },
+    { s:'fh', r:1, n:5, hits:1, oh:40, fixed:false } ] },
+  { name:"Gharalis the Abyssal", logs:2, fight:164, litanyUp:50, rows:[
+    { s:'pom', r:3, n:13, hits:4.8, oh:6, fixed:true },
+    { s:'renew', r:9, n:55, hits:1, oh:9, fixed:false },
+    { s:'fh', r:7, n:6, hits:1, oh:3, fixed:false },
+    { s:'poh', r:4, n:4, hits:5.0, oh:12, fixed:false },
+    { s:'pws', r:10, n:2, hits:1, oh:0, fixed:false },
+    { s:'fh', r:1, n:1, hits:1, oh:0, fixed:false } ] },
+  { name:"Kathris the Haunted", logs:2, fight:220, litanyUp:55, rows:[
+    { s:'pom', r:3, n:16, hits:4.8, oh:20, fixed:true },
+    { s:'renew', r:9, n:50, hits:1, oh:53, fixed:false },
+    { s:'fh', r:7, n:12, hits:1, oh:13, fixed:false },
+    { s:'poh', r:4, n:8, hits:5.4, oh:23, fixed:false },
+    { s:'gh', r:2, n:1, hits:1, oh:0, fixed:false },
+    { s:'pws', r:10, n:2, hits:1, oh:7, fixed:false },
+    { s:'fh', r:1, n:10, hits:1, oh:28, fixed:false } ] },
+  { name:"Nythus the Dreambound", logs:1, fight:291, litanyUp:45, rows:[
+    { s:'pom', r:3, n:25, hits:4.9, oh:15, fixed:true },
+    { s:'renew', r:9, n:115, hits:1, oh:41, fixed:false },
+    { s:'fh', r:7, n:27, hits:1, oh:17, fixed:false },
+    { s:'poh', r:4, n:1, hits:4.0, oh:45, fixed:false },
+    { s:'gh', r:1, n:2, hits:1, oh:18, fixed:false },
+    { s:'pws', r:10, n:3, hits:1, oh:0, fixed:false } ] },
+  { name:"Old Gloomlurker", logs:1, fight:151, litanyUp:35, rows:[
+    { s:'pom', r:3, n:11, hits:4.5, oh:15, fixed:true },
+    { s:'renew', r:9, n:57, hits:1, oh:25, fixed:false },
+    { s:'fh', r:7, n:1, hits:1, oh:0, fixed:false },
+    { s:'poh', r:4, n:3, hits:5.7, oh:24, fixed:false } ] },
+  { name:"Sylvestris and Stormwraith", logs:1, fight:252, litanyUp:55, rows:[
+    { s:'pom', r:3, n:17, hits:4.4, oh:28, fixed:true },
+    { s:'renew', r:9, n:68, hits:1, oh:44, fixed:false },
+    { s:'fh', r:7, n:9, hits:1, oh:12, fixed:false },
+    { s:'poh', r:4, n:7, hits:4.6, oh:6, fixed:false },
+    { s:'gh', r:4, n:3, hits:1, oh:0, fixed:false },
+    { s:'gh', r:2, n:7, hits:1, oh:22, fixed:false },
+    { s:'pws', r:10, n:5, hits:1, oh:26, fixed:false } ] },
+  { name:"The Restoration of Ala'ro", logs:1, fight:336, litanyUp:50, rows:[
+    { s:'pom', r:3, n:21, hits:4.7, oh:3, fixed:true },
+    { s:'renew', r:9, n:90, hits:1, oh:18, fixed:false },
+    { s:'fh', r:7, n:14, hits:1, oh:0, fixed:false },
+    { s:'poh', r:4, n:9, hits:5.0, oh:29, fixed:false },
+    { s:'gh', r:4, n:25, hits:1, oh:0, fixed:false },
+    { s:'fh', r:1, n:5, hits:1, oh:0, fixed:false } ] },
+  { name:"The Wild King", logs:1, fight:409, litanyUp:45, rows:[
+    { s:'pom', r:3, n:34, hits:4.9, oh:4, fixed:true },
+    { s:'renew', r:9, n:134, hits:1, oh:23, fixed:false },
+    { s:'fh', r:7, n:3, hits:1, oh:0, fixed:false },
+    { s:'poh', r:4, n:2, hits:5.0, oh:12, fixed:false },
+    { s:'gh', r:1, n:4, hits:1, oh:32, fixed:false } ] },
+  { name:"Tracker Stillwind", logs:1, fight:226, litanyUp:50, rows:[
+    { s:'pom', r:3, n:21, hits:5.2, oh:14, fixed:true },
+    { s:'renew', r:9, n:83, hits:1, oh:38, fixed:false },
+    { s:'fh', r:7, n:4, hits:1, oh:22, fixed:false },
+    { s:'poh', r:4, n:5, hits:5.0, oh:40, fixed:false },
+    { s:'pws', r:10, n:1, hits:1, oh:0, fixed:false } ] },
+];
+
 function maxLevel(sp, row) {
   if (sp.mx === null) return null;
   return Array.isArray(sp.mx) ? (sp.mx[row[0] - 1] > 20 || sp.k === 'lh' ? sp.mx[row[0] - 1] : row[1] + sp.mx[row[0] - 1]) : row[1] + sp.mx;
@@ -264,4 +338,4 @@ function trinketValues(raw, z, ready) {
     return o;
   });
 }
-if (typeof module !== 'undefined') module.exports = { MY_ROWS, SPELLS, SPELL_BY_KEY, DEFAULTS, kept, spellCalc, manaSupply, evaluate, weights, bump, applyBuffs, BUFFS, talentValues, enchantValues, trinketValues, TRINKETS, CONS };
+if (typeof module !== 'undefined') module.exports = { MY_ROWS, FIGHTS, SPELLS, SPELL_BY_KEY, DEFAULTS, kept, spellCalc, manaSupply, evaluate, weights, bump, applyBuffs, BUFFS, talentValues, enchantValues, trinketValues, TRINKETS, CONS };
