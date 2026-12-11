@@ -32,7 +32,7 @@ const DEFAULTS = {
   buffs: { ai:true, motw:true, ds:true, kings:true, wis:true, spring:true, moonkin:false, di:false },
   extra: { hp:0, int:0, spirit:0, mp5:0, crit:0, mana:0 },
   cons: { flask:'none', elixH:'none', elixM:'none', elixC:'none', food:'none', oil:'none', drink:'none', pot:'mana', rune:'none' },
-  fight: 255, innervates: 1, manaTides: 0, outFsrSec: 0, setMana: 0, enchant: 'none', flatMana: 0, blend: 50,
+  fight: 255, innervates: 1, manaTides: 0, outFsrSec: 0, setMana: 0, enchant: 'insight', flatMana: 0, blend: 50,
   t: { twin:5, impPws:0, mAgi:3, med:3, soulWard:0, rHope:0, da:0, impRenew:3, dFury:5, impHeal:3, litany:2, sGuid:5, sHeal:3, mStr:5, hSpec:5 },
   litanyUp: 60, wsUp: 0,
   adv: { level:60, grace:12, perLevel:5, floor:10, regenA:31.25, regenB:0.625, intPerCrit:59.5, manaPerInt:15, critBonus:50, gcd:1.5, hasteGcd:1 },
