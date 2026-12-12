@@ -237,14 +237,14 @@ function applyBuffs(st) {
 // Consumables, values from the wowsims Forever item database. One choice per slot that cannot overlap.
 const CONS = {
   flask: ['Flask', { none:['None', {}], wisdom:['Distilled Wisdom: +2,000 mana', { mana:2000 }] }],
-  elixH: ['Healing elixir', { none:['None', {}], cleric:["Greater Cleric's: +40 healing", { hp:40 }] }],
-  elixM: ['MP5 elixir', { none:['None', {}], mageblood:['Greater Mageblood: +20 MP5', { mp5:20 }] }],
-  elixC: ['Crit elixir', { none:['None', {}], crit:['Any: +2% crit, stat overridden by class buff', { crit:2 }], owl:['Owl, no Arcane Intellect: +2% crit, +25 Intellect', { crit:2, int:25 }], sages:['Sages, no Divine Spirit: +2% crit, +25 Spirit', { crit:2, spirit:25 }] }],
+  elixH: ['Healing Elixir', { none:['None', {}], cleric:["Greater Cleric's: +40 healing", { hp:40 }] }],
+  elixM: ['MP5 Elixir', { none:['None', {}], mageblood:['Greater Mageblood: +20 MP5', { mp5:20 }] }],
+  elixC: ['Crit Elixir', { none:['None', {}], crit:['Any: +2% crit, stat overridden by class buff', { crit:2 }], owl:['Owl, no Arcane Intellect: +2% crit, +25 Intellect', { crit:2, int:25 }], sages:['Sages, no Divine Spirit: +2% crit, +25 Spirit', { crit:2, spirit:25 }] }],
   food: ['Food', { none:['None', {}], tea:["Sage's Tea: +44 healing", { hp:44 }], int:['Intellect food: +20 Intellect', { int:20 }], smoothie:['Wicked Smoothie: +20 Spirit', { spirit:20 }], crit:['Grilled Squid or Hot Smoked Bass: +1% crit', { crit:1 }] }],
-  oil: ['Weapon oil', { none:['None', {}], bmana:['Brilliant Mana Oil: +30 healing, +15 MP5', { hp:30, mp5:15 }], lmana:['Lesser Mana Oil: +20 healing, +10 MP5', { hp:20, mp5:10 }], bwiz:['Brilliant Wizard Oil: +36 healing', { hp:36 }], wiz:['Wizard Oil: +24 healing', { hp:24 }] }],
+  oil: ['Weapon Oil', { none:['None', {}], bmana:['Brilliant Mana Oil: +30 healing, +15 MP5', { hp:30, mp5:15 }], lmana:['Lesser Mana Oil: +20 healing, +10 MP5', { hp:20, mp5:10 }], bwiz:['Brilliant Wizard Oil: +36 healing', { hp:36 }], wiz:['Wizard Oil: +24 healing', { hp:24 }] }],
   drink: ['Beverage', { none:['None', {}], kreeg:["Kreeg's Stout Beatdown: +25 Spirit, -5 Intellect", { spirit:25, int:-5 }] }],
-  pot: ['Potion, on cooldown', { none:['None', {}], mana:['Major Mana Potion: 1,800 mana each', { pot:1800 }] }],
-  rune: ['Rune, on cooldown', { none:['None', {}], rune:['Demonic or Dark Rune: 1,200 mana each', { pot:1200 }] }],
+  pot: ['Potion, on Cooldown', { none:['None', {}], mana:['Major Mana Potion: 1,800 mana each', { pot:1800 }] }],
+  rune: ['Rune, on Cooldown', { none:['None', {}], rune:['Demonic or Dark Rune: 1,200 mana each', { pot:1200 }] }],
 };
 const STATS = ['hp', 'int', 'spirit', 'mp5', 'crit', 'haste'];
 function weights(raw) {

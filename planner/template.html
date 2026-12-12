@@ -1,11 +1,11 @@
 <!-- The gear planner tab. build.js puts this into src/template.html at the GEAR marker and fills in the item data from planner/data.json. -->
-<style>#gctl>p{max-width:70ch;margin:0} #tab-gear th,#tab-gear td{white-space:normal;vertical-align:top} #tab-gear select{width:auto;font-family:inherit} #tab-gear h3{font-family:var(--display);font-size:16px;margin:0} #tab-gear a{color:inherit} #tab-gear input[type=number]{width:62px;padding:3px 6px} #wbox input:disabled{opacity:.75} .ctl{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin-top:14px;font-size:14px} .ctl input{width:62px;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:3px 6px;font-family:var(--mono)} #wbox{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center} [hidden]{display:none!important} #gctl .blendrow{max-width:640px}
+<style>#gctl>p{margin:0} #tab-gear th,#tab-gear td{white-space:normal;vertical-align:top} #tab-gear select{width:auto;font-family:inherit} #tab-gear h3{font-family:var(--display);font-size:16px;margin:0} #tab-gear a{color:inherit} #tab-gear input[type=number]{width:62px;padding:3px 6px} #wbox input:disabled{opacity:.75} .ctl{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin-top:14px;font-size:14px} .ctl input{width:62px;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:3px 6px;font-family:var(--mono)} #wbox{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center} [hidden]{display:none!important} #gctl .blendrow{max-width:640px}
 .ctl select{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:4px 8px}</style>
 <section class="panel" id="gctl">
   <p class="muted">The healing and shadow priest gear lists in one place. Tick the items you own under each slot, and the page counts what is still an upgrade from each dungeon and source.</p>
   <div class="ctl"><label>Rank healing items by <select id="hlist"><option value="mana">My stat weights from the calculator</option><option value="rl">Sheet order: long fights</option><option value="rs">Sheet order: short fights</option></select></label><span id="wbox"></span><label>Rank shadow items by <select id="slist"><option value="w">Pawn weights (WoWSims DPS)</option><option value="sheet">Sheet order</option></select></label><span id="tally" class="muted"></span></div>
   <div class="blendrow" id="blrow"><span>Time is the limit</span><input type="range" id="gblend" min="0" max="100" step="5" aria-label="Blend between time-limited and mana-limited stat weights"><span>Mana is the limit</span></div>
-  <p class="muted" id="blnote" style="margin:6px 0 0;font-size:12.5px;max-width:72ch">This is the calculator's own slider. The healing stat weights and trinket values here are the live ones from the Stat weights tab, so any change there (stats, buffs, consumables, fight, cast list) re-ranks the gear. Tick "Use my own weights" to type your own instead.</p>
+  <p class="muted" id="blnote" style="margin:6px 0 0;font-size:12.5px">This is the calculator's own slider. The healing stat weights and trinket values here are the live ones from the Stat weights tab, so any change there (stats, buffs, consumables, fight, cast list) re-ranks the gear. Tick "Use my own weights" to type your own instead.</p>
   <p class="muted" id="syncnote" style="font-size:13px;margin-top:8px">Your ticks are saved in this browser.</p>
 </section>
 
@@ -17,12 +17,12 @@
 .barwrap{display:flex;height:8px;border-radius:4px;overflow:hidden;background:var(--line);min-width:8px} .barwrap i{display:block;height:100%} .barwrap .bh{background:var(--heal)} .barwrap .bd{background:var(--shadow)} .barwrap .bb{background:var(--good)}
 </style>
 <section class="panel" id="where">
-  <h2>Where your upgrades are</h2>
-  <p class="muted" style="margin:6px 0 0;max-width:72ch">An item counts as an upgrade when it ranks above the best one you own in that slot on the list. Rings and trinkets count against your second best, since you wear two. Click a row to see the items. Enchants are left out of the counts.</p>
+  <h2>Where Your Upgrades Are</h2>
+  <p class="muted" style="margin:6px 0 0">An item counts as an upgrade when it ranks above the best one you own in that slot on the list. Rings and trinkets count against your second best, since you wear two. Click a row to see the items. Enchants are left out of the counts.</p>
   <h3>Dungeons</h3>
-  <div class="scroll"><table><thead><tr><th>Source</th><th class="c h-ink">Healing</th><th class="c d-ink">Shadow</th><th class="c">Both specs</th><th class="c">Items</th><th style="width:22%"></th></tr></thead><tbody id="w-dungeon"></tbody></table></div>
-  <h3>Everything else</h3>
-  <div class="scroll"><table><thead><tr><th>Source</th><th class="c h-ink">Healing</th><th class="c d-ink">Shadow</th><th class="c">Both specs</th><th class="c">Items</th><th style="width:22%"></th></tr></thead><tbody id="w-other"></tbody></table></div>
+  <div class="scroll"><table><thead><tr><th>Source</th><th class="c h-ink">Healing</th><th class="c d-ink">Shadow</th><th class="c">Both Specs</th><th class="c">Items</th><th style="width:22%"></th></tr></thead><tbody id="w-dungeon"></tbody></table></div>
+  <h3>Everything Else</h3>
+  <div class="scroll"><table><thead><tr><th>Source</th><th class="c h-ink">Healing</th><th class="c d-ink">Shadow</th><th class="c">Both Specs</th><th class="c">Items</th><th style="width:22%"></th></tr></thead><tbody id="w-other"></tbody></table></div>
 </section>
 
 <style>
@@ -33,8 +33,8 @@
 .jump{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px} .jump a{font-size:13px;padding:2px 9px;border:1px solid var(--line);border-radius:12px;text-decoration:none}
 </style>
 <section class="panel" id="slots">
-  <h2>Every item, by slot</h2>
-  <p class="muted" style="margin:6px 0 0;max-width:72ch">Healing items are scored with your stat weights from the calculator, in healing power, and ranked by that score. Shadow items are scored in spell damage with your Pawn weights (Intellect 0.238, hit 9.6 and crit 13.0 per 1%, spell penetration 2.5). Rank 1 is best. A ringed number is still an upgrade for you. Item names link to their Wowhead page. Trinkets marked sim use the calculator's live trinket values, with their use and proc effects included. Items marked +effect have a use or proc the score leaves out. Stamina and resistances score nothing.</p>
+  <h2>Every Item, by Slot</h2>
+  <p class="muted" style="margin:6px 0 0">Healing items are scored with your stat weights from the calculator, in healing power, and ranked by that score. Shadow items are scored in spell damage with your Pawn weights (Intellect 0.238, hit 9.6 and crit 13.0 per 1%, spell penetration 2.5). Rank 1 is best. A ringed number is still an upgrade for you. Item names link to their Wowhead page. Trinkets marked sim use the calculator's live trinket values, with their use and proc effects included. Items marked +effect have a use or proc the score leaves out. Stamina and resistances score nothing.</p>
   <div class="jump" id="jump"></div>
   <div class="allbtn"><button id="exp-all">Expand all</button><button id="col-all">Collapse all</button></div>
   <div id="slotbody"></div>
@@ -75,7 +75,7 @@ $('#gblend').addEventListener('input',e=>window.setBlend(+e.target.value));blui(
 $('#slist').value=sl;$('#slist').addEventListener('change',e=>{sl=e.target.value;draw()});
 const sscore=d=>d.w?d.w.sd+SW.int*d.w.int+SW.spi*d.w.spi+SW.crit*d.w.crit+SW.hit*d.w.hit+SW.pen*d.w.pen+SW.mp5*d.w.mp5:0;
 function rankShadow(){for(const s of SLOTS){const L=DATA.filter(d=>d.s===s&&d.k==='item'&&d.w);L.forEach(d=>d.dsc=sscore(d));if(sl==='w')L.slice().sort((a,b)=>b.dsc-a.dsc).forEach((d,i)=>d.dr=i+1);else{let n=Math.max(0,...L.map(d=>d.rd||0));L.forEach(d=>d.dr=d.rd||++n)}}}
-function wbox(){const b=$('#wbox'),act=document.activeElement&&document.activeElement.id;b.innerHTML='';b.appendChild(el('span',{class:'muted'},'Healing power 1, '));for(const k in WL){const l=el('label',{},WL[k]+' '),i=el('input',{type:'number',step:.01,id:'w-'+k});i.value=cw?W[k]:(+W[k]).toFixed(2);i.disabled=!cw;i.addEventListener('input',()=>{const v=parseFloat(i.value);if(isFinite(v)){W[k]=v;draw()}});l.appendChild(i);b.appendChild(l)}
+function wbox(){const b=$('#wbox'),act=document.activeElement&&document.activeElement.id;b.innerHTML='';b.appendChild(el('span',{class:'muted'},'Healing Power 1, '));for(const k in WL){const l=el('label',{},WL[k]+' '),i=el('input',{type:'number',step:.01,id:'w-'+k});i.value=cw?W[k]:(+W[k]).toFixed(2);i.disabled=!cw;i.addEventListener('input',()=>{const v=parseFloat(i.value);if(isFinite(v)){W[k]=v;draw()}});l.appendChild(i);b.appendChild(l)}
   const l=el('label',{},' Use my own weights'),c=el('input',{type:'checkbox',id:'w-own',style:'width:auto;accent-color:var(--heal)'});c.checked=cw;c.addEventListener('change',()=>{cw=c.checked;if(cw)for(const k in WL)W[k]=+(+W[k]).toFixed(2);else W=liveW();wbox();draw()});l.prepend(c);b.appendChild(l);if(act&&document.getElementById(act))document.getElementById(act).focus()}
 const score=d=>d.tv?(window.LIVE.tv[d.n.toLowerCase()]||0):d.v?d.v.hp+W.int*d.v.int+W.spi*d.v.spi+W.mp5*d.v.mp5+W.crit*d.v.crit:0;
 function rankHeal(){for(const s of SLOTS){const L=DATA.filter(d=>d.s===s&&d.k==='item'&&d.v&&(isW()||d[hl]));if(isW()){L.sort((a,b)=>score(b)-score(a)).forEach((d,i)=>{d.hr=i+1;d.sc=score(d)})}else {let n=Math.max(0,...L.map(d=>d[hl]||0));L.forEach(d=>{d.hr=d[hl]||0;d.sc=score(d)});DATA.filter(d=>d.s===s&&d.k==='item'&&d.v&&!d[hl]&&!d.tv).forEach(d=>{d.hr=++n;d.sc=score(d)})}}DATA.forEach(d=>{if(!isW()&&!d[hl]&&d.tv)d.hr=0})}
@@ -93,7 +93,7 @@ function draw(){
         tb.appendChild(el('tr',{class:'det'},'<td colspan="6">'+(list.length?'':'<div class="it muted">You own everything listed from here.</div>')+list.map(d=>{const u=upH(d)||upD(d);return `<div class="it"${u?'':' style="opacity:.55"'}><span class="sl">${esc(d.s.replace(' Weapons',''))}</span><b>${d.l?`<a href="${esc(d.l)}">${esc(d.n)}</a>`:esc(d.n)}</b>${d.hr?`<span class="pill h${upH(d)?' up':''}">heal ${d.hr}${d.sc!=null?' · '+d.sc.toFixed(0):''}</span>`:''}${d.dr?`<span class="pill d${upD(d)?' up':''}">shadow ${d.dr} · ${d.dsc.toFixed(0)}</span>`:''}<span class="muted">${esc(d.b)}${own.has(id(d))?' · owned':u?'':' · not an upgrade'}</span></div>`}).join('')+'</td>'))}}}
   const all=DATA.filter(d=>d.k==='item');$('#tally').textContent=`${all.filter(upH).length} healing upgrades and ${all.filter(upD).length} shadow upgrades left, ${own.size} items owned`;
   const body=$('#slotbody');body.innerHTML='';
-  for(const s of SLOTS){const box=el('div',{class:'slot',id:'slot-'+s.replace(/[^a-z]/gi,'')}),isShut=shut.has(s),hd=el('button',{class:'sh','aria-expanded':String(!isShut)}),sc=el('div',{class:'scroll'}),tb=el('table',{},'<thead><tr><th>Have</th><th>Item</th><th class="h-ink">Healing rank and score</th><th class="d-ink">Shadow rank and score</th><th>Source</th><th>Stats</th></tr></thead>'),tbody=el('tbody');
+  for(const s of SLOTS){const box=el('div',{class:'slot',id:'slot-'+s.replace(/[^a-z]/gi,'')}),isShut=shut.has(s),hd=el('button',{class:'sh','aria-expanded':String(!isShut)}),sc=el('div',{class:'scroll'}),tb=el('table',{},'<thead><tr><th>Have</th><th>Item</th><th class="h-ink">Healing Rank and Score</th><th class="d-ink">Shadow Rank and Score</th><th>Source</th><th>Stats</th></tr></thead>'),tbody=el('tbody');
     const list=DATA.filter(d=>d.s===s).sort((a,b)=>(a.k!=='item')-(b.k!=='item')||((a.hr||99)-(b.hr||99))||((a.dr||99)-(b.dr||99)));let sub=false;
     for(const d of list){if(d.k!=='item'&&!sub){sub=true;tbody.appendChild(el('tr',{class:'sub'},'<td colspan="6">Enchants and zone-specific items (not counted)</td>'))}
       const o=own.has(id(d)),tr=el('tr',o?{class:'own'}:{}),cb=el('input',{type:'checkbox','aria-label':'I have '+d.n});cb.checked=o;cb.addEventListener('change',()=>{cb.checked?own.add(id(d)):own.delete(id(d));save();draw()});

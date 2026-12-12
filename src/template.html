@@ -31,7 +31,7 @@ button:hover{border-color:var(--accent)} :focus-visible{outline:2px solid var(--
 <main>
 
 <style>
-header h1{font-size:32px;letter-spacing:-.01em} .intro{max-width:68ch;margin:0}
+header h1{font-size:32px;letter-spacing:-.01em} .intro{margin:0}
 [hidden]{display:none!important}
 .tabs{display:flex;gap:6px;margin-top:14px;border-bottom:1px solid var(--line)}
 .tabs button{border:1px solid transparent;border-bottom:none;border-radius:8px 8px 0 0;background:none;padding:8px 16px;font-family:var(--display);font-size:16px;font-weight:600;color:var(--muted);margin-bottom:-1px}
@@ -43,7 +43,7 @@ header h1{font-size:32px;letter-spacing:-.01em} .intro{max-width:68ch;margin:0}
 </style>
 <header>
   <h1>Forever Priest Stat Weights and Gear</h1>
-  <div class="tabs" role="tablist"><button role="tab" id="tb-calc" aria-controls="tab-calc" aria-selected="true">Stat weights</button><button role="tab" id="tb-gear" aria-controls="tab-gear" aria-selected="false">Gear planner</button></div>
+  <div class="tabs" role="tablist"><button role="tab" id="tb-calc" aria-controls="tab-calc" aria-selected="true">Stat Weights</button><button role="tab" id="tb-gear" aria-controls="tab-gear" aria-selected="false">Gear Planner</button></div>
 </header>
 <div class="tab" id="tab-calc" role="tabpanel" aria-labelledby="tb-calc">
 <p class="muted intro">Healing priest, level 60. Enter your unbuffed character sheet numbers, tick the buffs you raid with, and list the spells you cast in a fight. Every weight is measured against 1 point of healing power, and every number the model uses is open for you to check against the game. The Gear planner tab ranks gear with the weights you see here.</p>
@@ -60,9 +60,9 @@ header h1{font-size:32px;letter-spacing:-.01em} .intro{max-width:68ch;margin:0}
 #manacheck{margin-top:12px;padding:10px 12px;border-radius:8px;background:var(--mana-soft);border-left:4px solid var(--mana);font-size:14px}
 </style>
 <section class="panel" id="weights">
-  <div class="top"><h2>Stat weights</h2><span class="muted" id="hpworth"></span></div>
+  <div class="top"><h2>Stat Weights</h2><span class="muted" id="hpworth"></span></div>
   <div class="scroll"><table id="wtable">
-    <thead><tr><th>Stat</th><th>Per</th><th>If mana runs out</th><th>If time runs out</th><th>Blended</th><th></th></tr></thead>
+    <thead><tr><th>Stat</th><th>Per</th><th>If Mana Runs Out</th><th>If Time Runs Out</th><th>Blended</th><th></th></tr></thead>
     <tbody></tbody>
   </table></div>
   <div class="blendrow"><span>Time is the limit</span><input type="range" id="blend" min="0" max="100" step="5" aria-label="Blend between time-limited and mana-limited weights"><span>Mana is the limit</span></div>
@@ -73,7 +73,7 @@ header h1{font-size:32px;letter-spacing:-.01em} .intro{max-width:68ch;margin:0}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
 .fields{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:10px 12px;margin-top:12px}
 .fields label{display:flex;flex-direction:column;justify-content:flex-end;gap:3px;font-size:12.5px;color:var(--muted)}
-.hint{font-size:12.5px;color:var(--muted);margin:10px 0 0;max-width:70ch}
+.hint{font-size:12.5px;color:var(--muted);margin:10px 0 0}
 .buffs{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;margin-top:12px}
 .buffs label{display:flex;gap:8px;align-items:flex-start;padding:7px 9px;border:1px solid var(--line);border-radius:7px;font-size:13.5px;cursor:pointer}
 .buffs label small{display:block;color:var(--muted)} .buffs input{accent-color:var(--accent);margin-top:3px}
@@ -90,10 +90,10 @@ header h1{font-size:32px;letter-spacing:-.01em} .intro{max-width:68ch;margin:0}
 </style>
 <div class="cols">
   <section class="panel">
-    <h2>Character sheet, unbuffed</h2>
+    <h2>Character Sheet, Unbuffed</h2>
     <div class="fields" id="f-char"></div>
     <p class="hint"><span class="tag">Your panel, 4 Dec</span> Read unbuffed from your character panel. Update these when your gear changes. Crit is the panel figure, and Holy Specialization is added from the talents pane. MP5 is the 12 on your gear. Healing power should already include Spiritual Guidance, and crit should include Holy Specialization. The page assumes you read these with 5/5 Spiritual Guidance and 5/5 Mental Strength, which is your spec.</p>
-    <h2 style="margin-top:18px">Buffs you raid with</h2>
+    <h2 style="margin-top:18px">Buffs You Raid With</h2>
     <div class="buffs" id="f-buffs"></div>
     <h2 style="margin-top:18px">Consumables</h2>
     <div class="fields wide" id="f-cons"></div>
@@ -101,7 +101,7 @@ header h1{font-size:32px;letter-spacing:-.01em} .intro{max-width:68ch;margin:0}
     <p class="hint" id="potnote"></p>
     <p class="hint">Anything not listed, as plain totals:</p>
     <div class="fields" id="f-extra"></div>
-    <div class="fields"><label>Weapon enchant<select id="enchant"><option value="none">None</option><option value="insight">Insight (Spirit proc)</option><option value="mighty">2H Mighty Healing (+100)</option></select></label></div>
+    <div class="fields"><label>Weapon Enchant<select id="enchant"><option value="none">None</option><option value="insight">Insight (Spirit proc)</option><option value="mighty">2H Mighty Healing (+100)</option></select></label></div>
     <p class="hint" id="enchval"></p>
     <div class="buffs"><label><input type="checkbox" id="setproc"><span>Dungeon set mana proc<small>Virtuous 4-piece or Devout 5-piece: 5% per cast to restore 200 mana</small></span></label></div>
     <p class="hint" id="setval"></p>
@@ -110,7 +110,7 @@ header h1{font-size:32px;letter-spacing:-.01em} .intro{max-width:68ch;margin:0}
   <section class="panel">
     <h2>Fight</h2>
     <div class="fields" id="f-fight"></div>
-    <p class="hint">Extra mana is anything beyond your pool, Spirit, MP5 and the potions and runes picked under Consumables, such as Mana Tide or Innervate. Seconds outside the five-second rule is time you go 5 seconds or more without casting, which gives full Spirit regen. Leave it at 0 if you never stop.</p>
+    <p class="hint">Extra Mana is anything beyond your pool, Spirit, MP5, Innervates, Mana Tide Totems and the potions and runes picked under Consumables. 5SR is the five-second rule: Seconds Outside 5SR is time you go 5 seconds or more without casting, which gives full Spirit regen. Leave it at 0 if you never stop.</p>
     <h2 style="margin-top:18px">Talents</h2>
     <div class="btns" style="margin-top:10px"><button id="b-pom">Holy, Prayer of Mending</button><button id="b-pen">Holy with Penance</button><button id="b-disc">Discipline</button></div>
     <div class="fields" id="f-talents"></div>
@@ -127,10 +127,10 @@ button.x{padding:2px 8px;color:var(--warn)}
 .fsel{display:inline-flex;align-items:center;gap:6px}
 </style>
 <section class="panel" id="profile">
-  <div class="top"><h2>Spells cast in the fight</h2>
+  <div class="top"><h2>Spells Cast in the Fight</h2>
     <div class="btns"><label class="fsel">Fight <select id="p-fight"></select></label><button id="p-mine">My raids (3 logs)</button><button id="p-tank">Tank: Greater Heal</button><button id="p-dung">Dungeon pull</button><button id="p-add">Add a spell</button></div></div>
   <div class="scroll"><table id="ptable">
-    <thead><tr><th>Spell</th><th>Rank</th><th>Casts</th><th>Hits per cast</th><th>Overheal %</th><th>Fixed</th><th>Heal per cast</th><th>Mana</th><th>Per mana</th><th>Share</th><th></th></tr></thead>
+    <thead><tr><th>Spell</th><th>Rank</th><th>Casts</th><th>Hits per Cast</th><th>Overheal %</th><th>Fixed</th><th>Heal per Cast</th><th>Mana</th><th>Per Mana</th><th>Share</th><th></th></tr></thead>
     <tbody></tbody>
   </table></div>
   <p class="hint">The Fight list loads what top Holy priests cast, from the top 5 ranked kills on each of the 13 Hyjal Summit bosses (65 kills, Warcraft Logs, 11 Dec 2026). Bosses that come out with similar stat weights share one fight type. <span id="fightlist"></span> "My raids" is your own average over your first 3 kills. Each choice also sets fight length and the Litany of Light share. You can still type in casts, hits and overheal from any fight. Tick Fixed for spells you cast on cooldown no matter what (Prayer of Mending, Penance). Spare mana or spare time goes to the spells that are not fixed, which is what gives Intellect, Spirit, MP5 and haste their value. For Flash Heal with Holy Binding, set hits to 1.5 when the self heal is useful.</p>
@@ -149,14 +149,14 @@ button.x{padding:2px 8px;color:var(--warn)}
   <h2>Trinkets</h2>
   <div class="opts"><label><input type="checkbox" id="tk-zone"> Zone bonus active (Royal Seal, Second Wind, Briarwood Reed)</label><label><input type="checkbox" id="tk-ready" checked> On-use trinkets are off cooldown at the pull</label></div>
   <div class="scroll"><table id="ttable">
-    <thead><tr><th>Trinket</th><th>Effect counted</th><th>If mana runs out</th><th>If time runs out</th><th>At your slider</th><th>Healing per second</th></tr></thead>
+    <thead><tr><th>Trinket</th><th>Effect Counted</th><th>If Mana Runs Out</th><th>If Time Runs Out</th><th>At Your Slider</th><th>Healing per Second</th></tr></thead>
     <tbody></tbody>
   </table></div>
   <p class="hint">Values are in healing power, so they sit on the same scale as the item compare scores below. Healing per second is at your slider setting, for comparing with DoubleZug's trinket chart. Each trinket is valued alone, for your fight length and cast list. Trinket effects are as listed on the BIS sheet, not yet checked against game data.</p>
 </section>
 
 <section class="panel" id="cmp">
-  <h2>Compare two items</h2>
+  <h2>Compare Two Items</h2>
   <div class="scroll"><table id="ctable">
     <thead><tr><th></th><th>Healing</th><th>Intellect</th><th>Spirit</th><th>MP5</th><th>Crit %</th><th>Haste %</th><th>Score</th></tr></thead>
     <tbody></tbody>
@@ -173,10 +173,10 @@ button.x{padding:2px 8px;color:var(--warn)}
 details{margin-top:14px} summary{cursor:pointer;font-weight:600}
 </style>
 <section class="panel" id="check">
-  <h2>Check it against the game</h2>
+  <h2>Check It Against the Game</h2>
   <p class="hint" style="margin-top:6px">Each row is what one non-crit heal should read at your healing power and talents. Hover the spell in your spellbook and compare with the middle of the tooltip range. If a row is off, the base value or a talent setting is wrong and the weights built on it are too.</p>
   <div class="scroll"><table id="ktable">
-    <thead><tr><th>Spell</th><th>Rank</th><th>Learned</th><th>Max level</th><th>Bonus kept</th><th>Coefficient</th><th>Heal per hit</th><th>Mana</th><th>Cast</th></tr></thead>
+    <thead><tr><th>Spell</th><th>Rank</th><th>Learned</th><th>Max Level</th><th>Bonus Kept</th><th>Coefficient</th><th>Heal per Hit</th><th>Mana</th><th>Cast</th></tr></thead>
     <tbody></tbody>
   </table></div>
   <p class="hint">Base values, coefficients, costs and max levels are the game client's own data, taken from the open-source wowsims Forever project. Talent effects on top of them are this page's model.</p>
@@ -188,10 +188,10 @@ details{margin-top:14px} summary{cursor:pointer;font-weight:600}
 </section>
 
 <style>
-#notes ul{margin:10px 0 0;padding-left:20px;max-width:78ch} #notes li{margin:7px 0}
+#notes ul{margin:10px 0 0;padding-left:20px;columns:2 380px;column-gap:44px} #notes li{margin:0 0 9px;break-inside:avoid}
 </style>
 <section class="panel" id="notes">
-  <h2>Where the numbers come from, and what the other tools get wrong</h2>
+  <h2>Where the Numbers Come From, and What the Other Tools Get Wrong</h2>
   <ul>
     <li><b>Spell data is the game client's.</b> Base healing, per-level scaling, coefficients, mana costs and max levels come from the open-source wowsims Forever repository, which extracts them from the client.</li>
     <li><b>Downranking.</b> A rank keeps its full bonus until you are 12 levels past its max level, then loses 5 points per level, never below 10%. wowsims confirmed this from 727 logged data points. The DoubleZug sheet is one level too harsh, and the ForeverHealing site wrongly drops old ranks to 0%. Prayer of Mending has no max level, so its low ranks keep the full bonus.</li>
@@ -240,9 +240,9 @@ const fmt=(x,d=0)=>isFinite(x)?x.toLocaleString('en-US',{minimumFractionDigits:d
 const get=p=>p.split('.').reduce((o,k)=>o[k],st), set=(p,v)=>{const ks=p.split('.'),l=ks.pop();ks.reduce((o,k)=>o[k],st)[l]=v};
 
 const F={
- 'f-char':[['hp','Healing power'],['int','Intellect'],['spirit','Spirit'],['crit','Spell crit % on panel',.1],['mp5','MP5 from gear'],['mana','Maximum mana'],['haste','Spell haste %',.1]],
- 'f-extra':[['extra.hp','Healing power'],['extra.int','Intellect'],['extra.spirit','Spirit'],['extra.mp5','MP5'],['extra.crit','Crit %',.1],['extra.mana','Maximum mana']],
- 'f-fight':[['fight','Fight length (s)'],['innervates','Innervates you receive'],['manaTides','Mana Tide Totems in your group'],['flatMana','Extra mana'],['outFsrSec','Seconds spent outside the 5-second rule'],['litanyUp','Litany of Light: % of heals that follow a different spell'],['wsUp','Renewed Hope: % of heals landing on Weakened Soul']],
+ 'f-char':[['hp','Healing Power'],['int','Intellect'],['spirit','Spirit'],['crit','Spell Crit % on Panel',.1],['mp5','MP5 from Gear'],['mana','Maximum Mana'],['haste','Spell Haste %',.1]],
+ 'f-extra':[['extra.hp','Healing Power'],['extra.int','Intellect'],['extra.spirit','Spirit'],['extra.mp5','MP5'],['extra.crit','Crit %',.1],['extra.mana','Maximum Mana']],
+ 'f-fight':[['fight','Fight Length (s)'],['innervates','Innervates'],['manaTides','Mana Tide Totems'],['flatMana','Extra Mana'],['outFsrSec','Seconds Outside 5SR'],['litanyUp','Litany of Light: % of Heals After a Different Spell'],['wsUp','Renewed Hope: % of Heals on Weakened Soul']],
  'f-adv':[['adv.grace','Levels past a rank\'s max level before it loses bonus'],['adv.perLevel','Bonus lost per level after that %'],['adv.floor','Lowest bonus a rank keeps %'],['adv.regenA','Spirit regen base per 5 s',.01],['adv.regenB','Spirit regen per Spirit per 5 s',.001],['adv.manaPerInt','Mana per Intellect'],['adv.intPerCrit','Intellect per 1% crit',.1],['adv.critBonus','Crit heal bonus %'],['adv.gcd','Global cooldown (s)',.1],['adv.hasteGcd','Haste shortens the GCD (1 yes, 0 no)'],['readSg','Spiritual Guidance points when you read your panel'],['readMs','Mental Strength points when you read your panel']]};
 const TAL=[['sHeal','Spiritual Healing',3],['sGuid','Spiritual Guidance',5],['impRenew','Improved Renew',3],['hSpec','Holy Specialization',5],['impHeal','Improved Healing',3],['dFury','Divine Fury',5],['litany','Litany of Light',2],['twin','Twin Disciplines',5],['mAgi','Mental Agility',3],['med','Meditation',3],['mStr','Mental Strength',5],['impPws','Improved PW: Shield',3],['soulWard','Soul Warding',1],['rHope','Renewed Hope',5],['da','Divine Aegis',3]];
 for(const id in F){const box=$('#'+id);for(const [p,lab,step] of F[id]){const l=el('label',{},lab);const i=el('input',{type:'number',id:'in-'+p.replace('.','-'),step:step||1});i.value=get(p);i.addEventListener('input',()=>{const v=parseFloat(i.value);if(isFinite(v)){set(p,v);run()}});l.appendChild(i);box.appendChild(l)}}
@@ -284,7 +284,7 @@ function drawRows(){const tb=$('#ptable tbody');tb.innerHTML='';st.rows.forEach(
   [sel,rk,num('n',1),num('hits',.1),num('oh',1),fx].forEach(c=>{const td=el('td');td.appendChild(c);tr.appendChild(td)});
   for(let j=0;j<4;j++)tr.appendChild(el('td',{class:'out'}));const td=el('td');td.appendChild(del);tr.appendChild(td);tb.appendChild(tr)})}
 
-const SN={hp:['Healing power','1 point'],int:['Intellect','1 point'],spirit:['Spirit','1 point'],mp5:['MP5','1 mana / 5 s'],crit:['Crit','1%'],haste:['Haste','1%']};
+const SN={hp:['Healing Power','1 point'],int:['Intellect','1 point'],spirit:['Spirit','1 point'],mp5:['MP5','1 mana / 5 s'],crit:['Crit','1%'],haste:['Haste','1%']};
 const CK=['hp','int','spirit','mp5','crit','haste'];
 {const tb=$('#ctable tbody');for(const who of ['a','b']){const tr=el('tr');tr.appendChild(el('td',{},'<b>Item '+who.toUpperCase()+'</b>'));for(const k of CK){const i=el('input',{type:'number',step:k==='crit'||k==='haste'?.1:1,id:'cmp-'+who+'-'+k,'aria-label':'Item '+who+' '+k});i.value=cmp[who][k];i.addEventListener('input',()=>{cmp[who][k]=parseFloat(i.value)||0;run()});const td=el('td');td.appendChild(i);tr.appendChild(td)}tr.appendChild(el('td',{class:'score',id:'score-'+who}));tb.appendChild(tr)}}
 
