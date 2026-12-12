@@ -4,26 +4,26 @@ A stat weight calculator for a healing priest in World of Warcraft: Forever (lev
 
 ## Layout
 
+One page with two tabs since 11 Dec 2026 (Peter asked to merge the calculator and the gear planner): "Stat weights" and "Gear planner". It is published as one claude.ai artifact, slug `ca2eabb8-8a44-4d3e-93fa-4eb38f602190` (the old planner artifact, kept because Peter's ticks are saved in its database). The old calculator artifact (slug `ec16f895-0ccd-44cd-a978-0106be9e046e`) only holds a "this page has moved" notice (`moved.html`); do not publish the page there.
+
 - `src/model.js`: all the math, pure functions, no DOM. Runs in Node and in the browser.
-- `src/template.html`: the page (styles, markup, UI script). `/*MODEL*/` marks where the model is inlined.
-- `build.js`: writes `dist/index.html`. Run `npm run build`.
+- `src/template.html`: the page shell, the tabs and the Stat weights tab (styles, markup, UI script). `/*MODEL*/` marks where the model is inlined, `<!--GEAR-->` where the gear tab goes.
+- `planner/template.html`: the Gear planner tab (its styles, markup and script, as a fragment). Its script is `window.gearInit`, started by the calculator script once the first weights exist.
+- `planner/build.py`: filters and classifies the items and writes `planner/data.json`. Items Peter asked to remove or add by hand are listed near the top (`DROP`, `DROP2`, and the `items.append` blocks), each with a comment.
+- `build.js`: writes `dist/index.html` from all of the above. Run `npm run build` (it runs `planner/build.py` first).
 - `test/tooltips.test.js`: checks the model against tooltips Peter read in game. Run `npm test` after every model change. It must pass.
-- `dist/index.html`: the built page. It is also published as a claude.ai artifact (slug `ec16f895-0ccd-44cd-a978-0106be9e046e`).
+- `dist/index.html`: the built page. After any change: `npm test`, `npm run build`, republish to the artifact above.
+- `planner/items.json`: every item from both community sheets (healing priest and shadow priest), already extracted (slot, source, stats, each sheet's rank). `planner/item_ids.json`: item and spell IDs from the wowsims game data, used to link each item to `wowhead.com/forever/item=<id>`; items without an ID link to a Wowhead search. `planner/parse_sheets.py`: reference only, how `items.json` was made.
 
-## Second page: the gear planner (`planner/`)
+## The Gear planner tab
 
-A separate page that merges two community gear lists (healing priest and shadow priest), lets Peter tick the items he owns, and counts the upgrades left in each dungeon and source. Published as its own claude.ai artifact (slug `ca2eabb8-8a44-4d3e-93fa-4eb38f602190`).
+It merges the two gear lists, lets Peter tick the items he owns, and counts the upgrades left in each dungeon and source.
 
-- `planner/items.json`: every item from both sheets, already extracted (slot, source, stats, each sheet's rank).
-- `planner/build.py`: filters and classifies the items and writes `planner/dist/index.html`. Run `python3 planner/build.py`. Items Peter asked to remove or add by hand are listed near the top of this file (`DROP`, `DROP2`, and the `items.append` blocks), each with a comment.
-- `planner/template.html`: the page. `/*DATA*/` marks where the item data is inlined.
-- `planner/item_ids.json`: item and spell IDs looked up once from the wowsims game data, used to link each item to `wowhead.com/forever/item=<id>`. Items without an ID link to a Wowhead search.
-- `planner/weights.js`: works out the stat weights and trinket values from `src/model.js`; writes `planner/weights.json` and `planner/trinkets.json`.
-- `planner/parse_sheets.py`: reference only, how `items.json` was made from the downloaded .xlsx sheets.
+How it ranks: healing items get a score in healing power (healing power + Intellect, Spirit, MP5 and crit times stat weights) and are ranked by it within each slot. Shadow items are scored in spell damage with the Pawn weights Peter supplied ("DPS WoWSims Weights": Intellect 0.238, Spirit 0.005, hit 9.608 and crit 13.009 per 1%, spell penetration 2.514, MP5 0.003; `SW` in `planner/template.html`), with the shadow sheet's order as an option. Damage that only applies against one creature type, and use or proc effects, are not scored. An item is an upgrade if it ranks above the best owned item in its slot (second best for rings and trinkets). On the healing sheet, "Spell Damage" and "Spell Power" count as healing power. Set bonuses are left out of scores on purpose.
 
-How it ranks: healing items get a score in healing power (healing power + Intellect, Spirit, MP5 and crit times stat weights) and are ranked by it within each slot. Shadow items are scored in spell damage with the Pawn weights Peter supplied ("DPS WoWSims Weights": Intellect 0.238, Spirit 0.005, hit 9.608 and crit 13.009 per 1%, spell penetration 2.514, MP5 0.003; `SW` in `template.html`), with the shadow sheet's order as an option. Damage that only applies against one creature type, and use or proc effects, are not scored. An item is an upgrade if it ranks above the best owned item in its slot (second best for rings and trinkets). On the healing sheet, "Spell Damage" and "Spell Power" count as healing power. Set bonuses are left out of scores on purpose.
+**The gear tab ranks on the calculator's live numbers.** Every time the calculator recalculates, its `run()` sets `window.LIVE` (the blended Intellect, Spirit, MP5 and crit weights, the blended value of each trinket, and the slider position) and calls `window.onLive`, which re-ranks the gear. So any change on the Stat weights tab (stats, buffs, consumables, fight, cast list, slider, trinket options) changes the gear ranking at once; there are no pre-computed weights any more. The gear tab shows a copy of the slider (`#gblend`, it calls `window.setBlend`). A "Use my own weights" tick box (`cw`) lets Peter type weights instead; trinkets still use the calculator's values then.
 
-**The planner takes its numbers from the calculator's model.** `planner/weights.js` loads `src/model.js` at the page defaults (Peter's stats, all-boss cast list, one Innervate, Insight) and writes `planner/weights.json` (Intellect, Spirit, MP5 and crit for mana, middle and time) and `planner/trinkets.json`. `planner/build.py` runs it first and puts the weights into the page at `/*WEIGHTS*/`. So after any change to the model or to Peter's defaults, run `python3 planner/build.py` and republish the planner. As of 11 Dec 2026 the mana weights are Intellect 0.93, Spirit 1.80, MP5 2.76, crit 7.21. A browser or account still holding the exact 7 Dec snapshot (0.96 / 1.15 / 2.56 / 7.1 and its two siblings, `OLDPRE` in the template) is moved to the new numbers on load; weights Peter typed himself are kept. The planner does not follow the calculator's settings live in the browser; it uses the defaults in the repo.
+Saved state: ticks, list choices and own weights are in localStorage `fpgear-v1` and synced to Peter's account (artifact `db` and `user` capabilities, one private document at `data/users/<id>/planner`, newest change wins, browsers from before syncing merge their ticks in). Saves from before the merge that named a weight preset (mana, mid, time) or held old preset numbers now simply mean "the calculator's weights". The calculator's own settings are in localStorage `fpsw-v2`, per browser only, and the chosen tab in `fp-tab`.
 
 ## How the model works
 
@@ -102,7 +102,7 @@ Gnome priest, level 60. Unbuffed panel: 547 healing power, 281 Intellect, 242 Sp
 - The Tank and Dungeon cast lists are still guesses.
 - Trinket effects other than Royal Seal and Second Wind are from a community sheet, not yet checked against game data.
 - Shadow weights are a fixed Pawn string, not computed from Peter's shadow gear.
-- The planner now syncs ticks to Peter's account (artifact `db` and `user` capabilities, one private document at `data/users/<id>/planner`, newest change wins, browsers from before syncing merge their ticks in). The calculator's settings are still saved per browser only.
+- The calculator's settings (stats, buffs, consumables, cast list) are saved per browser only, while the gear ticks sync to Peter's account. So on a second computer the gear ranking can differ until the calculator is set the same way there. Syncing the calculator settings too would fix it.
 - Ideas raised but not built: importing a Warcraft Logs report, scoring a full gear database, a second-by-second fight sim.
 
 ## Other tools compared along the way

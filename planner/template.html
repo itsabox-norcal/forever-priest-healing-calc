@@ -1,41 +1,13 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Forever Priest Gear Planner</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-/* Layout idea: where to go first (sources ranked by upgrades), then the full item list by slot where you tick what you own. */
-:root{--bg:#eef0f4;--panel:#fbfcfd;--ink:#1a2233;--muted:#5d6779;--line:#d5dae3;--heal:#a8700f;--heal-soft:#f3e6c9;--shadow:#6a4bb0;--shadow-soft:#e6defa;--good:#2f7d4f;
-  --display:"Bricolage Grotesque","IBM Plex Sans",system-ui,sans-serif;--body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#11141b;--panel:#191e28;--ink:#e7eaf0;--muted:#98a2b5;--line:#2c3443;--heal:#e2b24d;--heal-soft:#3a2f16;--shadow:#b39bf0;--shadow-soft:#2b2247;--good:#6fca93}}
-:root[data-theme="dark"]{color-scheme:dark;--bg:#11141b;--panel:#191e28;--ink:#e7eaf0;--muted:#98a2b5;--line:#2c3443;--heal:#e2b24d;--heal-soft:#3a2f16;--shadow:#b39bf0;--shadow-soft:#2b2247;--good:#6fca93}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--body)}
-main{max-width:1120px;margin:0 auto;padding:28px 18px 64px;display:flex;flex-direction:column;gap:20px}
-h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0} h1{font-size:32px} h2{font-size:19px} h3{font-size:16px}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px}
-.muted{color:var(--muted)} .num{font-family:var(--mono);font-variant-numeric:tabular-nums}
-a{color:inherit} button,select,input{font:inherit;color:inherit} :focus-visible{outline:2px solid var(--heal);outline-offset:2px}
-.scroll{overflow-x:auto} table{border-collapse:collapse;width:100%} th{font-weight:500;color:var(--muted);font-size:12.5px;text-align:left} th,td{padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
-.pill{display:inline-block;min-width:26px;text-align:center;font-family:var(--mono);font-size:12.5px;padding:1px 7px;border-radius:10px}
-.pill.h{background:var(--heal-soft)} .pill.d{background:var(--shadow-soft)} .pill.up{font-weight:600;outline:1.5px solid currentColor}
-.h-ink{color:var(--heal)} .d-ink{color:var(--shadow)}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
-</head>
-<body>
-<main>
-<style>header p{max-width:70ch;margin:8px 0 0} .ctl{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin-top:14px;font-size:14px} .ctl input{width:62px;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:3px 6px;font-family:var(--mono)} #wbox{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}
+<!-- The gear planner tab. build.js puts this into src/template.html at the GEAR marker and fills in the item data from planner/data.json. -->
+<style>#gctl>p{max-width:70ch;margin:0} #tab-gear th,#tab-gear td{white-space:normal;vertical-align:top} #tab-gear select{width:auto;font-family:inherit} #tab-gear h3{font-family:var(--display);font-size:16px;margin:0} #tab-gear a{color:inherit} #tab-gear input[type=number]{width:62px;padding:3px 6px} #wbox input:disabled{opacity:.75} .ctl{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin-top:14px;font-size:14px} .ctl input{width:62px;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:3px 6px;font-family:var(--mono)} #wbox{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center} [hidden]{display:none!important} #gctl .blendrow{max-width:640px}
 .ctl select{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:4px 8px}</style>
-<header>
-  <h1>Forever Priest Gear Planner</h1>
+<section class="panel" id="gctl">
   <p class="muted">The healing and shadow priest gear lists in one place. Tick the items you own under each slot, and the page counts what is still an upgrade from each dungeon and source.</p>
-  <div class="ctl"><label>Rank healing items by <select id="hlist"><option value="mana">My weights: mana is the limit</option><option value="mid">My weights: middle of the slider</option><option value="time">My weights: time is the limit</option><option value="rl">Sheet order: long fights</option><option value="rs">Sheet order: short fights</option></select></label><span id="wbox"></span><label>Rank shadow items by <select id="slist"><option value="w">Pawn weights (WoWSims DPS)</option><option value="sheet">Sheet order</option></select></label><span id="tally" class="muted"></span></div>
+  <div class="ctl"><label>Rank healing items by <select id="hlist"><option value="mana">My stat weights from the calculator</option><option value="rl">Sheet order: long fights</option><option value="rs">Sheet order: short fights</option></select></label><span id="wbox"></span><label>Rank shadow items by <select id="slist"><option value="w">Pawn weights (WoWSims DPS)</option><option value="sheet">Sheet order</option></select></label><span id="tally" class="muted"></span></div>
+  <div class="blendrow" id="blrow"><span>Time is the limit</span><input type="range" id="gblend" min="0" max="100" step="5" aria-label="Blend between time-limited and mana-limited stat weights"><span>Mana is the limit</span></div>
+  <p class="muted" id="blnote" style="margin:6px 0 0;font-size:12.5px;max-width:72ch">This is the calculator's own slider. The healing stat weights and trinket values here are the live ones from the Stat weights tab, so any change there (stats, buffs, consumables, fight, cast list) re-ranks the gear. Tick "Use my own weights" to type your own instead.</p>
   <p class="muted" id="syncnote" style="font-size:13px;margin-top:8px">Your ticks are saved in this browser.</p>
-</header>
+</section>
 
 <style>
 #where td.c{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:16px;text-align:center;width:90px} #where th.c{text-align:center}
@@ -62,27 +34,28 @@ a{color:inherit} button,select,input{font:inherit;color:inherit} :focus-visible{
 </style>
 <section class="panel" id="slots">
   <h2>Every item, by slot</h2>
-  <p class="muted" style="margin:6px 0 0;max-width:72ch">Healing items are scored with your stat weights from the calculator, in healing power, and ranked by that score. Shadow items are scored in spell damage with your Pawn weights (Intellect 0.238, hit 9.6 and crit 13.0 per 1%, spell penetration 2.5). Rank 1 is best. A ringed number is still an upgrade for you. Item names link to their Wowhead page. Trinkets marked sim use the calculator's trinket values, with their use and proc effects included, for a 5 minute fight. Items marked +effect have a use or proc the score leaves out. Stamina and resistances score nothing.</p>
+  <p class="muted" style="margin:6px 0 0;max-width:72ch">Healing items are scored with your stat weights from the calculator, in healing power, and ranked by that score. Shadow items are scored in spell damage with your Pawn weights (Intellect 0.238, hit 9.6 and crit 13.0 per 1%, spell penetration 2.5). Rank 1 is best. A ringed number is still an upgrade for you. Item names link to their Wowhead page. Trinkets marked sim use the calculator's live trinket values, with their use and proc effects included. Items marked +effect have a use or proc the score leaves out. Stamina and resistances score nothing.</p>
   <div class="jump" id="jump"></div>
   <div class="allbtn"><button id="exp-all">Expand all</button><button id="col-all">Collapse all</button></div>
   <div id="slotbody"></div>
 </section>
-</main>
 <script>
 const DATA=/*DATA*/;
-(function(){
+window.gearInit=function(){
 const KEY='fpgear-v1',$=s=>document.querySelector(s),el=(t,a={},h='')=>{const e=document.createElement(t);for(const k in a)e.setAttribute(k,a[k]);e.innerHTML=h;return e};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-// PRE is filled in by build.py from weights.json, which weights.js works out from the calculator's model.
-// OLDPRE: the 7 Dec 2026 snapshot. A browser or account that still holds those exact numbers is moved to the new ones.
-const PRE=/*WEIGHTS*/,OLDPRE=[[.96,1.15,2.56,7.1],[.55,.71,1.28,7.08],[.14,.27,0,7.1]],fixW=()=>{if(PRE[hl]&&OLDPRE.some(o=>o[0]===W.int&&o[1]===W.spi&&o[2]===W.mp5&&o[3]===W.crit))W=Object.assign({},PRE[hl])},WL={int:'Intellect',spi:'Spirit',mp5:'MP5',crit:'Crit 1%'};let W=Object.assign({},PRE.mana);
+// Healing stat weights and trinket values come live from the calculator tab (window.LIVE, set by its run()).
+// cw = "use my own weights": then W is what was typed and the calculator's numbers are ignored for items (trinkets still use them).
+const liveW=()=>Object.assign({},window.LIVE.W),isW=()=>hl==='mana',WL={int:'Intellect',spi:'Spirit',mp5:'MP5',crit:'Crit 1%'};let W=liveW(),cw=false;
+// fixW: tidy a saved state. Saves from before the merge named three presets (mana, mid, time) and may hold old preset numbers; those all mean "the calculator's weights" now.
+const fixW=()=>{if(hl==='mid'||hl==='time')hl='mana';cw=cw===true&&!!W&&['int','spi','mp5','crit'].every(k=>isFinite(W[k]));if(!cw)W=liveW()};
 // Shadow weights from Peter's Pawn string "DPS WoWSims Weights": spell damage 1, per 1% for hit and crit.
 const SW={int:.238,spi:.005,crit:13.009,hit:9.608,pen:2.514,mp5:.003};let sl='w';
 let own=new Set(["One-Handed Weapons|lorespinner","Trinkets|royal seal of eldre'thalas","Trinkets|second wind"]),hl='mana',open=new Set(),shut=new Set(),ts=0,last=null,cloud=null,writing=false,queued=false,timer=null;
-try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s){own=new Set(s.own);if(s.v2){hl=s.hl||'mana';if(s.W)W=s.W}if(s.shut)shut=new Set(s.shut);if(s.sl)sl=s.sl;ts=s.ts||0}}catch(e){}
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s){own=new Set(s.own);if(s.v2){hl=s.hl||'mana';if(s.W)W=s.W;cw=s.cw}if(s.shut)shut=new Set(s.shut);if(s.sl)sl=s.sl;ts=s.ts||0}}catch(e){}
 fixW();
-const snapState=()=>({own:[...own].sort(),hl,sl,W,shut:[...shut].sort()});
-const store=()=>{try{localStorage.setItem(KEY,JSON.stringify({own:[...own],hl,sl,W,v2:1,shut:[...shut],ts}))}catch(e){}};
+const snapState=()=>({own:[...own].sort(),hl,sl,W:cw?W:null,cw,shut:[...shut].sort()});
+const store=()=>{try{localStorage.setItem(KEY,JSON.stringify({own:[...own],hl,sl,W:cw?W:null,cw,v2:1,shut:[...shut],ts}))}catch(e){}};
 // Every real change is stamped with the time, kept in this browser, and sent to the viewer's private cloud copy.
 const save=()=>{const cur=JSON.stringify(snapState());if(last!==null&&cur!==last){ts=Date.now();push()}last=cur;store()};
 const note=m=>{const n=document.querySelector('#syncnote');if(n)n.textContent=m};
@@ -91,18 +64,21 @@ async function initSync(){try{if(!window.claude||!claude.use)return;const [db,us
   const ref=db.doc('data/users/'+uid+'/planner'),snap=await ref.get();cloud=ref;
   if(snap.exists){const r=snap.data()||{},rts=r.ts||0;
     if(ts===0){(r.own||[]).forEach(x=>own.add(x));ts=Date.now();last=null;draw();push()}   // a browser from before syncing existed: merge its ticks in, never drop them
-    else if(rts>ts){own=new Set(r.own||[]);hl=r.hl||hl;sl=r.sl||sl;$('#slist').value=sl;if(r.W)W=Object.assign({},r.W);fixW();shut=new Set(r.shut||[]);ts=rts;last=null;$('#hlist').value=hl;wbox();draw();note('Loaded your ticks from your account.')}
+    else if(rts>ts){own=new Set(r.own||[]);hl=r.hl||hl;sl=r.sl||sl;$('#slist').value=sl;if(r.W)W=Object.assign({},r.W);cw=r.cw;fixW();shut=new Set(r.shut||[]);ts=rts;last=null;$('#hlist').value=hl;blui();wbox();draw();note('Loaded your ticks from your account.')}
     else if(rts<ts)push();else note('Your ticks are saved to your account and follow you between computers.')}
   else{if(!ts)ts=1;push()}}catch(e){}}
 DATA.forEach(d=>{d.shr=d.rd});
 const id=d=>d.s+'|'+d.n.toLowerCase(), SLOTS=[...new Set(DATA.map(d=>d.s))], TWO=new Set(['Rings','Trinkets']);
-$('#hlist').value=hl;$('#hlist').addEventListener('change',e=>{hl=e.target.value;if(PRE[hl])W=Object.assign({},PRE[hl]);wbox();draw()});
+const blui=()=>{$('#gblend').value=window.LIVE.blend;$('#blrow').hidden=$('#blnote').hidden=!isW()};
+$('#hlist').value=hl;$('#hlist').addEventListener('change',e=>{hl=e.target.value;blui();wbox();draw()});
+$('#gblend').addEventListener('input',e=>window.setBlend(+e.target.value));blui();
 $('#slist').value=sl;$('#slist').addEventListener('change',e=>{sl=e.target.value;draw()});
 const sscore=d=>d.w?d.w.sd+SW.int*d.w.int+SW.spi*d.w.spi+SW.crit*d.w.crit+SW.hit*d.w.hit+SW.pen*d.w.pen+SW.mp5*d.w.mp5:0;
 function rankShadow(){for(const s of SLOTS){const L=DATA.filter(d=>d.s===s&&d.k==='item'&&d.w);L.forEach(d=>d.dsc=sscore(d));if(sl==='w')L.slice().sort((a,b)=>b.dsc-a.dsc).forEach((d,i)=>d.dr=i+1);else{let n=Math.max(0,...L.map(d=>d.rd||0));L.forEach(d=>d.dr=d.rd||++n)}}}
-function wbox(){const b=$('#wbox');b.innerHTML='';b.appendChild(el('span',{class:'muted'},'Healing power 1, '));for(const k in WL){const l=el('label',{},WL[k]+' '),i=el('input',{type:'number',step:.01,id:'w-'+k});i.value=W[k];i.addEventListener('input',()=>{const v=parseFloat(i.value);if(isFinite(v)){W[k]=v;draw()}});l.appendChild(i);b.appendChild(l)}}
-const score=d=>d.tv?(d.tv[hl]??d.tv.mana):d.v?d.v.hp+W.int*d.v.int+W.spi*d.v.spi+W.mp5*d.v.mp5+W.crit*d.v.crit:0;
-function rankHeal(){for(const s of SLOTS){const L=DATA.filter(d=>d.s===s&&d.k==='item'&&d.v&&(PRE[hl]||d[hl]));if(PRE[hl]){L.sort((a,b)=>score(b)-score(a)).forEach((d,i)=>{d.hr=i+1;d.sc=score(d)})}else {let n=Math.max(0,...L.map(d=>d[hl]||0));L.forEach(d=>{d.hr=d[hl]||0;d.sc=score(d)});DATA.filter(d=>d.s===s&&d.k==='item'&&d.v&&!d[hl]&&!d.tv).forEach(d=>{d.hr=++n;d.sc=score(d)})}}DATA.forEach(d=>{if(!PRE[hl]&&!d[hl]&&d.tv)d.hr=0})}
+function wbox(){const b=$('#wbox'),act=document.activeElement&&document.activeElement.id;b.innerHTML='';b.appendChild(el('span',{class:'muted'},'Healing power 1, '));for(const k in WL){const l=el('label',{},WL[k]+' '),i=el('input',{type:'number',step:.01,id:'w-'+k});i.value=cw?W[k]:(+W[k]).toFixed(2);i.disabled=!cw;i.addEventListener('input',()=>{const v=parseFloat(i.value);if(isFinite(v)){W[k]=v;draw()}});l.appendChild(i);b.appendChild(l)}
+  const l=el('label',{},' Use my own weights'),c=el('input',{type:'checkbox',id:'w-own',style:'width:auto;accent-color:var(--heal)'});c.checked=cw;c.addEventListener('change',()=>{cw=c.checked;if(cw)for(const k in WL)W[k]=+(+W[k]).toFixed(2);else W=liveW();wbox();draw()});l.prepend(c);b.appendChild(l);if(act&&document.getElementById(act))document.getElementById(act).focus()}
+const score=d=>d.tv?(window.LIVE.tv[d.n.toLowerCase()]||0):d.v?d.v.hp+W.int*d.v.int+W.spi*d.v.spi+W.mp5*d.v.mp5+W.crit*d.v.crit:0;
+function rankHeal(){for(const s of SLOTS){const L=DATA.filter(d=>d.s===s&&d.k==='item'&&d.v&&(isW()||d[hl]));if(isW()){L.sort((a,b)=>score(b)-score(a)).forEach((d,i)=>{d.hr=i+1;d.sc=score(d)})}else {let n=Math.max(0,...L.map(d=>d[hl]||0));L.forEach(d=>{d.hr=d[hl]||0;d.sc=score(d)});DATA.filter(d=>d.s===s&&d.k==='item'&&d.v&&!d[hl]&&!d.tv).forEach(d=>{d.hr=++n;d.sc=score(d)})}}DATA.forEach(d=>{if(!isW()&&!d[hl]&&d.tv)d.hr=0})}
 function thresholds(){const t={};for(const s of SLOTS){for(const key of ['hr','dr']){const r=DATA.filter(d=>d.s===s&&d.k==='item'&&d[key]&&own.has(id(d))).map(d=>d[key]).sort((a,b)=>a-b);const need=TWO.has(s)?2:1;t[s+key]=r.length>=need?r[need-1]:Infinity}}return t}
 function draw(){
   rankHeal();rankShadow();
@@ -128,8 +104,7 @@ function draw(){
 }
 $('#exp-all').addEventListener('click',()=>{shut.clear();draw()});$('#col-all').addEventListener('click',()=>{shut=new Set(SLOTS);draw()});
 const j=$('#jump');for(const s of SLOTS){const a=el('a',{href:'#slot-'+s.replace(/[^a-z]/gi,'')},esc(s.replace(' Weapons','')));a.addEventListener('click',()=>{if(shut.has(s)){shut.delete(s);draw()}});j.appendChild(a)}
+window.onLive=()=>{if(!cw)W=liveW();blui();wbox();draw()};
 wbox();draw();initSync();
-})();
+};
 </script>
-</body>
-</html>
