@@ -103,6 +103,7 @@ Gnome priest, level 60. Unbuffed panel: 547 healing power, 281 Intellect, 242 Sp
 - Trinket effects other than Royal Seal and Second Wind are from a community sheet, not yet checked against game data.
 - Shadow weights are a fixed Pawn string, not computed from Peter's shadow gear.
 - Eureka! (gnome racial, priest spell 1259823 in the wowsims data): 8 s, 2 min cooldown, listed priest spells cost 10% less and direct heals do 10% more; other periodic healing such as Renew ticks takes no bonus. Not modelled. Used on cooldown over a 255 s fight it is up about 9% of the time, so roughly 1% healing and 1% mana on direct heals. Peter wants to get better at using it on cooldown with hard casts (12 Dec 2026).
+- Prayer of Mending bounces when the holder takes damage or is healed by a direct heal (Peter, from the game, 12 Dec 2026): a Flash Heal or Holy Nova on the holder makes it jump, a Renew tick does not. The wowsims note (EV-0242) only mentions damage. This explains the rank 1 Flash Heal casts in the top priest logs (6 of 13 bosses, up to about one a minute, 14 to 50% overheal): they are cast on the holder to force a bounce. Not modelled; hits per cast is a typed number.
 - Judgement of Wisdom: Peter's raid runs it, but it only returns mana on attacks and harmful spells that hit the judged boss (wand shots count), not on heals. Peter wants to heal nearly all the time, so it stays out of the model (12 Dec 2026).
 - Ideas raised but not built: importing a Warcraft Logs report, scoring a full gear database, a second-by-second fight sim.
 
