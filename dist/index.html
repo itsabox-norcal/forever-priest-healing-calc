@@ -31,7 +31,7 @@ button:hover{border-color:var(--accent)} :focus-visible{outline:2px solid var(--
 <main>
 
 <style>
-header h1{font-size:32px;letter-spacing:-.01em} .intro{max-width:68ch;margin:0}
+header h1{font-size:32px;letter-spacing:-.01em} .intro{margin:0}
 [hidden]{display:none!important}
 .tabs{display:flex;gap:6px;margin-top:14px;border-bottom:1px solid var(--line)}
 .tabs button{border:1px solid transparent;border-bottom:none;border-radius:8px 8px 0 0;background:none;padding:8px 16px;font-family:var(--display);font-size:16px;font-weight:600;color:var(--muted);margin-bottom:-1px}
@@ -43,10 +43,11 @@ header h1{font-size:32px;letter-spacing:-.01em} .intro{max-width:68ch;margin:0}
 </style>
 <header>
   <h1>Forever Priest Stat Weights and Gear</h1>
-  <div class="tabs" role="tablist"><button role="tab" id="tb-calc" aria-controls="tab-calc" aria-selected="true">Stat weights</button><button role="tab" id="tb-gear" aria-controls="tab-gear" aria-selected="false">Gear planner</button></div>
+  <div class="tabs" role="tablist"><button role="tab" id="tb-calc" aria-controls="tab-calc" aria-selected="true">Stat Weights</button><button role="tab" id="tb-gear" aria-controls="tab-gear" aria-selected="false">Gear Planner</button></div>
 </header>
 <div class="tab" id="tab-calc" role="tabpanel" aria-labelledby="tb-calc">
 <p class="muted intro">Healing priest, level 60. Enter your unbuffed character sheet numbers, tick the buffs you raid with, and list the spells you cast in a fight. Every weight is measured against 1 point of healing power, and every number the model uses is open for you to check against the game. The Gear planner tab ranks gear with the weights you see here.</p>
+<p class="muted" id="calcsync" style="font-size:13px;margin:-12px 0 0">Your settings are saved in this browser.</p>
 
 <style>
 #weights .top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:baseline;justify-content:space-between;margin-bottom:10px}
@@ -59,9 +60,9 @@ header h1{font-size:32px;letter-spacing:-.01em} .intro{max-width:68ch;margin:0}
 #manacheck{margin-top:12px;padding:10px 12px;border-radius:8px;background:var(--mana-soft);border-left:4px solid var(--mana);font-size:14px}
 </style>
 <section class="panel" id="weights">
-  <div class="top"><h2>Stat weights</h2><span class="muted" id="hpworth"></span></div>
+  <div class="top"><h2>Stat Weights</h2><span class="muted" id="hpworth"></span></div>
   <div class="scroll"><table id="wtable">
-    <thead><tr><th>Stat</th><th>Per</th><th>If mana runs out</th><th>If time runs out</th><th>Blended</th><th></th></tr></thead>
+    <thead><tr><th>Stat</th><th>Per</th><th>If Mana Runs Out</th><th>If Time Runs Out</th><th>Blended</th><th></th></tr></thead>
     <tbody></tbody>
   </table></div>
   <div class="blendrow"><span>Time is the limit</span><input type="range" id="blend" min="0" max="100" step="5" aria-label="Blend between time-limited and mana-limited weights"><span>Mana is the limit</span></div>
@@ -71,13 +72,19 @@ header h1{font-size:32px;letter-spacing:-.01em} .intro{max-width:68ch;margin:0}
 <style>
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
 .fields{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:10px 12px;margin-top:12px}
-.fields label{display:flex;flex-direction:column;gap:3px;font-size:12.5px;color:var(--muted)}
-.hint{font-size:12.5px;color:var(--muted);margin:10px 0 0;max-width:70ch}
+.fields label{display:flex;flex-direction:column;justify-content:flex-end;gap:3px;font-size:12.5px;color:var(--muted)}
+.hint{font-size:12.5px;color:var(--muted);margin:10px 0 0}
 .buffs{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;margin-top:12px}
 .buffs label{display:flex;gap:8px;align-items:flex-start;padding:7px 9px;border:1px solid var(--line);border-radius:7px;font-size:13.5px;cursor:pointer}
 .buffs label small{display:block;color:var(--muted)} .buffs input{accent-color:var(--accent);margin-top:3px}
 #totals{margin-top:12px;padding:10px 12px;border-radius:8px;background:var(--accent-soft);font-size:14px}
-.fields .lab{display:flex;flex-direction:column;gap:3px;font-size:12.5px;color:var(--muted)}
+.fields label{position:relative}
+.q{display:inline-block;width:15px;height:15px;border:1px solid var(--muted);border-radius:50%;font-size:10px;line-height:13px;text-align:center;cursor:help;vertical-align:1px}
+.q::after{content:attr(data-tip);position:absolute;z-index:30;left:0;bottom:calc(100% + 5px);width:min(260px,70vw);padding:8px 10px;border-radius:7px;background:var(--ink);color:var(--bg);font-size:12.5px;line-height:1.4;text-align:left;font-family:var(--body);box-shadow:0 6px 18px rgba(0,0,0,.3);pointer-events:none;opacity:0;visibility:hidden}
+/* The popup waits 1 second before it shows (Peter's request), and goes away at once. */
+label:hover>span>.q::after,.q:focus::after{opacity:1;visibility:visible;transition:opacity .15s 1s,visibility 0s 1s}
+label.tipr:hover>span>.q::after,label.tipr .q:focus::after{left:auto;right:0}
+.fields .lab{display:flex;flex-direction:column;justify-content:flex-end;gap:3px;font-size:12.5px;color:var(--muted)}
 .dd{position:relative;color:var(--ink)} .dd button{font-family:var(--mono);font-size:14px;text-align:left;cursor:pointer;display:flex;gap:10px;justify-content:space-between;align-items:center;width:100%}
 .ddb{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:5px 7px} .ddb span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap} .ddb::after{content:'\25BE';color:var(--muted)}
 .ddm{position:absolute;z-index:20;left:0;top:calc(100% + 2px);min-width:100%;width:max-content;max-width:min(92vw,560px);background:var(--panel);border:1px solid var(--line);border-radius:6px;box-shadow:0 6px 18px rgba(0,0,0,.25);padding:3px}
@@ -89,10 +96,10 @@ header h1{font-size:32px;letter-spacing:-.01em} .intro{max-width:68ch;margin:0}
 </style>
 <div class="cols">
   <section class="panel">
-    <h2>Character sheet, unbuffed</h2>
+    <h2>Character Sheet, Unbuffed</h2>
     <div class="fields" id="f-char"></div>
     <p class="hint"><span class="tag">Your panel, 4 Dec</span> Read unbuffed from your character panel. Update these when your gear changes. Crit is the panel figure, and Holy Specialization is added from the talents pane. MP5 is the 12 on your gear. Healing power should already include Spiritual Guidance, and crit should include Holy Specialization. The page assumes you read these with 5/5 Spiritual Guidance and 5/5 Mental Strength, which is your spec.</p>
-    <h2 style="margin-top:18px">Buffs you raid with</h2>
+    <h2 style="margin-top:18px">Buffs You Raid With</h2>
     <div class="buffs" id="f-buffs"></div>
     <h2 style="margin-top:18px">Consumables</h2>
     <div class="fields wide" id="f-cons"></div>
@@ -100,7 +107,7 @@ header h1{font-size:32px;letter-spacing:-.01em} .intro{max-width:68ch;margin:0}
     <p class="hint" id="potnote"></p>
     <p class="hint">Anything not listed, as plain totals:</p>
     <div class="fields" id="f-extra"></div>
-    <div class="fields"><label>Weapon enchant<select id="enchant"><option value="none">None</option><option value="insight">Insight (Spirit proc)</option><option value="mighty">2H Mighty Healing (+100)</option></select></label></div>
+    <div class="fields"><label>Weapon Enchant<select id="enchant"><option value="none">None</option><option value="insight">Insight (Spirit proc)</option><option value="mighty">2H Mighty Healing (+100)</option></select></label></div>
     <p class="hint" id="enchval"></p>
     <div class="buffs"><label><input type="checkbox" id="setproc"><span>Dungeon set mana proc<small>Virtuous 4-piece or Devout 5-piece: 5% per cast to restore 200 mana</small></span></label></div>
     <p class="hint" id="setval"></p>
@@ -109,7 +116,7 @@ header h1{font-size:32px;letter-spacing:-.01em} .intro{max-width:68ch;margin:0}
   <section class="panel">
     <h2>Fight</h2>
     <div class="fields" id="f-fight"></div>
-    <p class="hint">Extra mana is anything beyond your pool, Spirit, MP5 and the potions and runes picked under Consumables, such as Mana Tide or Innervate. Seconds outside the five-second rule is time you go 5 seconds or more without casting, which gives full Spirit regen. Leave it at 0 if you never stop.</p>
+    <p class="hint">Hover a label or its ? for what the box means.</p>
     <h2 style="margin-top:18px">Talents</h2>
     <div class="btns" style="margin-top:10px"><button id="b-pom">Holy, Prayer of Mending</button><button id="b-pen">Holy with Penance</button><button id="b-disc">Discipline</button></div>
     <div class="fields" id="f-talents"></div>
@@ -126,10 +133,10 @@ button.x{padding:2px 8px;color:var(--warn)}
 .fsel{display:inline-flex;align-items:center;gap:6px}
 </style>
 <section class="panel" id="profile">
-  <div class="top"><h2>Spells cast in the fight</h2>
+  <div class="top"><h2>Spells Cast in the Fight</h2>
     <div class="btns"><label class="fsel">Fight <select id="p-fight"></select></label><button id="p-mine">My raids (3 logs)</button><button id="p-tank">Tank: Greater Heal</button><button id="p-dung">Dungeon pull</button><button id="p-add">Add a spell</button></div></div>
   <div class="scroll"><table id="ptable">
-    <thead><tr><th>Spell</th><th>Rank</th><th>Casts</th><th>Hits per cast</th><th>Overheal %</th><th>Fixed</th><th>Heal per cast</th><th>Mana</th><th>Per mana</th><th>Share</th><th></th></tr></thead>
+    <thead><tr><th>Spell</th><th>Rank</th><th>Casts</th><th>Hits per Cast</th><th>Overheal %</th><th>Fixed</th><th>Heal per Cast</th><th>Mana</th><th>Per Mana</th><th>Share</th><th></th></tr></thead>
     <tbody></tbody>
   </table></div>
   <p class="hint">The Fight list loads what top Holy priests cast, from the top 5 ranked kills on each of the 13 Hyjal Summit bosses (65 kills, Warcraft Logs, 11 Dec 2026). Bosses that come out with similar stat weights share one fight type. <span id="fightlist"></span> "My raids" is your own average over your first 3 kills. Each choice also sets fight length and the Litany of Light share. You can still type in casts, hits and overheal from any fight. Tick Fixed for spells you cast on cooldown no matter what (Prayer of Mending, Penance). Spare mana or spare time goes to the spells that are not fixed, which is what gives Intellect, Spirit, MP5 and haste their value. For Flash Heal with Holy Binding, set hits to 1.5 when the self heal is useful.</p>
@@ -148,14 +155,14 @@ button.x{padding:2px 8px;color:var(--warn)}
   <h2>Trinkets</h2>
   <div class="opts"><label><input type="checkbox" id="tk-zone"> Zone bonus active (Royal Seal, Second Wind, Briarwood Reed)</label><label><input type="checkbox" id="tk-ready" checked> On-use trinkets are off cooldown at the pull</label></div>
   <div class="scroll"><table id="ttable">
-    <thead><tr><th>Trinket</th><th>Effect counted</th><th>If mana runs out</th><th>If time runs out</th><th>At your slider</th><th>Healing per second</th></tr></thead>
+    <thead><tr><th>Trinket</th><th>Effect Counted</th><th>If Mana Runs Out</th><th>If Time Runs Out</th><th>At Your Slider</th><th>Healing per Second</th></tr></thead>
     <tbody></tbody>
   </table></div>
   <p class="hint">Values are in healing power, so they sit on the same scale as the item compare scores below. Healing per second is at your slider setting, for comparing with DoubleZug's trinket chart. Each trinket is valued alone, for your fight length and cast list. Trinket effects are as listed on the BIS sheet, not yet checked against game data.</p>
 </section>
 
 <section class="panel" id="cmp">
-  <h2>Compare two items</h2>
+  <h2>Compare Two Items</h2>
   <div class="scroll"><table id="ctable">
     <thead><tr><th></th><th>Healing</th><th>Intellect</th><th>Spirit</th><th>MP5</th><th>Crit %</th><th>Haste %</th><th>Score</th></tr></thead>
     <tbody></tbody>
@@ -172,10 +179,10 @@ button.x{padding:2px 8px;color:var(--warn)}
 details{margin-top:14px} summary{cursor:pointer;font-weight:600}
 </style>
 <section class="panel" id="check">
-  <h2>Check it against the game</h2>
-  <p class="hint" style="margin-top:6px">Each row is what one non-crit heal should read at your healing power and talents. Hover the spell in your spellbook and compare with the middle of the tooltip range. If a row is off, the base value or a talent setting is wrong and the weights built on it are too.</p>
+  <h2>Check It Against the Game</h2>
+  <p class="hint" style="margin-top:6px">Each row is what one non-crit heal should read at your healing power and talents. Hover the spell in your spellbook and compare with the middle of the tooltip range. If a row is off, the base value or a talent setting is wrong and the weights built on it are too. Greyed rows are old ranks that keep less than 30% of your healing power bonus, so they are rarely worth casting.</p>
   <div class="scroll"><table id="ktable">
-    <thead><tr><th>Spell</th><th>Rank</th><th>Learned</th><th>Max level</th><th>Bonus kept</th><th>Coefficient</th><th>Heal per hit</th><th>Mana</th><th>Cast</th></tr></thead>
+    <thead><tr><th>Spell</th><th>Rank</th><th>Learned</th><th>Max Level</th><th>Bonus Kept</th><th>Coefficient</th><th>Heal per Hit</th><th>Mana</th><th>Cast</th></tr></thead>
     <tbody></tbody>
   </table></div>
   <p class="hint">Base values, coefficients, costs and max levels are the game client's own data, taken from the open-source wowsims Forever project. Talent effects on top of them are this page's model.</p>
@@ -187,10 +194,10 @@ details{margin-top:14px} summary{cursor:pointer;font-weight:600}
 </section>
 
 <style>
-#notes ul{margin:10px 0 0;padding-left:20px;max-width:78ch} #notes li{margin:7px 0}
+#notes ul{margin:10px 0 0;padding-left:20px;columns:2 380px;column-gap:44px} #notes li{margin:0 0 9px;break-inside:avoid}
 </style>
 <section class="panel" id="notes">
-  <h2>Where the numbers come from, and what the other tools get wrong</h2>
+  <h2>Where the Numbers Come From, and What the Other Tools Get Wrong</h2>
   <ul>
     <li><b>Spell data is the game client's.</b> Base healing, per-level scaling, coefficients, mana costs and max levels come from the open-source wowsims Forever repository, which extracts them from the client.</li>
     <li><b>Downranking.</b> A rank keeps its full bonus until you are 12 levels past its max level, then loses 5 points per level, never below 10%. wowsims confirmed this from 727 logged data points. The DoubleZug sheet is one level too harsh, and the ForeverHealing site wrongly drops old ranks to 0%. Prayer of Mending has no max level, so its low ranks keep the full bonus.</li>
@@ -208,13 +215,13 @@ details{margin-top:14px} summary{cursor:pointer;font-weight:600}
 </div>
 <div class="tab" id="tab-gear" role="tabpanel" aria-labelledby="tb-gear" hidden>
 <!-- The gear planner tab. build.js puts this into src/template.html at the GEAR marker and fills in the item data from planner/data.json. -->
-<style>#gctl>p{max-width:70ch;margin:0} #tab-gear th,#tab-gear td{white-space:normal;vertical-align:top} #tab-gear select{width:auto;font-family:inherit} #tab-gear h3{font-family:var(--display);font-size:16px;margin:0} #tab-gear a{color:inherit} #tab-gear input[type=number]{width:62px;padding:3px 6px} #wbox input:disabled{opacity:.75} .ctl{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin-top:14px;font-size:14px} .ctl input{width:62px;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:3px 6px;font-family:var(--mono)} #wbox{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center} [hidden]{display:none!important} #gctl .blendrow{max-width:640px}
+<style>#gctl>p{margin:0} #tab-gear th,#tab-gear td{white-space:normal;vertical-align:top} #tab-gear select{width:auto;font-family:inherit} #tab-gear h3{font-family:var(--display);font-size:16px;margin:0} #tab-gear a{color:inherit} #tab-gear input[type=number]{width:62px;padding:3px 6px} #wbox input:disabled{opacity:.75} .ctl{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin-top:14px;font-size:14px} .ctl input{width:62px;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:3px 6px;font-family:var(--mono)} #wbox{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center} [hidden]{display:none!important} #gctl .blendrow{max-width:640px}
 .ctl select{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:4px 8px}</style>
 <section class="panel" id="gctl">
   <p class="muted">The healing and shadow priest gear lists in one place. Tick the items you own under each slot, and the page counts what is still an upgrade from each dungeon and source.</p>
   <div class="ctl"><label>Rank healing items by <select id="hlist"><option value="mana">My stat weights from the calculator</option><option value="rl">Sheet order: long fights</option><option value="rs">Sheet order: short fights</option></select></label><span id="wbox"></span><label>Rank shadow items by <select id="slist"><option value="w">Pawn weights (WoWSims DPS)</option><option value="sheet">Sheet order</option></select></label><span id="tally" class="muted"></span></div>
   <div class="blendrow" id="blrow"><span>Time is the limit</span><input type="range" id="gblend" min="0" max="100" step="5" aria-label="Blend between time-limited and mana-limited stat weights"><span>Mana is the limit</span></div>
-  <p class="muted" id="blnote" style="margin:6px 0 0;font-size:12.5px;max-width:72ch">This is the calculator's own slider. The healing stat weights and trinket values here are the live ones from the Stat weights tab, so any change there (stats, buffs, consumables, fight, cast list) re-ranks the gear. Tick "Use my own weights" to type your own instead.</p>
+  <p class="muted" id="blnote" style="margin:6px 0 0;font-size:12.5px">This is the calculator's own slider. The healing stat weights and trinket values here are the live ones from the Stat weights tab, so any change there (stats, buffs, consumables, fight, cast list) re-ranks the gear. Tick "Use my own weights" to type your own instead.</p>
   <p class="muted" id="syncnote" style="font-size:13px;margin-top:8px">Your ticks are saved in this browser.</p>
 </section>
 
@@ -226,12 +233,12 @@ details{margin-top:14px} summary{cursor:pointer;font-weight:600}
 .barwrap{display:flex;height:8px;border-radius:4px;overflow:hidden;background:var(--line);min-width:8px} .barwrap i{display:block;height:100%} .barwrap .bh{background:var(--heal)} .barwrap .bd{background:var(--shadow)} .barwrap .bb{background:var(--good)}
 </style>
 <section class="panel" id="where">
-  <h2>Where your upgrades are</h2>
-  <p class="muted" style="margin:6px 0 0;max-width:72ch">An item counts as an upgrade when it ranks above the best one you own in that slot on the list. Rings and trinkets count against your second best, since you wear two. Click a row to see the items. Enchants are left out of the counts.</p>
+  <h2>Where Your Upgrades Are</h2>
+  <p class="muted" style="margin:6px 0 0">An item counts as an upgrade when it ranks above the best one you own in that slot on the list. Rings and trinkets count against your second best, since you wear two. Click a row to see the items. Enchants are left out of the counts.</p>
   <h3>Dungeons</h3>
-  <div class="scroll"><table><thead><tr><th>Source</th><th class="c h-ink">Healing</th><th class="c d-ink">Shadow</th><th class="c">Both specs</th><th class="c">Items</th><th style="width:22%"></th></tr></thead><tbody id="w-dungeon"></tbody></table></div>
-  <h3>Everything else</h3>
-  <div class="scroll"><table><thead><tr><th>Source</th><th class="c h-ink">Healing</th><th class="c d-ink">Shadow</th><th class="c">Both specs</th><th class="c">Items</th><th style="width:22%"></th></tr></thead><tbody id="w-other"></tbody></table></div>
+  <div class="scroll"><table><thead><tr><th>Source</th><th class="c h-ink">Healing</th><th class="c d-ink">Shadow</th><th class="c">Both Specs</th><th class="c">Items</th><th style="width:22%"></th></tr></thead><tbody id="w-dungeon"></tbody></table></div>
+  <h3>Everything Else</h3>
+  <div class="scroll"><table><thead><tr><th>Source</th><th class="c h-ink">Healing</th><th class="c d-ink">Shadow</th><th class="c">Both Specs</th><th class="c">Items</th><th style="width:22%"></th></tr></thead><tbody id="w-other"></tbody></table></div>
 </section>
 
 <style>
@@ -242,8 +249,8 @@ details{margin-top:14px} summary{cursor:pointer;font-weight:600}
 .jump{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px} .jump a{font-size:13px;padding:2px 9px;border:1px solid var(--line);border-radius:12px;text-decoration:none}
 </style>
 <section class="panel" id="slots">
-  <h2>Every item, by slot</h2>
-  <p class="muted" style="margin:6px 0 0;max-width:72ch">Healing items are scored with your stat weights from the calculator, in healing power, and ranked by that score. Shadow items are scored in spell damage with your Pawn weights (Intellect 0.238, hit 9.6 and crit 13.0 per 1%, spell penetration 2.5). Rank 1 is best. A ringed number is still an upgrade for you. Item names link to their Wowhead page. Trinkets marked sim use the calculator's live trinket values, with their use and proc effects included. Items marked +effect have a use or proc the score leaves out. Stamina and resistances score nothing.</p>
+  <h2>Every Item, by Slot</h2>
+  <p class="muted" style="margin:6px 0 0">Healing items are scored with your stat weights from the calculator, in healing power, and ranked by that score. Shadow items are scored in spell damage with your Pawn weights (Intellect 0.238, hit 9.6 and crit 13.0 per 1%, spell penetration 2.5). Rank 1 is best. A ringed number is still an upgrade for you. Item names link to their Wowhead page. Trinkets marked sim use the calculator's live trinket values, with their use and proc effects included. Items marked +effect have a use or proc the score leaves out. Stamina and resistances score nothing.</p>
   <div class="jump" id="jump"></div>
   <div class="allbtn"><button id="exp-all">Expand all</button><button id="col-all">Collapse all</button></div>
   <div id="slotbody"></div>
@@ -284,7 +291,7 @@ $('#gblend').addEventListener('input',e=>window.setBlend(+e.target.value));blui(
 $('#slist').value=sl;$('#slist').addEventListener('change',e=>{sl=e.target.value;draw()});
 const sscore=d=>d.w?d.w.sd+SW.int*d.w.int+SW.spi*d.w.spi+SW.crit*d.w.crit+SW.hit*d.w.hit+SW.pen*d.w.pen+SW.mp5*d.w.mp5:0;
 function rankShadow(){for(const s of SLOTS){const L=DATA.filter(d=>d.s===s&&d.k==='item'&&d.w);L.forEach(d=>d.dsc=sscore(d));if(sl==='w')L.slice().sort((a,b)=>b.dsc-a.dsc).forEach((d,i)=>d.dr=i+1);else{let n=Math.max(0,...L.map(d=>d.rd||0));L.forEach(d=>d.dr=d.rd||++n)}}}
-function wbox(){const b=$('#wbox'),act=document.activeElement&&document.activeElement.id;b.innerHTML='';b.appendChild(el('span',{class:'muted'},'Healing power 1, '));for(const k in WL){const l=el('label',{},WL[k]+' '),i=el('input',{type:'number',step:.01,id:'w-'+k});i.value=cw?W[k]:(+W[k]).toFixed(2);i.disabled=!cw;i.addEventListener('input',()=>{const v=parseFloat(i.value);if(isFinite(v)){W[k]=v;draw()}});l.appendChild(i);b.appendChild(l)}
+function wbox(){const b=$('#wbox'),act=document.activeElement&&document.activeElement.id;b.innerHTML='';b.appendChild(el('span',{class:'muted'},'Healing Power 1, '));for(const k in WL){const l=el('label',{},WL[k]+' '),i=el('input',{type:'number',step:.01,id:'w-'+k});i.value=cw?W[k]:(+W[k]).toFixed(2);i.disabled=!cw;i.addEventListener('input',()=>{const v=parseFloat(i.value);if(isFinite(v)){W[k]=v;draw()}});l.appendChild(i);b.appendChild(l)}
   const l=el('label',{},' Use my own weights'),c=el('input',{type:'checkbox',id:'w-own',style:'width:auto;accent-color:var(--heal)'});c.checked=cw;c.addEventListener('change',()=>{cw=c.checked;if(cw)for(const k in WL)W[k]=+(+W[k]).toFixed(2);else W=liveW();wbox();draw()});l.prepend(c);b.appendChild(l);if(act&&document.getElementById(act))document.getElementById(act).focus()}
 const score=d=>d.tv?(window.LIVE.tv[d.n.toLowerCase()]||0):d.v?d.v.hp+W.int*d.v.int+W.spi*d.v.spi+W.mp5*d.v.mp5+W.crit*d.v.crit:0;
 function rankHeal(){for(const s of SLOTS){const L=DATA.filter(d=>d.s===s&&d.k==='item'&&d.v&&(isW()||d[hl]));if(isW()){L.sort((a,b)=>score(b)-score(a)).forEach((d,i)=>{d.hr=i+1;d.sc=score(d)})}else {let n=Math.max(0,...L.map(d=>d[hl]||0));L.forEach(d=>{d.hr=d[hl]||0;d.sc=score(d)});DATA.filter(d=>d.s===s&&d.k==='item'&&d.v&&!d[hl]&&!d.tv).forEach(d=>{d.hr=++n;d.sc=score(d)})}}DATA.forEach(d=>{if(!isW()&&!d[hl]&&d.tv)d.hr=0})}
@@ -302,7 +309,7 @@ function draw(){
         tb.appendChild(el('tr',{class:'det'},'<td colspan="6">'+(list.length?'':'<div class="it muted">You own everything listed from here.</div>')+list.map(d=>{const u=upH(d)||upD(d);return `<div class="it"${u?'':' style="opacity:.55"'}><span class="sl">${esc(d.s.replace(' Weapons',''))}</span><b>${d.l?`<a href="${esc(d.l)}">${esc(d.n)}</a>`:esc(d.n)}</b>${d.hr?`<span class="pill h${upH(d)?' up':''}">heal ${d.hr}${d.sc!=null?' · '+d.sc.toFixed(0):''}</span>`:''}${d.dr?`<span class="pill d${upD(d)?' up':''}">shadow ${d.dr} · ${d.dsc.toFixed(0)}</span>`:''}<span class="muted">${esc(d.b)}${own.has(id(d))?' · owned':u?'':' · not an upgrade'}</span></div>`}).join('')+'</td>'))}}}
   const all=DATA.filter(d=>d.k==='item');$('#tally').textContent=`${all.filter(upH).length} healing upgrades and ${all.filter(upD).length} shadow upgrades left, ${own.size} items owned`;
   const body=$('#slotbody');body.innerHTML='';
-  for(const s of SLOTS){const box=el('div',{class:'slot',id:'slot-'+s.replace(/[^a-z]/gi,'')}),isShut=shut.has(s),hd=el('button',{class:'sh','aria-expanded':String(!isShut)}),sc=el('div',{class:'scroll'}),tb=el('table',{},'<thead><tr><th>Have</th><th>Item</th><th class="h-ink">Healing rank and score</th><th class="d-ink">Shadow rank and score</th><th>Source</th><th>Stats</th></tr></thead>'),tbody=el('tbody');
+  for(const s of SLOTS){const box=el('div',{class:'slot',id:'slot-'+s.replace(/[^a-z]/gi,'')}),isShut=shut.has(s),hd=el('button',{class:'sh','aria-expanded':String(!isShut)}),sc=el('div',{class:'scroll'}),tb=el('table',{},'<thead><tr><th>Have</th><th>Item</th><th class="h-ink">Healing Rank and Score</th><th class="d-ink">Shadow Rank and Score</th><th>Source</th><th>Stats</th></tr></thead>'),tbody=el('tbody');
     const list=DATA.filter(d=>d.s===s).sort((a,b)=>(a.k!=='item')-(b.k!=='item')||((a.hr||99)-(b.hr||99))||((a.dr||99)-(b.dr||99)));let sub=false;
     for(const d of list){if(d.k!=='item'&&!sub){sub=true;tbody.appendChild(el('tr',{class:'sub'},'<td colspan="6">Enchants and zone-specific items (not counted)</td>'))}
       const o=own.has(id(d)),tr=el('tr',o?{class:'own'}:{}),cb=el('input',{type:'checkbox','aria-label':'I have '+d.n});cb.checked=o;cb.addEventListener('change',()=>{cb.checked?own.add(id(d)):own.delete(id(d));save();draw()});
@@ -561,14 +568,14 @@ function applyBuffs(st) {
 // Consumables, values from the wowsims Forever item database. One choice per slot that cannot overlap.
 const CONS = {
   flask: ['Flask', { none:['None', {}], wisdom:['Distilled Wisdom: +2,000 mana', { mana:2000 }] }],
-  elixH: ['Healing elixir', { none:['None', {}], cleric:["Greater Cleric's: +40 healing", { hp:40 }] }],
-  elixM: ['MP5 elixir', { none:['None', {}], mageblood:['Greater Mageblood: +20 MP5', { mp5:20 }] }],
-  elixC: ['Crit elixir', { none:['None', {}], crit:['Any: +2% crit, stat overridden by class buff', { crit:2 }], owl:['Owl, no Arcane Intellect: +2% crit, +25 Intellect', { crit:2, int:25 }], sages:['Sages, no Divine Spirit: +2% crit, +25 Spirit', { crit:2, spirit:25 }] }],
+  elixH: ['Healing Elixir', { none:['None', {}], cleric:["Greater Cleric's: +40 healing", { hp:40 }] }],
+  elixM: ['MP5 Elixir', { none:['None', {}], mageblood:['Greater Mageblood: +20 MP5', { mp5:20 }] }],
+  elixC: ['Crit Elixir', { none:['None', {}], crit:['Any: +2% crit, stat overridden by class buff', { crit:2 }], owl:['Owl, no Arcane Intellect: +2% crit, +25 Intellect', { crit:2, int:25 }], sages:['Sages, no Divine Spirit: +2% crit, +25 Spirit', { crit:2, spirit:25 }] }],
   food: ['Food', { none:['None', {}], tea:["Sage's Tea: +44 healing", { hp:44 }], int:['Intellect food: +20 Intellect', { int:20 }], smoothie:['Wicked Smoothie: +20 Spirit', { spirit:20 }], crit:['Grilled Squid or Hot Smoked Bass: +1% crit', { crit:1 }] }],
-  oil: ['Weapon oil', { none:['None', {}], bmana:['Brilliant Mana Oil: +30 healing, +15 MP5', { hp:30, mp5:15 }], lmana:['Lesser Mana Oil: +20 healing, +10 MP5', { hp:20, mp5:10 }], bwiz:['Brilliant Wizard Oil: +36 healing', { hp:36 }], wiz:['Wizard Oil: +24 healing', { hp:24 }] }],
+  oil: ['Weapon Oil', { none:['None', {}], bmana:['Brilliant Mana Oil: +30 healing, +15 MP5', { hp:30, mp5:15 }], lmana:['Lesser Mana Oil: +20 healing, +10 MP5', { hp:20, mp5:10 }], bwiz:['Brilliant Wizard Oil: +36 healing', { hp:36 }], wiz:['Wizard Oil: +24 healing', { hp:24 }] }],
   drink: ['Beverage', { none:['None', {}], kreeg:["Kreeg's Stout Beatdown: +25 Spirit, -5 Intellect", { spirit:25, int:-5 }] }],
-  pot: ['Potion, on cooldown', { none:['None', {}], mana:['Major Mana Potion: 1,800 mana each', { pot:1800 }] }],
-  rune: ['Rune, on cooldown', { none:['None', {}], rune:['Demonic or Dark Rune: 1,200 mana each', { pot:1200 }] }],
+  pot: ['Potion, on Cooldown', { none:['None', {}], mana:['Major Mana Potion: 1,800 mana each', { pot:1800 }] }],
+  rune: ['Rune, on Cooldown', { none:['None', {}], rune:['Demonic or Dark Rune: 1,200 mana each', { pot:1200 }] }],
 };
 const STATS = ['hp', 'int', 'spirit', 'mp5', 'crit', 'haste'];
 function weights(raw) {
@@ -651,22 +658,36 @@ function trinketValues(raw, z, ready) {
 
 </script>
 <script>
-(function(){
+(async function(){
 const KEY='fpsw-v2', $=s=>document.querySelector(s), el=(t,a={},h='')=>{const e=document.createElement(t);for(const k in a)e.setAttribute(k,a[k]);e.innerHTML=h;return e};
 const clone=o=>JSON.parse(JSON.stringify(o));
 let st=clone(DEFAULTS), cmp={a:{hp:40,int:10,spirit:12,mp5:0,crit:0,haste:0},b:{hp:22,int:14,spirit:10,mp5:6,crit:1,haste:0}};
-try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.st){st=Object.assign(clone(DEFAULTS),s.st);st.t=Object.assign(clone(DEFAULTS.t),s.st.t);st.adv=Object.assign(clone(DEFAULTS.adv),s.st.adv);st.buffs=Object.assign(clone(DEFAULTS.buffs),s.st.buffs);st.extra=Object.assign(clone(DEFAULTS.extra),s.st.extra);st.cons=Object.assign(clone(DEFAULTS.cons),s.st.cons);if(s.cmp)cmp=s.cmp;if(!s.g)st.race='gnome';if(!s.f)st.outFsr=0;if(!s.c){st.adv=clone(DEFAULTS.adv)}if(!s.p&&st.hp===760&&st.int===300){for(const k of ['hp','int','spirit','crit','mp5','mana'])st[k]=DEFAULTS[k]}if(!s.h&&st.crit===10.5)st.crit=5.5;if(!s.m&&st.mp5===3)st.mp5=12;if(!s.k&&st.flatMana===6560)st.flatMana=0;if(!s.e){st.outFsrSec=0;st.setMana=0;st.enchant='none'}if(!s.i)st.enchant='insight'}}catch(e){}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({st,cmp,g:1,f:1,c:1,e:1,k:1,p:1,h:1,m:1,i:1}))}catch(e){}};
+// applySaved: turn a saved copy (from this browser or from the account) into the working state, with the fixes older saves need.
+const applySaved=s=>{st=Object.assign(clone(DEFAULTS),s.st);st.t=Object.assign(clone(DEFAULTS.t),s.st.t);st.adv=Object.assign(clone(DEFAULTS.adv),s.st.adv);st.buffs=Object.assign(clone(DEFAULTS.buffs),s.st.buffs);st.extra=Object.assign(clone(DEFAULTS.extra),s.st.extra);st.cons=Object.assign(clone(DEFAULTS.cons),s.st.cons);if(s.cmp)cmp=s.cmp;if(!s.g)st.race='gnome';if(!s.f)st.outFsr=0;if(!s.c){st.adv=clone(DEFAULTS.adv)}if(!s.p&&st.hp===760&&st.int===300){for(const k of ['hp','int','spirit','crit','mp5','mana'])st[k]=DEFAULTS[k]}if(!s.h&&st.crit===10.5)st.crit=5.5;if(!s.m&&st.mp5===3)st.mp5=12;if(!s.k&&st.flatMana===6560)st.flatMana=0;if(!s.e){st.outFsrSec=0;st.setMana=0;st.enchant='none'}if(!s.i)st.enchant='insight'};
+let ts=0,hadLocal=false;
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.st){applySaved(s);ts=s.ts||0;hadLocal=true}}catch(e){}
+// Settings also go to the viewer's private cloud copy (data/users/<id>/calc), so they follow the account between computers. Newest change wins.
+// The page waits up to 2.5 s for that copy before drawing; if it comes later and is newer, it is kept for the next load.
+let cloud=null,last=null,timer=null,held=false;
+const syncNote=m=>{const n=$('#calcsync');if(n)n.textContent=m};
+const cloudGet=(async()=>{if(!window.claude||!claude.use)return null;const [db,user]=await Promise.all([claude.use('db'),claude.use('user')]);if(!db||!user)return null;const uid=await user.id();if(!uid)return null;const ref=db.doc('data/users/'+uid+'/calc'),snap=await ref.get();return {ref,data:snap.exists?snap.data():null}})().catch(()=>null);
+const newer=r=>!!(r&&r.data&&r.data.st&&(r.data.ts||0)>ts);
+{const r=await Promise.race([cloudGet,new Promise(f=>setTimeout(()=>f('slow'),2500))]);
+ if(r==='slow')cloudGet.then(x=>{if(!x)return;if(newer(x)){held=true;try{localStorage.setItem(KEY,JSON.stringify(x.data))}catch(e){}syncNote('Newer settings from your account have arrived. Reload the page to use them.')}else{cloud=x.ref;syncNote('Your settings are saved to your account and follow you between computers.');if(ts>((x.data&&x.data.ts)||0)||(hadLocal&&!x.data))push()}});
+ else if(r){cloud=r.ref;if(newer(r)){try{applySaved(r.data);ts=r.data.ts}catch(e){}}}}
+const pack=()=>({st,cmp,g:1,f:1,c:1,e:1,k:1,p:1,h:1,m:1,i:1,ts});
+function push(){if(!cloud||held)return;if(!ts)ts=Date.now();clearTimeout(timer);timer=setTimeout(()=>{cloud.set(pack()).then(()=>syncNote('Your settings are saved to your account and follow you between computers.'),()=>syncNote('Could not reach your saved copy just now. Your settings are still saved in this browser.'))},800)}
+const save=()=>{if(held)return;const cur=JSON.stringify({st,cmp});if(last!==null&&cur!==last){ts=Date.now();push()}last=cur;try{localStorage.setItem(KEY,JSON.stringify(pack()))}catch(e){}};
 const fmt=(x,d=0)=>isFinite(x)?x.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d}):'n/a';
 const get=p=>p.split('.').reduce((o,k)=>o[k],st), set=(p,v)=>{const ks=p.split('.'),l=ks.pop();ks.reduce((o,k)=>o[k],st)[l]=v};
 
 const F={
- 'f-char':[['hp','Healing power'],['int','Intellect'],['spirit','Spirit'],['crit','Spell crit % on panel',.1],['mp5','MP5 from gear'],['mana','Maximum mana'],['haste','Spell haste %',.1]],
- 'f-extra':[['extra.hp','Healing power'],['extra.int','Intellect'],['extra.spirit','Spirit'],['extra.mp5','MP5'],['extra.crit','Crit %',.1],['extra.mana','Maximum mana']],
- 'f-fight':[['fight','Fight length (s)'],['innervates','Innervates you receive'],['manaTides','Mana Tide Totems in your group'],['flatMana','Extra mana'],['outFsrSec','Seconds spent outside the 5-second rule'],['litanyUp','Litany of Light: % of heals that follow a different spell'],['wsUp','Renewed Hope: % of heals landing on Weakened Soul']],
+ 'f-char':[['hp','Healing Power'],['int','Intellect'],['spirit','Spirit'],['crit','Spell Crit % on Panel',.1],['mp5','MP5 from Gear'],['mana','Maximum Mana'],['haste','Spell Haste %',.1]],
+ 'f-extra':[['extra.hp','Healing Power'],['extra.int','Intellect'],['extra.spirit','Spirit'],['extra.mp5','MP5'],['extra.crit','Crit %',.1],['extra.mana','Maximum Mana']],
+ 'f-fight':[['fight','Fight Length (s)',1,'How long the fight lasts. It sets how much mana regen, how many potions and runes, and how much casting time you get. Picking a fight in the cast list sets it for you.'],['innervates','Innervates',1,'How many Innervates you receive in the fight. Each is 20 seconds of five times your Spirit and gear MP5 regen.'],['manaTides','Mana Tide Totems',1,'How many Mana Tide Totems are dropped in your group. Each gives 1,160 mana.'],['flatMana','Extra Mana',1,'Any other mana you get in the fight that is not counted elsewhere on this page.'],['outFsrSec','Seconds Outside 5SR',1,'5SR is the five-second rule. This is the time you go 5 seconds or more without casting, which gives full Spirit regen. Leave it at 0 if you never stop.'],['litanyUp','Litany of Light %',1,'The share of your heals that follow a different spell, so they get the Litany of Light refund (10% of base cost). Logs: top priests 43 to 69%, you about 75%. Picking a fight sets it.'],['wsUp','Renewed Hope %',1,'The share of your heals that land on a target with Weakened Soul, for the Renewed Hope talent. Leave at 0 without the talent.']],
  'f-adv':[['adv.grace','Levels past a rank\'s max level before it loses bonus'],['adv.perLevel','Bonus lost per level after that %'],['adv.floor','Lowest bonus a rank keeps %'],['adv.regenA','Spirit regen base per 5 s',.01],['adv.regenB','Spirit regen per Spirit per 5 s',.001],['adv.manaPerInt','Mana per Intellect'],['adv.intPerCrit','Intellect per 1% crit',.1],['adv.critBonus','Crit heal bonus %'],['adv.gcd','Global cooldown (s)',.1],['adv.hasteGcd','Haste shortens the GCD (1 yes, 0 no)'],['readSg','Spiritual Guidance points when you read your panel'],['readMs','Mental Strength points when you read your panel']]};
 const TAL=[['sHeal','Spiritual Healing',3],['sGuid','Spiritual Guidance',5],['impRenew','Improved Renew',3],['hSpec','Holy Specialization',5],['impHeal','Improved Healing',3],['dFury','Divine Fury',5],['litany','Litany of Light',2],['twin','Twin Disciplines',5],['mAgi','Mental Agility',3],['med','Meditation',3],['mStr','Mental Strength',5],['impPws','Improved PW: Shield',3],['soulWard','Soul Warding',1],['rHope','Renewed Hope',5],['da','Divine Aegis',3]];
-for(const id in F){const box=$('#'+id);for(const [p,lab,step] of F[id]){const l=el('label',{},lab);const i=el('input',{type:'number',id:'in-'+p.replace('.','-'),step:step||1});i.value=get(p);i.addEventListener('input',()=>{const v=parseFloat(i.value);if(isFinite(v)){set(p,v);run()}});l.appendChild(i);box.appendChild(l)}}
+for(const id in F){const box=$('#'+id);for(const [p,lab,step,tip] of F[id]){const l=el('label',{},tip?`<span>${lab} <span class="q" tabindex="0" role="note" aria-label="${tip}" data-tip="${tip}">?</span></span>`:lab);if(tip){const side=()=>{const r=l.getBoundingClientRect();l.classList.toggle('tipr',r.left+270>document.documentElement.clientWidth-8||r.left+270>box.closest('.panel').getBoundingClientRect().right)};l.addEventListener('mouseenter',side);l.addEventListener('focusin',side)}const i=el('input',{type:'number',id:'in-'+p.replace('.','-'),step:step||1});i.value=get(p);i.addEventListener('input',()=>{const v=parseFloat(i.value);if(isFinite(v)){set(p,v);run()}});l.appendChild(i);box.appendChild(l)}}
 {const box=$('#f-talents');for(const [k,lab,max] of TAL){const l=el('label',{},lab);const s=el('select',{id:'tal-'+k});for(let i=0;i<=max;i++)s.appendChild(el('option',{value:i},i+' / '+max));s.value=st.t[k];s.addEventListener('change',()=>{st.t[k]=+s.value;run()});l.appendChild(s);l.appendChild(el('span',{class:'tv',id:'tv-'+k}));box.appendChild(l)}
  const BUILD={pom:{twin:5,impPws:2,mAgi:3,med:3,mStr:5,soulWard:0,da:0,impRenew:3,dFury:5,impHeal:3,litany:2,sGuid:5,sHeal:3,rHope:0,hSpec:5},pen:{twin:5,impPws:2,mAgi:3,med:3,mStr:5,soulWard:0,da:0,impRenew:3,dFury:5,impHeal:3,litany:2,sGuid:4,sHeal:3,rHope:0,hSpec:5},disc:{twin:5,impPws:3,mAgi:3,med:3,mStr:5,soulWard:1,da:3,impRenew:3,dFury:5,impHeal:3,litany:0,sGuid:0,sHeal:0,rHope:5,hSpec:5}};
  for(const b in BUILD)$('#b-'+b).addEventListener('click',()=>{Object.assign(st.t,BUILD[b]);for(const [k] of TAL)$('#tal-'+k).value=st.t[k];run()})}
@@ -705,7 +726,7 @@ function drawRows(){const tb=$('#ptable tbody');tb.innerHTML='';st.rows.forEach(
   [sel,rk,num('n',1),num('hits',.1),num('oh',1),fx].forEach(c=>{const td=el('td');td.appendChild(c);tr.appendChild(td)});
   for(let j=0;j<4;j++)tr.appendChild(el('td',{class:'out'}));const td=el('td');td.appendChild(del);tr.appendChild(td);tb.appendChild(tr)})}
 
-const SN={hp:['Healing power','1 point'],int:['Intellect','1 point'],spirit:['Spirit','1 point'],mp5:['MP5','1 mana / 5 s'],crit:['Crit','1%'],haste:['Haste','1%']};
+const SN={hp:['Healing Power','1 point'],int:['Intellect','1 point'],spirit:['Spirit','1 point'],mp5:['MP5','1 mana / 5 s'],crit:['Crit','1%'],haste:['Haste','1%']};
 const CK=['hp','int','spirit','mp5','crit','haste'];
 {const tb=$('#ctable tbody');for(const who of ['a','b']){const tr=el('tr');tr.appendChild(el('td',{},'<b>Item '+who.toUpperCase()+'</b>'));for(const k of CK){const i=el('input',{type:'number',step:k==='crit'||k==='haste'?.1:1,id:'cmp-'+who+'-'+k,'aria-label':'Item '+who+' '+k});i.value=cmp[who][k];i.addEventListener('input',()=>{cmp[who][k]=parseFloat(i.value)||0;run()});const td=el('td');td.appendChild(i);tr.appendChild(td)}tr.appendChild(el('td',{class:'score',id:'score-'+who}));tb.appendChild(tr)}}
 
@@ -738,6 +759,8 @@ function run(){
   if(window.onLive)window.onLive();else if(window.gearBoot)window.gearBoot();
 }
 drawRows();run();
+// After the first draw: send this browser's settings up if the account has none yet or has older ones.
+if(cloud){syncNote('Your settings are saved to your account and follow you between computers.');cloudGet.then(x=>{if(x&&(ts>((x.data&&x.data.ts)||0)||(hadLocal&&!x.data)))push()})}
 // Tabs. The gear tab is built once the calculator has its first numbers.
 {const TK='fp-tab',show=t=>{for(const k of ['calc','gear']){$('#tab-'+k).hidden=k!==t;$('#tb-'+k).setAttribute('aria-selected',k===t)}try{localStorage.setItem(TK,t)}catch(e){}};for(const k of ['calc','gear'])$('#tb-'+k).addEventListener('click',()=>show(k));let t='calc';try{t=localStorage.getItem(TK)||t}catch(e){}if(location.hash.startsWith('#slot-'))t='gear';window.gearBoot=()=>{if(window.gearInit&&window.LIVE&&!window.onLive)window.gearInit()};window.gearBoot();show(t==='gear'?'gear':'calc')}
 })();
