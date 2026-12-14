@@ -60,6 +60,9 @@ items.append({'name':'Virtuous Cord','slot':'Waist','kind':'item','ranks':{'shad
 # Added by hand at Peter's request; stats from the wowsims item database (item 11928).
 items.append({'name':"Thaurissan's Royal Scepter",'slot':'Off-Hands','kind':'item','ranks':{},'source':'Blackrock Depths - Emperor Dagran Thaurissan','link':'https://forever.warcraftdb.com/data/item/11928',
   'holy':{'stats':'7 Stamina, 6 Intellect, 10 Spirit / 22 Healing Power','difficulty':'Medium'}})
+# Added by hand at Peter's request (13 Dec 2026); stats from his in-game tooltip and the wowsims item database (item 22405).
+items.append({'name':'Mantle of the Scarlet Crusade','slot':'Shoulders','kind':'item','ranks':{},'source':'Stratholme Live - Cannon Master Willey','link':'https://forever.warcraftdb.com/data/item/22405',
+  'holy':{'stats':'11 Stamina, 12 Intellect, 12 Spirit / 20 Healing Power','difficulty':'Medium'}})
 DROP=re.compile(r"(^|/|\s)(Master's|Eternal)\s|of Shadow Wrath",re.I)
 items=[i for i in items if not (DROP.search(i['name']) and 'Wand of Eternal Light' not in i['name'])]
 # Items Peter wants kept in the slot lists but left out of the "Where your upgrades are" table and counts.
