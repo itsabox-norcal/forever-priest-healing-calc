@@ -63,6 +63,11 @@ items.append({'name':"Thaurissan's Royal Scepter",'slot':'Off-Hands','kind':'ite
 # Added by hand at Peter's request (13 Dec 2026); stats from his in-game tooltip and the wowsims item database (item 22405).
 items.append({'name':'Mantle of the Scarlet Crusade','slot':'Shoulders','kind':'item','ranks':{},'source':'Stratholme Live - Cannon Master Willey','link':'https://forever.warcraftdb.com/data/item/22405',
   'holy':{'stats':'11 Stamina, 12 Intellect, 12 Spirit / 20 Healing Power','difficulty':'Medium'}})
+# Raid drops added by hand at Peter's request (13 Dec 2026, both dropped in his raid); stats from his tooltips, matching the wowsims item database (items 279487 and 278434). Boss not known yet.
+items.append({'name':'Shoulders of the First Priestess','slot':'Shoulders','kind':'item','ranks':{},'source':'Raids - Boss not known yet','link':'https://forever.warcraftdb.com/data/item/279487',
+  'holy':{'stats':'16 Stamina, 24 Spirit / 35 Healing Power','difficulty':'Hard'}})
+items.append({'name':'Specterskin Bracers','slot':'Wrists','kind':'item','ranks':{},'source':'Raids - Boss not known yet','link':'https://forever.warcraftdb.com/data/item/278434',
+  'holy':{'stats':'10 Stamina, 13 Spirit, 10 Shadow Resistance / 26 Healing Power','difficulty':'Hard'}})
 DROP=re.compile(r"(^|/|\s)(Master's|Eternal)\s|of Shadow Wrath",re.I)
 items=[i for i in items if not (DROP.search(i['name']) and 'Wand of Eternal Light' not in i['name'])]
 # Items Peter wants kept in the slot lists but left out of the "Where your upgrades are" table and counts.
