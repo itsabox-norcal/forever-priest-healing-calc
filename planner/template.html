@@ -16,6 +16,11 @@
 #where .it .sl{color:var(--muted);min-width:92px} #where h3{margin:18px 0 6px} #where .wh{display:flex;align-items:center;gap:8px;width:100%;background:none;border:none;padding:2px;cursor:pointer;text-align:left;color:inherit} #where .wh:hover{background:var(--bg)} #where .wh .ar{font-size:14px;width:14px} #where .wh .ct{font-size:13px;font-family:var(--body)} .zero td{color:var(--muted)}
 .barwrap{display:flex;height:8px;border-radius:4px;overflow:hidden;background:var(--line);min-width:8px} .barwrap i{display:block;height:100%} .barwrap .bh{background:var(--heal)} .barwrap .bd{background:var(--shadow)} .barwrap .bb{background:var(--good)}
 </style>
+<style>
+#itip{position:fixed;z-index:50;max-width:320px;min-width:200px;background:#0d111a;color:#e7eaf0;border:1px solid #5b6577;border-radius:6px;padding:9px 11px;font-size:13px;line-height:1.45;box-shadow:0 6px 22px rgba(0,0,0,.45);pointer-events:none}
+#itip .tn{font-weight:700;font-size:14.5px;color:#fff} #itip .tn.raid{color:#c79cff} #itip .ts{display:flex;justify-content:space-between;gap:12px;color:#c9d0dc} #itip .tg{color:#5ee06a} #itip .tl{color:#e7eaf0} #itip .th{color:#f0c36a;margin-top:5px} #itip .td{color:#b9a3f5} #itip .tm{color:#98a2b5;margin-top:5px} #itip .tk{color:#98a2b5;font-size:12px;text-transform:uppercase;letter-spacing:.04em;margin-top:5px}
+</style>
+<div id="itip" hidden></div>
 <section class="panel" id="where">
   <button class="wh" id="w-head" aria-expanded="true"><span class="ar" id="w-ar">&#9662;</span><h2>Where Your Upgrades Are</h2><span class="ct muted" id="w-ct"></span></button>
   <div id="w-body">
@@ -107,6 +112,20 @@ function draw(){
 }
 $('#exp-all').addEventListener('click',()=>{for(const s of SLOTS)shut.delete(s);draw()});$('#col-all').addEventListener('click',()=>{const w=shut.has('@where');shut=new Set(SLOTS);if(w)shut.add('@where');draw()});$('#w-head').addEventListener('click',()=>{shut.has('@where')?shut.delete('@where'):shut.add('@where');draw()});
 const j=$('#jump');for(const s of SLOTS){const a=el('a',{href:'#slot-'+s.replace(/[^a-z]/gi,'')},esc(s.replace(' Weapons','')));a.addEventListener('click',()=>{if(shut.has(s)){shut.delete(s);draw()}});j.appendChild(a)}
+// Item popup on hover, in the style of a game tooltip. Built from the planner's own data, because a page here cannot load Wowhead's tooltip script.
+const tipEl=$('#itip'),BYN={};for(const d of DATA)if(!BYN[d.n])BYN[d.n]=d;let tipT=null,tipA=null;
+const tipLines=(str,cls)=>{const [a,b]=String(str).split(' / ');return (a?a.split(', ').filter(Boolean).map(x=>`<div class="tl">+${esc(x)}</div>`).join(''):'')+(b?b.split(', ').filter(Boolean).map(x=>`<div class="${/^(Effect|Use|On Use|Chance|Your|Dying|Fade)/.test(x)?'tg':cls}">${/^\d/.test(x)?'+':''}${esc(x)}</div>`).join(''):'')};
+function tipHtml(d){const both=d.hs&&d.ds&&d.hs!==d.ds;let h=`<div class="tn${d.d==='Raid'?' raid':''}">${esc(d.n)}</div><div class="ts"><span>${esc(d.s.replace(/s$/,'').replace('Weapon','Weapon'))}</span><span>${d.k==='item'?'':esc(d.k)}</span></div>`;
+  if(both){h+=`<div class="tk">Healing list</div>${tipLines(d.hs,'tg')}<div class="tk">Shadow list</div>${tipLines(d.ds,'tg')}`}else h+=tipLines(d.hs||d.ds||'','tg');
+  if(d.k==='item'&&d.hr)h+=`<div class="th">Healing rank ${d.hr}${d.sc!=null?', score '+d.sc.toFixed(1):''}${d.tv?' (from the calculator)':d.v&&d.v.fx?' (effect not scored)':''}</div>`;
+  if(d.k==='item'&&d.dr)h+=`<div class="td">Shadow rank ${d.dr}${d.dsc!=null?', score '+d.dsc.toFixed(1):''}</div>`;
+  h+=`<div class="tm">${esc(d.g)}${d.b?': '+esc(d.b):''}${own.has(id(d))?' · owned':''}</div>`;return h}
+function tipPlace(a){const r=a.getBoundingClientRect();tipEl.hidden=false;const w=tipEl.offsetWidth,hh=tipEl.offsetHeight;let x=r.right+12,y=r.top-6;if(x+w>innerWidth-8)x=Math.max(8,r.left-w-12);if(y+hh>innerHeight-8)y=Math.max(8,innerHeight-hh-8);tipEl.style.left=x+'px';tipEl.style.top=y+'px'}
+const tipHide=()=>{clearTimeout(tipT);tipA=null;tipEl.hidden=true};
+const tipFind=t=>{const a=t.closest&&t.closest('#slots td.n, #where .it b');if(!a)return null;const d=BYN[(a.querySelector('a')||a).textContent.trim()];return d?[a,d]:null};
+const gt=$('#tab-gear')||document.body;
+gt.addEventListener('mouseover',e=>{const f=tipFind(e.target);if(!f){if(tipA)tipHide();return}if(f[0]===tipA)return;tipHide();tipA=f[0];tipT=setTimeout(()=>{if(!document.contains(f[0]))return;tipEl.innerHTML=tipHtml(f[1]);tipPlace(f[0])},250)});
+gt.addEventListener('mouseleave',tipHide);addEventListener('scroll',tipHide,true);
 window.onLive=()=>{if(!cw)W=liveW();blui();wbox();draw()};
 wbox();draw();initSync();
 };
