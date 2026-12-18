@@ -328,6 +328,34 @@
 }
 },
 {
+"name": "Dreamless Sky Epaulets",
+"slot": "Shoulders",
+"kind": "item",
+"ranks": {},
+"source": "Raids - Boss not known yet",
+"link": "https://forever.warcraftdb.com/data/item/278441",
+"holy": {
+"stats": "13 Stamina, 18 Intellect / 1% Hit Chance, 20 Spell Power",
+"difficulty": "Raid"
+},
+"shadow": {
+"stats": "13 Stamina, 18 Intellect / 1% Hit Chance, 20 Spell Power",
+"difficulty": "Raid"
+}
+},
+{
+"name": "Lucid Slumber Leggings",
+"slot": "Legs",
+"kind": "item",
+"ranks": {},
+"source": "Raids - Boss not known yet",
+"link": "https://forever.warcraftdb.com/data/item/278448",
+"holy": {
+"stats": "19 Stamina, 17 Intellect, 27 Spirit / 35 Healing Power",
+"difficulty": "Raid"
+}
+},
+{
 "name": "Whisperchain Amulet",
 "slot": "Neck",
 "kind": "item",
@@ -512,6 +540,18 @@
 "link": "https://forever.warcraftdb.com/data/item/278546",
 "shadow": {
 "stats": "13 Stamina, 10 Intellect / 1% Crit Strike Chance, 3 Spell Pierce",
+"difficulty": "Raid"
+}
+},
+{
+"name": "Sash of the Broodmother",
+"slot": "Waist",
+"kind": "item",
+"ranks": {},
+"source": "Raids - Boss not known yet",
+"link": "https://forever.warcraftdb.com/data/item/278548",
+"holy": {
+"stats": "16 Stamina, 15 Spirit, 10 Fire Resistance / 42 Healing Power",
 "difficulty": "Raid"
 }
 },
@@ -708,6 +748,174 @@
 "link": "https://forever.warcraftdb.com/data/item/280213",
 "holy": {
 "stats": "9 Stamina, 8 Intellect / 37 Healing Power, Effect: Resist Fear 05",
+"difficulty": "Raid"
+}
+},
+{
+"name": "Robes of Conviction",
+"slot": "Chest",
+"kind": "item",
+"ranks": {},
+"source": "Hyjal Summit - The Wild King (tier token)",
+"link": "https://forever.warcraftdb.com/data/item/280912",
+"holy": {
+"stats": "20 Stamina, 15 Intellect, 15 Spirit, 10 Nature Resistance / 1% Crit Strike Chance, 37 Healing Power",
+"difficulty": "Raid"
+}
+},
+{
+"name": "Handguards of Conviction",
+"slot": "Hands",
+"kind": "item",
+"ranks": {},
+"source": "The Barrow Deeps - Ravus (tier token)",
+"link": "https://forever.warcraftdb.com/data/item/280913",
+"holy": {
+"stats": "16 Stamina, 13 Intellect, 12 Spirit, 7 Nature Resistance / 5 Mana Per 5 Seconds, 22 Healing Power",
+"difficulty": "Raid"
+}
+},
+{
+"name": "Boots of Conviction",
+"slot": "Feet",
+"kind": "item",
+"ranks": {},
+"source": "Hyjal Summit - Tracker Stillwind (tier token)",
+"link": "https://forever.warcraftdb.com/data/item/280914",
+"holy": {
+"stats": "16 Stamina, 23 Intellect, 7 Nature Resistance / 26 Healing Power",
+"difficulty": "Raid"
+}
+},
+{
+"name": "Leggings of Conviction",
+"slot": "Legs",
+"kind": "item",
+"ranks": {},
+"source": "Raids - Boss not known yet",
+"link": "https://forever.warcraftdb.com/data/item/280915",
+"holy": {
+"stats": "20 Stamina, 17 Intellect, 21 Spirit, 10 Nature Resistance / 35 Healing Power",
+"difficulty": "Raid"
+}
+},
+{
+"name": "Pauldrons of Conviction",
+"slot": "Shoulders",
+"kind": "item",
+"ranks": {},
+"source": "Hyjal Summit - Kathris the Haunted (tier token)",
+"link": "https://forever.warcraftdb.com/data/item/280917",
+"holy": {
+"stats": "16 Stamina, 12 Intellect, 14 Spirit, 7 Nature Resistance / 35 Healing Power",
+"difficulty": "Raid"
+}
+},
+{
+"name": "Halo of Conviction",
+"slot": "Head",
+"kind": "item",
+"ranks": {},
+"source": "Raids - Boss not known yet",
+"link": "https://forever.warcraftdb.com/data/item/280918",
+"holy": {
+"stats": "21 Stamina, 20 Intellect, 14 Spirit, 10 Nature Resistance / 40 Healing Power",
+"difficulty": "Raid"
+}
+},
+{
+"name": "Garb of Conviction",
+"slot": "Chest",
+"kind": "item",
+"ranks": {},
+"source": "Hyjal Summit - The Wild King (tier token)",
+"link": "https://forever.warcraftdb.com/data/item/280919",
+"holy": {
+"stats": "21 Stamina, 16 Intellect, 10 Nature Resistance / 1.7% Hit Chance, 23 Spell Power",
+"difficulty": "Raid"
+},
+"shadow": {
+"stats": "21 Stamina, 16 Intellect, 10 Nature Resistance / 1.7% Hit Chance, 23 Spell Power",
+"difficulty": "Raid"
+}
+},
+{
+"name": "Gloves of Conviction",
+"slot": "Hands",
+"kind": "item",
+"ranks": {},
+"source": "The Barrow Deeps - Ravus (tier token)",
+"link": "https://forever.warcraftdb.com/data/item/280920",
+"holy": {
+"stats": "16 Stamina, 12 Intellect, 7 Nature Resistance / 6 Spell Pierce, 12 Spell Power",
+"difficulty": "Raid"
+},
+"shadow": {
+"stats": "16 Stamina, 12 Intellect, 7 Nature Resistance / 6 Spell Pierce, 12 Spell Power",
+"difficulty": "Raid"
+}
+},
+{
+"name": "Treads of Conviction",
+"slot": "Feet",
+"kind": "item",
+"ranks": {},
+"source": "Hyjal Summit - Tracker Stillwind (tier token)",
+"link": "https://forever.warcraftdb.com/data/item/280921",
+"holy": {
+"stats": "16 Stamina, 13 Intellect, 12 Spirit, 7 Nature Resistance / 1% Hit Chance, 14 Spell Power",
+"difficulty": "Raid"
+},
+"shadow": {
+"stats": "16 Stamina, 13 Intellect, 12 Spirit, 7 Nature Resistance / 1% Hit Chance, 14 Spell Power",
+"difficulty": "Raid"
+}
+},
+{
+"name": "Pants of Conviction",
+"slot": "Legs",
+"kind": "item",
+"ranks": {},
+"source": "Raids - Boss not known yet",
+"link": "https://forever.warcraftdb.com/data/item/280922",
+"holy": {
+"stats": "21 Stamina, 20 Intellect, 11 Spirit, 10 Nature Resistance / 1% Crit Strike Chance, 16 Spell Power",
+"difficulty": "Raid"
+},
+"shadow": {
+"stats": "21 Stamina, 20 Intellect, 11 Spirit, 10 Nature Resistance / 1% Crit Strike Chance, 16 Spell Power",
+"difficulty": "Raid"
+}
+},
+{
+"name": "Mantle of Conviction",
+"slot": "Shoulders",
+"kind": "item",
+"ranks": {},
+"source": "Hyjal Summit - Kathris the Haunted (tier token)",
+"link": "https://forever.warcraftdb.com/data/item/280923",
+"holy": {
+"stats": "16 Stamina, 18 Intellect, 7 Nature Resistance / 1% Hit Chance, 14 Spell Power",
+"difficulty": "Raid"
+},
+"shadow": {
+"stats": "16 Stamina, 18 Intellect, 7 Nature Resistance / 1% Hit Chance, 14 Spell Power",
+"difficulty": "Raid"
+}
+},
+{
+"name": "Crown of Conviction",
+"slot": "Head",
+"kind": "item",
+"ranks": {},
+"source": "Raids - Boss not known yet",
+"link": "https://forever.warcraftdb.com/data/item/280924",
+"holy": {
+"stats": "20 Stamina, 17 Intellect, 10 Nature Resistance / 1.2% Hit Chance, 27 Spell Power",
+"difficulty": "Raid"
+},
+"shadow": {
+"stats": "20 Stamina, 17 Intellect, 10 Nature Resistance / 1.2% Hit Chance, 27 Spell Power",
 "difficulty": "Raid"
 }
 }
