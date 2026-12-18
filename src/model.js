@@ -49,15 +49,19 @@ const DEFAULTS = {
   ],
 };
 
-// Peter's own average over his first 3 raid boss kills (9 to 11 Dec 2026), to compare with the default list
-const MY_ROWS = { fight: 225, litanyUp: 75, rows: [
-  { s:'pom', r:3, n:16, hits:4.1, oh:9, fixed:true },
-  { s:'renew', r:9, n:23, hits:1, oh:27, fixed:false },
-  { s:'fh', r:7, n:16, hits:1, oh:1, fixed:false },
-  { s:'poh', r:4, n:6, hits:5, oh:31, fixed:false },
-  { s:'gh', r:4, n:1, hits:1, oh:0, fixed:false },
-  { s:'gh', r:2, n:2, hits:1, oh:30, fixed:false },
-  { s:'pws', r:10, n:4, hits:1, oh:29, fixed:false },
+// Peter's own average over his 5 boss kills of 13 Dec 2026 (report MPr67zbFYNjWd3Ha: Gharalis, Kathris, Time-Lost
+// Battalion, Sylvestris, Priestess of the Eclipse; average 250 s), to compare with the default list. The rank 1
+// Flash Heal and Lesser Heal rows are the casts he uses to make Prayer of Mending bounce. His first 3 kills
+// (9 to 11 Dec) are described in CLAUDE.md.
+const MY_ROWS = { fight: 250, litanyUp: 50, rows: [
+  { s:'pom', r:3, n:14, hits:4.5, oh:19, fixed:true },
+  { s:'renew', r:9, n:60, hits:1, oh:52, fixed:false },
+  { s:'fh', r:7, n:8, hits:1, oh:11, fixed:false },
+  { s:'fh', r:1, n:2.2, hits:1, oh:40, fixed:false },
+  { s:'lh', r:1, n:3.4, hits:1, oh:55, fixed:false },
+  { s:'poh', r:4, n:2.8, hits:5.1, oh:49, fixed:false },
+  { s:'gh', r:2, n:4, hits:1, oh:54, fixed:false },
+  { s:'pws', r:10, n:2.2, hits:1, oh:5, fixed:false },
 ] };
 
 // Fight types, from the top 5 ranked Holy priest kills on each of the 13 Hyjal Summit bosses (65 kills, 41 priests,
