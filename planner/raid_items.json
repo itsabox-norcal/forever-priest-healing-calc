@@ -516,6 +516,18 @@
 }
 },
 {
+"name": "Matron's Call",
+"slot": "One-Handed Weapons",
+"kind": "item",
+"ranks": {},
+"source": "Raids - Boss not known yet",
+"link": "https://forever.warcraftdb.com/data/item/278551",
+"holy": {
+"stats": "11 Stamina, 10 Spirit / 176 Healing Power, Effect: Matron's Call",
+"difficulty": "Raid"
+}
+},
+{
 "name": "Crown of the Hollow Queen",
 "slot": "Head",
 "kind": "item",
