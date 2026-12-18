@@ -22,7 +22,7 @@ def stats(s):
     o={'hp':0,'int':0,'spi':0,'mp5':0,'crit':0,'fx':0}
     for part in re.split(r' / |, ',s or ''):
         p=part.strip(); m=re.match(r'(\d+(?:\.\d+)?)(%?) (.+)',p)
-        if re.match(r'(Use:|Your casts|but reduce|Dying|Fade|\d+% Chance on)',p): o['fx']=1; continue
+        if re.match(r'(Use:|Effect:|Your casts|but reduce|Dying|Fade|\d+% Chance on)',p): o['fx']=1; continue
         if not m: continue
         v=float(m.group(1)); t=m.group(3).lower()
         if t.startswith('healing power') or t.startswith('spell power') or t.startswith('spell damage'): o['hp']+=v   # on the healing sheet, 'Spell Damage' means damage and healing
@@ -36,7 +36,7 @@ def stats_sh(s):
     o={'sd':0,'int':0,'spi':0,'crit':0,'hit':0,'pen':0,'mp5':0,'fx':0}
     for part in re.split(r' / |, ',s or ''):
         p=part.strip(); m=re.match(r'(-?\d+(?:\.\d+)?)(%?) (.+)',p)
-        if re.match(r'(On Use|Use:|Chance on|Harmful)',p): o['fx']=1; continue
+        if re.match(r'(On Use|Use:|Effect:|Chance on|Harmful)',p): o['fx']=1; continue
         if not m: continue
         v=float(m.group(1)); t=m.group(3).lower()
         if re.match(r'(spell damage|shadow power|spell power)',t):
@@ -60,11 +60,8 @@ items.append({'name':'Virtuous Cord','slot':'Waist','kind':'item','ranks':{'shad
 # Added by hand at Peter's request; stats from the wowsims item database (item 11928).
 items.append({'name':"Thaurissan's Royal Scepter",'slot':'Off-Hands','kind':'item','ranks':{},'source':'Blackrock Depths - Emperor Dagran Thaurissan','link':'https://forever.warcraftdb.com/data/item/11928',
   'holy':{'stats':'7 Stamina, 6 Intellect, 10 Spirit / 22 Healing Power','difficulty':'Medium'}})
-# Raid drops added by hand at Peter's request (13 Dec 2026, both dropped in his raid); stats from his tooltips, matching the wowsims item database (items 279487 and 278434). Boss not known yet.
-items.append({'name':'Shoulders of the First Priestess','slot':'Shoulders','kind':'item','ranks':{},'source':'Raids - Boss not known yet','link':'https://forever.warcraftdb.com/data/item/279487',
-  'holy':{'stats':'16 Stamina, 24 Spirit / 35 Healing Power','difficulty':'Hard'}})
-items.append({'name':'Specterskin Bracers','slot':'Wrists','kind':'item','ranks':{},'source':'Raids - Boss not known yet','link':'https://forever.warcraftdb.com/data/item/278434',
-  'holy':{'stats':'10 Stamina, 13 Spirit, 10 Shadow Resistance / 26 Healing Power','difficulty':'Hard'}})
+# Raid drops (Hyjal Summit, The Barrow Deeps) a priest can use: made by raid_loot.py from Wowhead's loot lists and the wowsims item stats. Added 17 Dec 2026 at Peter's request.
+items+=json.load(open(os.path.join(HERE,'raid_items.json')))
 DROP=re.compile(r"(^|/|\s)(Master's|Eternal)\s|of Shadow Wrath",re.I)
 items=[i for i in items if not (DROP.search(i['name']) and 'Wand of Eternal Light' not in i['name'])]
 # Items Peter wants kept in the slot lists but left out of the "Where your upgrades are" table and counts.
