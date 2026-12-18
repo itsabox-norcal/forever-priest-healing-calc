@@ -12,6 +12,118 @@
 }
 },
 {
+"name": "Pants of Conviction",
+"slot": "Legs",
+"kind": "item",
+"ranks": {},
+"source": "Guardians of Hyjal reputation craft",
+"link": "https://forever.warcraftdb.com/data/item/273920",
+"holy": {
+"stats": "20 Stamina, 18 Intellect, 10 Spirit, 9 Nature Resistance / 1% Crit Strike Chance, 15 Spell Power",
+"difficulty": "Raid"
+},
+"shadow": {
+"stats": "20 Stamina, 18 Intellect, 10 Spirit, 9 Nature Resistance / 1% Crit Strike Chance, 15 Spell Power",
+"difficulty": "Raid"
+}
+},
+{
+"name": "Gloves of Conviction",
+"slot": "Hands",
+"kind": "item",
+"ranks": {},
+"source": "Guardians of Hyjal reputation craft",
+"link": "https://forever.warcraftdb.com/data/item/273921",
+"holy": {
+"stats": "15 Stamina, 11 Intellect, 7 Nature Resistance / 5 Spell Pierce, 11 Spell Power",
+"difficulty": "Raid"
+},
+"shadow": {
+"stats": "15 Stamina, 11 Intellect, 7 Nature Resistance / 5 Spell Pierce, 11 Spell Power",
+"difficulty": "Raid"
+}
+},
+{
+"name": "Mantle of Conviction",
+"slot": "Shoulders",
+"kind": "item",
+"ranks": {},
+"source": "Guardians of Hyjal reputation craft",
+"link": "https://forever.warcraftdb.com/data/item/273922",
+"holy": {
+"stats": "14 Stamina, 17 Intellect, 7 Nature Resistance / 0.9% Hit Chance, 13 Spell Power",
+"difficulty": "Raid"
+},
+"shadow": {
+"stats": "14 Stamina, 17 Intellect, 7 Nature Resistance / 0.9% Hit Chance, 13 Spell Power",
+"difficulty": "Raid"
+}
+},
+{
+"name": "Treads of Conviction",
+"slot": "Feet",
+"kind": "item",
+"ranks": {},
+"source": "Guardians of Hyjal reputation craft",
+"link": "https://forever.warcraftdb.com/data/item/273923",
+"holy": {
+"stats": "14 Stamina, 12 Intellect, 11 Spirit, 7 Nature Resistance / 0.9% Hit Chance, 13 Spell Power",
+"difficulty": "Raid"
+},
+"shadow": {
+"stats": "14 Stamina, 12 Intellect, 11 Spirit, 7 Nature Resistance / 0.9% Hit Chance, 13 Spell Power",
+"difficulty": "Raid"
+}
+},
+{
+"name": "Leggings of Conviction",
+"slot": "Legs",
+"kind": "item",
+"ranks": {},
+"source": "Guardians of Hyjal reputation craft",
+"link": "https://forever.warcraftdb.com/data/item/273924",
+"holy": {
+"stats": "19 Stamina, 16 Intellect, 20 Spirit, 9 Nature Resistance / 33 Healing Power",
+"difficulty": "Raid"
+}
+},
+{
+"name": "Handguards of Conviction",
+"slot": "Hands",
+"kind": "item",
+"ranks": {},
+"source": "Guardians of Hyjal reputation craft",
+"link": "https://forever.warcraftdb.com/data/item/273925",
+"holy": {
+"stats": "14 Stamina, 12 Intellect, 11 Spirit, 7 Nature Resistance / 5 Mana Per 5 Seconds, 20 Healing Power",
+"difficulty": "Raid"
+}
+},
+{
+"name": "Pauldrons of Conviction",
+"slot": "Shoulders",
+"kind": "item",
+"ranks": {},
+"source": "Guardians of Hyjal reputation craft",
+"link": "https://forever.warcraftdb.com/data/item/273926",
+"holy": {
+"stats": "15 Stamina, 11 Intellect, 13 Spirit, 7 Nature Resistance / 32 Healing Power",
+"difficulty": "Raid"
+}
+},
+{
+"name": "Boots of Conviction",
+"slot": "Feet",
+"kind": "item",
+"ranks": {},
+"source": "Guardians of Hyjal reputation craft",
+"link": "https://forever.warcraftdb.com/data/item/273927",
+"holy": {
+"stats": "14 Stamina, 21 Intellect, 7 Nature Resistance / 24 Healing Power",
+"difficulty": "Raid"
+}
+},
+{
 "name": "Moonwoven Leggings",
 "slot": "Legs",
 "kind": "item",
@@ -676,6 +788,18 @@
 }
 },
 {
+"name": "Fel Cape",
+"slot": "Cloak",
+"kind": "item",
+"ranks": {},
+"source": "Tailoring BOE craft",
+"link": "https://forever.warcraftdb.com/data/item/279269",
+"shadow": {
+"stats": "16 Stamina / 1% Crit Strike Chance, 15 Shadow Power",
+"difficulty": "Raid"
+}
+},
+{
 "name": "Shawl of the Seventh Vision",
 "slot": "Head",
 "kind": "item",
@@ -788,54 +912,6 @@
 }
 },
 {
-"name": "Handguards of Conviction",
-"slot": "Hands",
-"kind": "item",
-"ranks": {},
-"source": "Guardians of Hyjal reputation craft",
-"link": "https://forever.warcraftdb.com/data/item/280913",
-"holy": {
-"stats": "16 Stamina, 13 Intellect, 12 Spirit, 7 Nature Resistance / 5 Mana Per 5 Seconds, 22 Healing Power",
-"difficulty": "Raid"
-}
-},
-{
-"name": "Boots of Conviction",
-"slot": "Feet",
-"kind": "item",
-"ranks": {},
-"source": "Guardians of Hyjal reputation craft",
-"link": "https://forever.warcraftdb.com/data/item/280914",
-"holy": {
-"stats": "16 Stamina, 23 Intellect, 7 Nature Resistance / 26 Healing Power",
-"difficulty": "Raid"
-}
-},
-{
-"name": "Leggings of Conviction",
-"slot": "Legs",
-"kind": "item",
-"ranks": {},
-"source": "Guardians of Hyjal reputation craft",
-"link": "https://forever.warcraftdb.com/data/item/280915",
-"holy": {
-"stats": "20 Stamina, 17 Intellect, 21 Spirit, 10 Nature Resistance / 35 Healing Power",
-"difficulty": "Raid"
-}
-},
-{
-"name": "Pauldrons of Conviction",
-"slot": "Shoulders",
-"kind": "item",
-"ranks": {},
-"source": "Guardians of Hyjal reputation craft",
-"link": "https://forever.warcraftdb.com/data/item/280917",
-"holy": {
-"stats": "16 Stamina, 12 Intellect, 14 Spirit, 7 Nature Resistance / 35 Healing Power",
-"difficulty": "Raid"
-}
-},
-{
 "name": "Halo of Conviction",
 "slot": "Head",
 "kind": "item",
@@ -860,70 +936,6 @@
 },
 "shadow": {
 "stats": "21 Stamina, 16 Intellect, 10 Nature Resistance / 1.7% Hit Chance, 23 Spell Power",
-"difficulty": "Raid"
-}
-},
-{
-"name": "Gloves of Conviction",
-"slot": "Hands",
-"kind": "item",
-"ranks": {},
-"source": "Guardians of Hyjal reputation craft",
-"link": "https://forever.warcraftdb.com/data/item/280920",
-"holy": {
-"stats": "16 Stamina, 12 Intellect, 7 Nature Resistance / 6 Spell Pierce, 12 Spell Power",
-"difficulty": "Raid"
-},
-"shadow": {
-"stats": "16 Stamina, 12 Intellect, 7 Nature Resistance / 6 Spell Pierce, 12 Spell Power",
-"difficulty": "Raid"
-}
-},
-{
-"name": "Treads of Conviction",
-"slot": "Feet",
-"kind": "item",
-"ranks": {},
-"source": "Guardians of Hyjal reputation craft",
-"link": "https://forever.warcraftdb.com/data/item/280921",
-"holy": {
-"stats": "16 Stamina, 13 Intellect, 12 Spirit, 7 Nature Resistance / 1% Hit Chance, 14 Spell Power",
-"difficulty": "Raid"
-},
-"shadow": {
-"stats": "16 Stamina, 13 Intellect, 12 Spirit, 7 Nature Resistance / 1% Hit Chance, 14 Spell Power",
-"difficulty": "Raid"
-}
-},
-{
-"name": "Pants of Conviction",
-"slot": "Legs",
-"kind": "item",
-"ranks": {},
-"source": "Guardians of Hyjal reputation craft",
-"link": "https://forever.warcraftdb.com/data/item/280922",
-"holy": {
-"stats": "21 Stamina, 20 Intellect, 11 Spirit, 10 Nature Resistance / 1% Crit Strike Chance, 16 Spell Power",
-"difficulty": "Raid"
-},
-"shadow": {
-"stats": "21 Stamina, 20 Intellect, 11 Spirit, 10 Nature Resistance / 1% Crit Strike Chance, 16 Spell Power",
-"difficulty": "Raid"
-}
-},
-{
-"name": "Mantle of Conviction",
-"slot": "Shoulders",
-"kind": "item",
-"ranks": {},
-"source": "Guardians of Hyjal reputation craft",
-"link": "https://forever.warcraftdb.com/data/item/280923",
-"holy": {
-"stats": "16 Stamina, 18 Intellect, 7 Nature Resistance / 1% Hit Chance, 14 Spell Power",
-"difficulty": "Raid"
-},
-"shadow": {
-"stats": "16 Stamina, 18 Intellect, 7 Nature Resistance / 1% Hit Chance, 14 Spell Power",
 "difficulty": "Raid"
 }
 },
