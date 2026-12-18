@@ -664,6 +664,18 @@
 }
 },
 {
+"name": "Torch of Light",
+"slot": "Wands",
+"kind": "item",
+"ranks": {},
+"source": "Enchanting craft",
+"link": "https://forever.warcraftdb.com/data/item/279246",
+"holy": {
+"stats": "11 Spirit / 17 Healing Power",
+"difficulty": "Raid"
+}
+},
+{
 "name": "Shawl of the Seventh Vision",
 "slot": "Head",
 "kind": "item",
