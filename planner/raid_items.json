@@ -1,5 +1,17 @@
 [
 {
+"name": "Twisted Bough of the World Tree",
+"slot": "Two-Handed Weapons",
+"kind": "item",
+"ranks": {},
+"source": "Raids - Boss not known yet",
+"link": "https://forever.warcraftdb.com/data/item/266151",
+"holy": {
+"stats": "10 Stamina, 36 Intellect, 15 Spirit / 169 Healing Power, Effect: not named in the data",
+"difficulty": "Raid"
+}
+},
+{
 "name": "Moonwoven Leggings",
 "slot": "Legs",
 "kind": "item",

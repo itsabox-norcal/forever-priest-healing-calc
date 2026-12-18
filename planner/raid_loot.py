@@ -29,7 +29,7 @@ for k,(zone,boss) in sorted(src.items(),key=lambda kv:int(kv[0])):
     st=it['scalingOptions']['0'].get('stats',{}); g=lambda i: st.get(str(i),0)
     if any(st.get(m) for m in MELEE): continue
     heal,dmg,shadow=g(4),g(5),g(11)
-    fx=[e.get('buffName','effect').split(' (')[0] for e in it.get('itemEffects',[])]
+    fx=[(e.get('buffName','').split(' (')[0].strip() or 'not named in the data') for e in it.get('itemEffects',[])]
     base=[]
     for i,name in ((2,'Stamina'),(3,'Intellect'),(13,'Spirit')):
         if g(i): base.append('%d %s'%(g(i),name))
