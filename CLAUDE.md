@@ -13,6 +13,7 @@ One page with two tabs since 11 Dec 2026 (Peter asked to merge the calculator an
 - `build.js`: writes `dist/index.html` from all of the above. Run `npm run build` (it runs `planner/build.py` first).
 - `test/tooltips.test.js`: checks the model against tooltips Peter read in game. Run `npm test` after every model change. It must pass.
 - `dist/index.html`: the built page. After any change: `npm test`, `npm run build`, republish to the artifact above.
+- `planner/raid_items.json`: raid drops a priest can use (Hyjal Summit and The Barrow Deeps, 52 items, added 17 Dec 2026 at Peter's request), made by `planner/raid_loot.py` from `planner/raid_sources.json` (item ID to raid and boss, read from Wowhead Forever's Hyjal Summit rewards guide and zone pages) and the wowsims item stats. They have no sheet rank, so they rank by weights only. Left out: raid trinkets (all use or proc effects), tier tokens and a few items the wowsims data has no stats for. Wowhead shows a human check after about 35 quick page fetches, so read the guide and zone pages, not every item page.
 - `planner/items.json`: every item from both community sheets (healing priest and shadow priest), already extracted (slot, source, stats, each sheet's rank). `planner/item_ids.json`: item and spell IDs from the wowsims game data, used to link each item to `wowhead.com/forever/item=<id>`; items without an ID link to a Wowhead search. `planner/parse_sheets.py`: reference only, how `items.json` was made.
 
 ## The Gear planner tab

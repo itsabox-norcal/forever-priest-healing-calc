@@ -13,16 +13,18 @@
 #where td.c{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:16px;text-align:center;width:90px} #where th.c{text-align:center}
 #where tr.src{cursor:pointer} #where tr.src:hover td{background:var(--bg)} #where tr.src td:first-child{font-weight:600}
 #where tr.det td{padding:4px 8px 12px 26px;border-bottom:1px solid var(--line)} #where .it{display:flex;flex-wrap:wrap;gap:4px 10px;padding:3px 0;font-size:14px}
-#where .it .sl{color:var(--muted);min-width:92px} #where h3{margin:18px 0 6px} .zero td{color:var(--muted)}
+#where .it .sl{color:var(--muted);min-width:92px} #where h3{margin:18px 0 6px} #where .wh{display:flex;align-items:center;gap:8px;width:100%;background:none;border:none;padding:2px;cursor:pointer;text-align:left;color:inherit} #where .wh:hover{background:var(--bg)} #where .wh .ar{font-size:14px;width:14px} #where .wh .ct{font-size:13px;font-family:var(--body)} .zero td{color:var(--muted)}
 .barwrap{display:flex;height:8px;border-radius:4px;overflow:hidden;background:var(--line);min-width:8px} .barwrap i{display:block;height:100%} .barwrap .bh{background:var(--heal)} .barwrap .bd{background:var(--shadow)} .barwrap .bb{background:var(--good)}
 </style>
 <section class="panel" id="where">
-  <h2>Where Your Upgrades Are</h2>
+  <button class="wh" id="w-head" aria-expanded="true"><span class="ar" id="w-ar">&#9662;</span><h2>Where Your Upgrades Are</h2><span class="ct muted" id="w-ct"></span></button>
+  <div id="w-body">
   <p class="muted" style="margin:6px 0 0">An item counts as an upgrade when it ranks above the best one you own in that slot on the list. Rings and trinkets count against your second best, since you wear two. Click a row to see the items. Enchants are left out of the counts.</p>
-  <h3>Dungeons</h3>
+  <h3>Dungeons and Raids</h3>
   <div class="scroll"><table><thead><tr><th>Source</th><th class="c h-ink">Healing</th><th class="c d-ink">Shadow</th><th class="c">Both Specs</th><th class="c">Items</th><th style="width:22%"></th></tr></thead><tbody id="w-dungeon"></tbody></table></div>
   <h3>Everything Else</h3>
   <div class="scroll"><table><thead><tr><th>Source</th><th class="c h-ink">Healing</th><th class="c d-ink">Shadow</th><th class="c">Both Specs</th><th class="c">Items</th><th style="width:22%"></th></tr></thead><tbody id="w-other"></tbody></table></div>
+  </div>
 </section>
 
 <style>
@@ -86,6 +88,7 @@ function draw(){
   const groups={};for(const d of DATA){if(d.k!=='item'||d.x)continue;const g=groups[d.t+'|'+d.g]||(groups[d.t+'|'+d.g]={t:d.t,g:d.g,items:[]});g.items.push(d)}
   const rows=Object.values(groups).map(g=>{const h=g.items.filter(upH),s=g.items.filter(upD),both=h.filter(x=>s.includes(x));return Object.assign(g,{h:h.length,d:s.length,both:both.length,tot:new Set([...h,...s]).size})}).sort((a,b)=>b.tot-a.tot||b.h-a.h||a.g.localeCompare(b.g));
   const max=Math.max(1,...rows.map(r=>r.tot));
+  {const ws=shut.has('@where'),th=rows.reduce((n,r)=>n+r.h,0),td=rows.reduce((n,r)=>n+r.d,0);$('#w-body').hidden=ws;$('#w-head').setAttribute('aria-expanded',String(!ws));$('#w-ar').innerHTML=ws?'&#9656;':'&#9662;';$('#w-ct').textContent=th+' healing and '+td+' shadow upgrades left'}
   for(const typ of ['dungeon','other']){const tb=$('#w-'+typ);tb.innerHTML='';
     for(const r of rows.filter(x=>x.t===typ)){const k=r.t+'|'+r.g,tr=el('tr',{class:'src'+(r.tot?'':' zero'),tabindex:0},`<td>${open.has(k)?'&#9662;':'&#9656;'} ${esc(r.g)}</td><td class="c h-ink">${r.h}</td><td class="c d-ink">${r.d}</td><td class="c">${r.both}</td><td class="c">${r.tot}</td><td><div class="barwrap" style="width:${100*r.tot/max}%"><i class="bh" style="flex:${r.h-r.both}"></i><i class="bb" style="flex:${r.both}"></i><i class="bd" style="flex:${r.d-r.both}"></i></div></td>`);
       const tog=()=>{open.has(k)?open.delete(k):open.add(k);draw()};tr.addEventListener('click',tog);tr.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tog()}});tb.appendChild(tr);
@@ -102,7 +105,7 @@ function draw(){
     const its=list.filter(d=>d.k==='item'),nh=its.filter(upH).length,nd=its.filter(upD).length;hd.innerHTML=`<span class="ar">${isShut?'&#9656;':'&#9662;'}</span><h3>${esc(s)}</h3><span class="ct muted">${nh} healing and ${nd} shadow upgrades left</span>`;hd.addEventListener('click',()=>{shut.has(s)?shut.delete(s):shut.add(s);draw()});box.appendChild(hd);tb.appendChild(tbody);sc.appendChild(tb);if(!isShut)box.appendChild(sc);body.appendChild(box)}
   save();
 }
-$('#exp-all').addEventListener('click',()=>{shut.clear();draw()});$('#col-all').addEventListener('click',()=>{shut=new Set(SLOTS);draw()});
+$('#exp-all').addEventListener('click',()=>{for(const s of SLOTS)shut.delete(s);draw()});$('#col-all').addEventListener('click',()=>{const w=shut.has('@where');shut=new Set(SLOTS);if(w)shut.add('@where');draw()});$('#w-head').addEventListener('click',()=>{shut.has('@where')?shut.delete('@where'):shut.add('@where');draw()});
 const j=$('#jump');for(const s of SLOTS){const a=el('a',{href:'#slot-'+s.replace(/[^a-z]/gi,'')},esc(s.replace(' Weapons','')));a.addEventListener('click',()=>{if(shut.has(s)){shut.delete(s);draw()}});j.appendChild(a)}
 window.onLive=()=>{if(!cw)W=liveW();blui();wbox();draw()};
 wbox();draw();initSync();

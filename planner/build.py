@@ -22,7 +22,7 @@ def stats(s):
     o={'hp':0,'int':0,'spi':0,'mp5':0,'crit':0,'fx':0}
     for part in re.split(r' / |, ',s or ''):
         p=part.strip(); m=re.match(r'(\d+(?:\.\d+)?)(%?) (.+)',p)
-        if re.match(r'(Use:|Your casts|but reduce|Dying|Fade|\d+% Chance on)',p): o['fx']=1; continue
+        if re.match(r'(Use:|Effect:|Your casts|but reduce|Dying|Fade|\d+% Chance on)',p): o['fx']=1; continue
         if not m: continue
         v=float(m.group(1)); t=m.group(3).lower()
         if t.startswith('healing power') or t.startswith('spell power') or t.startswith('spell damage'): o['hp']+=v   # on the healing sheet, 'Spell Damage' means damage and healing
@@ -36,7 +36,7 @@ def stats_sh(s):
     o={'sd':0,'int':0,'spi':0,'crit':0,'hit':0,'pen':0,'mp5':0,'fx':0}
     for part in re.split(r' / |, ',s or ''):
         p=part.strip(); m=re.match(r'(-?\d+(?:\.\d+)?)(%?) (.+)',p)
-        if re.match(r'(On Use|Use:|Chance on|Harmful)',p): o['fx']=1; continue
+        if re.match(r'(On Use|Use:|Effect:|Chance on|Harmful)',p): o['fx']=1; continue
         if not m: continue
         v=float(m.group(1)); t=m.group(3).lower()
         if re.match(r'(spell damage|shadow power|spell power)',t):
@@ -60,11 +60,13 @@ items.append({'name':'Virtuous Cord','slot':'Waist','kind':'item','ranks':{'shad
 # Added by hand at Peter's request; stats from the wowsims item database (item 11928).
 items.append({'name':"Thaurissan's Royal Scepter",'slot':'Off-Hands','kind':'item','ranks':{},'source':'Blackrock Depths - Emperor Dagran Thaurissan','link':'https://forever.warcraftdb.com/data/item/11928',
   'holy':{'stats':'7 Stamina, 6 Intellect, 10 Spirit / 22 Healing Power','difficulty':'Medium'}})
+# Raid drops (Hyjal Summit, The Barrow Deeps) a priest can use: made by raid_loot.py from Wowhead's loot lists and the wowsims item stats. Added 17 Dec 2026 at Peter's request.
+items+=json.load(open(os.path.join(HERE,'raid_items.json')))
 DROP=re.compile(r"(^|/|\s)(Master's|Eternal)\s|of Shadow Wrath",re.I)
 items=[i for i in items if not (DROP.search(i['name']) and 'Wand of Eternal Light' not in i['name'])]
 # Items Peter wants kept in the slot lists but left out of the "Where your upgrades are" table and counts.
 NOUP={'redemption'}
-DROP2=re.compile(r"cassandra's grace|earthenweave crown|tearfall bracers of healing|flameweave cuffs of healing|revelosh'?s? gloves of healing|crimson felt hat|felcloth hood|brewmancer nightcap|rosewine circle|glowing brightwood staff|archivist cape of healing|embrace of the wind serpent|orb of the darkmoon|tooth of gnarr|glowing eye of mordresh|theramore.*wraps|briny sash|earthenweave cord|gilded waistcord|mooncloth leggings|outrider's silk leggings / sentinel|premier mooncloth boots|runed ring.*healing|green lens of healing|earthenweave cuffs|oblivion's touch|drakestone of healing|shaper's robe|black horn necklace",re.I)   # removed at Peter's request
+DROP2=re.compile(r"cassandra's grace|earthenweave crown|tearfall bracers of healing|flameweave cuffs of healing|revelosh'?s? gloves of healing|crimson felt hat|felcloth hood|brewmancer nightcap|rosewine circle|glowing brightwood staff|archivist cape of healing|embrace of the wind serpent|orb of the darkmoon|tooth of gnarr|glowing eye of mordresh|theramore.*wraps|briny sash|earthenweave cord|gilded waistcord|mooncloth leggings|outrider's silk leggings / sentinel|premier mooncloth boots|runed ring.*healing|green lens of healing|earthenweave cuffs|oblivion's touch|drakestone of healing|shaper's robe|black horn necklace|quel'dorai channeling rod|guiding stave of wisdom|stormcloth vest|robes of the exalted|argent shoulders|premier mooncloth mantle|verek's loyal wraps|wyrmthalak's shackles|mooncloth shoulders|earthenweave mantle|nethergeld shoulders|mantle of lost hope|mantle of the scarlet crusade",re.I)   # removed at Peter's request (Mantle of the Scarlet Crusade was added by hand on 13 Dec 2026 and hidden again the same day)
 items=[i for i in items if not DROP2.search(i['name'])]
 # Removed at Peter's request: anything that needs Exalted with a battleground faction.
 PVP_EX=lambda s: bool(re.search(r'exalted',s or '',re.I) and re.search(r'warsong|alterac|arathi',s or '',re.I))

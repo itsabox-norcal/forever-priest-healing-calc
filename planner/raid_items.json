@@ -1,0 +1,702 @@
+[
+{
+"name": "Moonwoven Leggings",
+"slot": "Legs",
+"kind": "item",
+"ranks": {},
+"source": "Hyjal Summit - Bandalar",
+"link": "https://forever.warcraftdb.com/data/item/278203",
+"holy": {
+"stats": "22 Stamina, 15 Intellect / 12 Mana Per 5 Seconds, 22 Healing Power",
+"difficulty": "Raid"
+}
+},
+{
+"name": "Moonwake Bands",
+"slot": "Wrists",
+"kind": "item",
+"ranks": {},
+"source": "Hyjal Summit - Bandalar",
+"link": "https://forever.warcraftdb.com/data/item/278210",
+"holy": {
+"stats": "10 Stamina, 10 Intellect, 12 Spirit / 15 Spell Power",
+"difficulty": "Raid"
+},
+"shadow": {
+"stats": "10 Stamina, 10 Intellect, 12 Spirit / 15 Spell Power",
+"difficulty": "Raid"
+}
+},
+{
+"name": "Fang of the Forlorn",
+"slot": "One-Handed Weapons",
+"kind": "item",
+"ranks": {},
+"source": "Hyjal Summit - Elder Minderel",
+"link": "https://forever.warcraftdb.com/data/item/278223",
+"holy": {
+"stats": "13 Stamina, 12 Spirit / 176 Healing Power",
+"difficulty": "Raid"
+}
+},
+{
+"name": "Wand of Forgotten Wails",
+"slot": "Wands",
+"kind": "item",
+"ranks": {},
+"source": "Hyjal Summit - Old Gloomlurker",
+"link": "https://forever.warcraftdb.com/data/item/278226",
+"holy": {
+"stats": "5 Stamina, 7 Intellect / 13 Spell Power",
+"difficulty": "Raid"
+},
+"shadow": {
+"stats": "5 Stamina, 7 Intellect / 13 Spell Power",
+"difficulty": "Raid"
+}
+},
+{
+"name": "Soulrip Staff",
+"slot": "Two-Handed Weapons",
+"kind": "item",
+"ranks": {},
+"source": "Hyjal Summit - Kathris the Haunted",
+"link": "https://forever.warcraftdb.com/data/item/278229",
+"holy": {
+"stats": "21 Stamina, 15 Intellect, 31 Spirit / 94 Spell Power, Effect: Soulrip",
+"difficulty": "Raid"
+},
+"shadow": {
+"stats": "21 Stamina, 15 Intellect, 31 Spirit / 94 Spell Power, Effect: Soulrip",
+"difficulty": "Raid"
+}
+},
+{
+"name": "Robe of Withered Boughs",
+"slot": "Chest",
+"kind": "item",
+"ranks": {},
+"source": "Hyjal Summit - Ancient of Decay",
+"link": "https://forever.warcraftdb.com/data/item/278236",
+"holy": {
+"stats": "20 Stamina, 17 Intellect / 30 Spell Power, Effect: Resist Snare/Root 15",
+"difficulty": "Raid"
+},
+"shadow": {
+"stats": "20 Stamina, 17 Intellect / 30 Spell Power, Effect: Resist Snare/Root 15",
+"difficulty": "Raid"
+}
+},
+{
+"name": "Hood of Twisted Renewal",
+"slot": "Head",
+"kind": "item",
+"ranks": {},
+"source": "Hyjal Summit - Ancient of Decay",
+"link": "https://forever.warcraftdb.com/data/item/278247",
+"holy": {
+"stats": "21 Intellect, 21 Spirit / 2% Crit Strike Chance",
+"difficulty": "Raid"
+},
+"shadow": {
+"stats": "21 Intellect, 21 Spirit / 2% Crit Strike Chance",
+"difficulty": "Raid"
+}
+},
+{
+"name": "Footwraps of the Fallen Watch",
+"slot": "Feet",
+"kind": "item",
+"ranks": {},
+"source": "Hyjal Summit - Time-Lost Battalion",
+"link": "https://forever.warcraftdb.com/data/item/278254",
+"holy": {
+"stats": "20 Stamina, 14 Spirit / 19 Spell Power",
+"difficulty": "Raid"
+},
+"shadow": {
+"stats": "20 Stamina, 14 Spirit / 19 Spell Power",
+"difficulty": "Raid"
+}
+},
+{
+"name": "Spritewing Mantle",
+"slot": "Shoulders",
+"kind": "item",
+"ranks": {},
+"source": "Hyjal Summit - Time-Lost Battalion",
+"link": "https://forever.warcraftdb.com/data/item/278263",
+"holy": {
+"stats": "25 Stamina, 14 Intellect / 1% Crit Strike Chance, 24 Healing Power",
+"difficulty": "Raid"
+}
+},
+{
+"name": "Belt of Restorative Gales",
+"slot": "Waist",
+"kind": "item",
+"ranks": {},
+"source": "Hyjal Summit - Sylvestris Dusksong",
+"link": "https://forever.warcraftdb.com/data/item/278272",
+"holy": {
+"stats": "14 Intellect, 14 Spirit / 57 Healing Power",
+"difficulty": "Raid"
+}
+},
+{
+"name": "Tempestwing Circlet",
+"slot": "Head",
+"kind": "item",
+"ranks": {},
+"source": "Hyjal Summit - Sylvestris Dusksong",
+"link": "https://forever.warcraftdb.com/data/item/278280",
+"holy": {
+"stats": "20 Stamina, 27 Intellect / 1.5% Crit Strike Chance, 9 Spell Power",
+"difficulty": "Raid"
+},
+"shadow": {
+"stats": "20 Stamina, 27 Intellect / 1.5% Crit Strike Chance, 9 Spell Power",
+"difficulty": "Raid"
+}
+},
+{
+"name": "Robe of Veiled Stars",
+"slot": "Chest",
+"kind": "item",
+"ranks": {},
+"source": "Hyjal Summit - Anara Chillwind",
+"link": "https://forever.warcraftdb.com/data/item/278299",
+"holy": {
+"stats": "21 Stamina, 13 Intellect / 37 Healing Power, Effect: Decrease Threat All 04",
+"difficulty": "Raid"
+}
+},
+{
+"name": "Wand of Pale Light",
+"slot": "Wands",
+"kind": "item",
+"ranks": {},
+"source": "Hyjal Summit - Anara Chillwind",
+"link": "https://forever.warcraftdb.com/data/item/278305",
+"holy": {
+"stats": "10 Stamina / 22 Healing Power",
+"difficulty": "Raid"
+}
+},
+{
+"name": "Moonstep Slippers",
+"slot": "Feet",
+"kind": "item",
+"ranks": {},
+"source": "Hyjal Summit - Anara Chillwind",
+"link": "https://forever.warcraftdb.com/data/item/278306",
+"holy": {
+"stats": "24 Stamina / 7 Mana Per 5 Seconds, 31 Healing Power",
+"difficulty": "Raid"
+}
+},
+{
+"name": "Shroud of Vitality",
+"slot": "Cloak",
+"kind": "item",
+"ranks": {},
+"source": "Hyjal Summit - Elder Minderel",
+"link": "https://forever.warcraftdb.com/data/item/278317",
+"holy": {
+"stats": "8 Stamina, 7 Intellect, 14 Spirit / 35 Healing Power",
+"difficulty": "Raid"
+}
+},
+{
+"name": "Headdress of Enduring Faith",
+"slot": "Head",
+"kind": "item",
+"ranks": {},
+"source": "Hyjal Summit - Elder Minderel",
+"link": "https://forever.warcraftdb.com/data/item/278318",
+"holy": {
+"stats": "22 Stamina, 15 Intellect, 29 Spirit / 31 Healing Power",
+"difficulty": "Raid"
+}
+},
+{
+"name": "Wildweave Pants",
+"slot": "Legs",
+"kind": "item",
+"ranks": {},
+"source": "Hyjal Summit - Tracker Stillwind",
+"link": "https://forever.warcraftdb.com/data/item/278389",
+"holy": {
+"stats": "18 Stamina, 23 Intellect, 10 Fire Resistance / 1% Hit Chance, 26 Spell Power",
+"difficulty": "Raid"
+},
+"shadow": {
+"stats": "18 Stamina, 23 Intellect, 10 Fire Resistance / 1% Hit Chance, 26 Spell Power",
+"difficulty": "Raid"
+}
+},
+{
+"name": "Band of the Bound Wyrm",
+"slot": "Rings",
+"kind": "item",
+"ranks": {},
+"source": "Hyjal Summit - Nythus the Dreambound",
+"link": "https://forever.warcraftdb.com/data/item/278395",
+"holy": {
+"stats": "15 Stamina / 1.2% Hit Chance, 14 Spell Power",
+"difficulty": "Raid"
+},
+"shadow": {
+"stats": "15 Stamina / 1.2% Hit Chance, 14 Spell Power",
+"difficulty": "Raid"
+}
+},
+{
+"name": "Despair's End",
+"slot": "Off-Hands",
+"kind": "item",
+"ranks": {},
+"source": "Hyjal Summit - Nythus the Dreambound",
+"link": "https://forever.warcraftdb.com/data/item/278405",
+"holy": {
+"stats": "14 Stamina, 13 Intellect / 33 Healing Power",
+"difficulty": "Raid"
+}
+},
+{
+"name": "Gloves of Flourishing Grace",
+"slot": "Hands",
+"kind": "item",
+"ranks": {},
+"source": "Hyjal Summit - Council of Thorns",
+"link": "https://forever.warcraftdb.com/data/item/278407",
+"holy": {
+"stats": "23 Stamina, 13 Intellect / 1% Crit Strike Chance, 26 Healing Power",
+"difficulty": "Raid"
+}
+},
+{
+"name": "Mirewoven Mitts",
+"slot": "Hands",
+"kind": "item",
+"ranks": {},
+"source": "Hyjal Summit - Old Gloomlurker",
+"link": "https://forever.warcraftdb.com/data/item/278413",
+"shadow": {
+"stats": "18 Stamina, 12 Intellect, 12 Spirit / 26 Shadow Power",
+"difficulty": "Raid"
+}
+},
+{
+"name": "Robe of Unseen Whispers",
+"slot": "Chest",
+"kind": "item",
+"ranks": {},
+"source": "Hyjal Summit - Old Gloomlurker",
+"link": "https://forever.warcraftdb.com/data/item/278420",
+"holy": {
+"stats": "23 Stamina, 18 Intellect, 19 Spirit / 40 Healing Power",
+"difficulty": "Raid"
+}
+},
+{
+"name": "Cincture of Possession",
+"slot": "Waist",
+"kind": "item",
+"ranks": {},
+"source": "Hyjal Summit - Gharalis the Abyssal",
+"link": "https://forever.warcraftdb.com/data/item/278428",
+"holy": {
+"stats": "16 Stamina, 13 Intellect / 5 Spell Pierce, 7 Spell Power",
+"difficulty": "Raid"
+},
+"shadow": {
+"stats": "16 Stamina, 13 Intellect / 5 Spell Pierce, 7 Spell Power",
+"difficulty": "Raid"
+}
+},
+{
+"name": "Specterskin Bracers",
+"slot": "Wrists",
+"kind": "item",
+"ranks": {},
+"source": "Hyjal Summit - Gharalis the Abyssal",
+"link": "https://forever.warcraftdb.com/data/item/278434",
+"holy": {
+"stats": "10 Stamina, 13 Spirit, 10 Shadow Resistance / 26 Healing Power",
+"difficulty": "Raid"
+}
+},
+{
+"name": "Whisperchain Amulet",
+"slot": "Neck",
+"kind": "item",
+"ranks": {},
+"source": "Hyjal Summit - Kathris the Haunted",
+"link": "https://forever.warcraftdb.com/data/item/278453",
+"holy": {
+"stats": "10 Stamina, 13 Shadow Resistance / 1% Crit Strike Chance, 20 Healing Power",
+"difficulty": "Raid"
+}
+},
+{
+"name": "Astralthorn Dagger",
+"slot": "One-Handed Weapons",
+"kind": "item",
+"ranks": {},
+"source": "Hyjal Summit - Council of Thorns",
+"link": "https://forever.warcraftdb.com/data/item/278454",
+"holy": {
+"stats": "6 Stamina / 5 Spell Pierce, 94 Spell Power",
+"difficulty": "Raid"
+},
+"shadow": {
+"stats": "6 Stamina / 5 Spell Pierce, 94 Spell Power",
+"difficulty": "Raid"
+}
+},
+{
+"name": "Footwraps of Serenity",
+"slot": "Feet",
+"kind": "item",
+"ranks": {},
+"source": "Hyjal Summit - Council of Thorns",
+"link": "https://forever.warcraftdb.com/data/item/278455",
+"holy": {
+"stats": "21 Stamina, 17 Spirit / 1% Crit Strike Chance, 20 Healing Power",
+"difficulty": "Raid"
+}
+},
+{
+"name": "Shriekstep Slippers",
+"slot": "Feet",
+"kind": "item",
+"ranks": {},
+"source": "Hyjal Summit - Kathris the Haunted",
+"link": "https://forever.warcraftdb.com/data/item/278463",
+"shadow": {
+"stats": "18 Spirit / 1.2% Hit Chance, 34 Shadow Power",
+"difficulty": "Raid"
+}
+},
+{
+"name": "King's Covenant",
+"slot": "Neck",
+"kind": "item",
+"ranks": {},
+"source": "Hyjal Summit - Council of Thorns",
+"link": "https://forever.warcraftdb.com/data/item/278495",
+"holy": {
+"stats": "10 Intellect / 0.6% Hit Chance, 25 Spell Power",
+"difficulty": "Raid"
+},
+"shadow": {
+"stats": "10 Intellect / 0.6% Hit Chance, 25 Spell Power",
+"difficulty": "Raid"
+}
+},
+{
+"name": "Astraea's Promise",
+"slot": "Rings",
+"kind": "item",
+"ranks": {},
+"source": "Hyjal Summit - Time-Lost Battalion",
+"link": "https://forever.warcraftdb.com/data/item/278498",
+"holy": {
+"stats": "10 Stamina, 19 Spirit / 40 Healing Power",
+"difficulty": "Raid"
+}
+},
+{
+"name": "Blackthorne Boots",
+"slot": "Feet",
+"kind": "item",
+"ranks": {},
+"source": "Hyjal Summit - Elder Minderel",
+"link": "https://forever.warcraftdb.com/data/item/278501",
+"holy": {
+"stats": "12 Stamina, 12 Intellect, 11 Spirit / 37 Healing Power, Effect: Mod Crit Chance At Target Health 06%",
+"difficulty": "Raid"
+}
+},
+{
+"name": "Shackles of Lost Sisters",
+"slot": "Wrists",
+"kind": "item",
+"ranks": {},
+"source": "Hyjal Summit - Kathris the Haunted",
+"link": "https://forever.warcraftdb.com/data/item/278505",
+"holy": {
+"stats": "15 Stamina, 13 Spirit / 42 Healing Power",
+"difficulty": "Raid"
+}
+},
+{
+"name": "Last Seer's Handwraps",
+"slot": "Hands",
+"kind": "item",
+"ranks": {},
+"source": "Hyjal Summit - Old Gloomlurker",
+"link": "https://forever.warcraftdb.com/data/item/278508",
+"holy": {
+"stats": "15 Stamina, 21 Intellect, 10 Spirit / 33 Healing Power",
+"difficulty": "Raid"
+}
+},
+{
+"name": "Votive Ring",
+"slot": "Rings",
+"kind": "item",
+"ranks": {},
+"source": "Hyjal Summit - Bandalar",
+"link": "https://forever.warcraftdb.com/data/item/278519",
+"holy": {
+"stats": "10 Stamina, 10 Intellect, 11 Spirit / 33 Healing Power",
+"difficulty": "Raid"
+}
+},
+{
+"name": "Moonscribe Trousers",
+"slot": "Legs",
+"kind": "item",
+"ranks": {},
+"source": "Hyjal Summit - Time-Lost Battalion",
+"link": "https://forever.warcraftdb.com/data/item/278520",
+"holy": {
+"stats": "17 Stamina, 31 Intellect, 10 Spirit / 26 Spell Power",
+"difficulty": "Raid"
+},
+"shadow": {
+"stats": "17 Stamina, 31 Intellect, 10 Spirit / 26 Spell Power",
+"difficulty": "Raid"
+}
+},
+{
+"name": "Astral Veil",
+"slot": "Cloak",
+"kind": "item",
+"ranks": {},
+"source": "Hyjal Summit - Time-Lost Battalion",
+"link": "https://forever.warcraftdb.com/data/item/278539",
+"holy": {
+"stats": "10 Stamina, 10 Intellect / 1.1% Hit Chance, 18 Spell Power",
+"difficulty": "Raid"
+},
+"shadow": {
+"stats": "10 Stamina, 10 Intellect / 1.1% Hit Chance, 18 Spell Power",
+"difficulty": "Raid"
+}
+},
+{
+"name": "Vest of Unshackled Beasts",
+"slot": "Chest",
+"kind": "item",
+"ranks": {},
+"source": "Hyjal Summit - Elder Minderel",
+"link": "https://forever.warcraftdb.com/data/item/278541",
+"holy": {
+"stats": "23 Stamina, 25 Intellect / 5 Spell Pierce, 18 Spell Power",
+"difficulty": "Raid"
+},
+"shadow": {
+"stats": "23 Stamina, 25 Intellect / 5 Spell Pierce, 18 Spell Power",
+"difficulty": "Raid"
+}
+},
+{
+"name": "Shockseed Amulet",
+"slot": "Neck",
+"kind": "item",
+"ranks": {},
+"source": "Hyjal Summit - Sylvestris Dusksong",
+"link": "https://forever.warcraftdb.com/data/item/278546",
+"shadow": {
+"stats": "13 Stamina, 10 Intellect / 1% Crit Strike Chance, 3 Spell Pierce",
+"difficulty": "Raid"
+}
+},
+{
+"name": "Crown of the Hollow Queen",
+"slot": "Head",
+"kind": "item",
+"ranks": {},
+"source": "The Barrow Deeps - Chillhowl",
+"link": "https://forever.warcraftdb.com/data/item/278615",
+"holy": {
+"stats": "23 Stamina, 18 Intellect / 3 Spell Pierce, 29 Spell Power",
+"difficulty": "Raid"
+},
+"shadow": {
+"stats": "23 Stamina, 18 Intellect / 3 Spell Pierce, 29 Spell Power",
+"difficulty": "Raid"
+}
+},
+{
+"name": "Webwoven Sash",
+"slot": "Waist",
+"kind": "item",
+"ranks": {},
+"source": "The Barrow Deeps - Khalith the Dreadspinner",
+"link": "https://forever.warcraftdb.com/data/item/278659",
+"holy": {
+"stats": "16 Stamina, 24 Spirit / 1% Hit Chance, 13 Spell Power",
+"difficulty": "Raid"
+},
+"shadow": {
+"stats": "16 Stamina, 24 Spirit / 1% Hit Chance, 13 Spell Power",
+"difficulty": "Raid"
+}
+},
+{
+"name": "Garb of Endless Gleam",
+"slot": "Chest",
+"kind": "item",
+"ranks": {},
+"source": "The Barrow Deeps - Amethrax",
+"link": "https://forever.warcraftdb.com/data/item/278662",
+"holy": {
+"stats": "26 Stamina, 18 Spirit, 12 Arcane Resistance / 1% Crit Strike Chance, 29 Healing Power",
+"difficulty": "Raid"
+}
+},
+{
+"name": "Gallowsbough",
+"slot": "Two-Handed Weapons",
+"kind": "item",
+"ranks": {},
+"source": "The Barrow Deeps - Khalith the Dreadspinner",
+"link": "https://forever.warcraftdb.com/data/item/278664",
+"holy": {
+"stats": "22 Stamina, 31 Intellect, 21 Spirit / 176 Healing Power",
+"difficulty": "Raid"
+}
+},
+{
+"name": "Sorrow's Reflection",
+"slot": "Wands",
+"kind": "item",
+"ranks": {},
+"source": "The Barrow Deeps - Well of Sorrow",
+"link": "https://forever.warcraftdb.com/data/item/278667",
+"holy": {
+"stats": "4 Stamina / 0.5% Crit Strike Chance, 22 Healing Power",
+"difficulty": "Raid"
+}
+},
+{
+"name": "Dreadspun Legwraps",
+"slot": "Legs",
+"kind": "item",
+"ranks": {},
+"source": "The Barrow Deeps - Khalith the Dreadspinner",
+"link": "https://forever.warcraftdb.com/data/item/278934",
+"holy": {
+"stats": "20 Stamina, 20 Spirit, 12 Shadow Resistance / 1% Crit Strike Chance, 21 Spell Power",
+"difficulty": "Raid"
+},
+"shadow": {
+"stats": "20 Stamina, 20 Spirit, 12 Shadow Resistance / 1% Crit Strike Chance, 21 Spell Power",
+"difficulty": "Raid"
+}
+},
+{
+"name": "Shawl of the Seventh Vision",
+"slot": "Head",
+"kind": "item",
+"ranks": {},
+"source": "Hyjal Summit - Ancient of Decay",
+"link": "https://forever.warcraftdb.com/data/item/279484",
+"shadow": {
+"stats": "26 Stamina, 15 Spirit / 1% Hit Chance, 37 Shadow Power",
+"difficulty": "Raid"
+}
+},
+{
+"name": "Shoulders of the First Priestess",
+"slot": "Shoulders",
+"kind": "item",
+"ranks": {},
+"source": "Hyjal Summit - Anara Chillwind",
+"link": "https://forever.warcraftdb.com/data/item/279487",
+"holy": {
+"stats": "16 Stamina, 24 Spirit / 35 Healing Power",
+"difficulty": "Raid"
+}
+},
+{
+"name": "Stagspeaker Sash",
+"slot": "Waist",
+"kind": "item",
+"ranks": {},
+"source": "Hyjal Summit - Gharalis the Abyssal",
+"link": "https://forever.warcraftdb.com/data/item/279491",
+"holy": {
+"stats": "15 Stamina, 12 Intellect, 21 Spirit / 29 Healing Power",
+"difficulty": "Raid"
+}
+},
+{
+"name": "Leggings of Overwhelming Power",
+"slot": "Legs",
+"kind": "item",
+"ranks": {},
+"source": "The Barrow Deeps - Well of Sorrow",
+"link": "https://forever.warcraftdb.com/data/item/279495",
+"shadow": {
+"stats": "15 Stamina, 18 Intellect / 54 Shadow Power",
+"difficulty": "Raid"
+}
+},
+{
+"name": "Rootsilk Cuffs",
+"slot": "Wrists",
+"kind": "item",
+"ranks": {},
+"source": "The Barrow Deeps - Trash",
+"link": "https://forever.warcraftdb.com/data/item/279511",
+"holy": {
+"stats": "13 Stamina, 12 Intellect / 22 Healing Power",
+"difficulty": "Raid"
+}
+},
+{
+"name": "Dream's Divide",
+"slot": "One-Handed Weapons",
+"kind": "item",
+"ranks": {},
+"source": "Hyjal Summit - Trash",
+"link": "https://forever.warcraftdb.com/data/item/279513",
+"holy": {
+"stats": "11 Stamina, 7 Intellect / 1% Hit Chance, 90 Spell Power",
+"difficulty": "Raid"
+},
+"shadow": {
+"stats": "11 Stamina, 7 Intellect / 1% Hit Chance, 90 Spell Power",
+"difficulty": "Raid"
+}
+},
+{
+"name": "Cloak of Wild Majesty",
+"slot": "Cloak",
+"kind": "item",
+"ranks": {},
+"source": "Hyjal Summit - Council of Thorns",
+"link": "https://forever.warcraftdb.com/data/item/280205",
+"holy": {
+"stats": "12 Stamina, 10 Spirit / 10 Haste Rating, 31 Healing Power",
+"difficulty": "Raid"
+}
+},
+{
+"name": "Darkened Apotheosis Signet",
+"slot": "Rings",
+"kind": "item",
+"ranks": {},
+"source": "Hyjal Summit - The Wild King",
+"link": "https://forever.warcraftdb.com/data/item/280213",
+"holy": {
+"stats": "9 Stamina, 8 Intellect / 37 Healing Power, Effect: Resist Fear 05",
+"difficulty": "Raid"
+}
+}
+]
