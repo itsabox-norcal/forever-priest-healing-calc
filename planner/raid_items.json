@@ -1,5 +1,185 @@
 [
 {
+"name": "Twisted Bough of the World Tree",
+"slot": "Two-Handed Weapons",
+"kind": "item",
+"ranks": {},
+"source": "Raids - Boss not known yet",
+"link": "https://forever.warcraftdb.com/data/item/266151",
+"holy": {
+"stats": "10 Stamina, 36 Intellect, 15 Spirit / 169 Healing Power, Effect: not named in the data",
+"difficulty": "Raid"
+}
+},
+{
+"name": "Pants of Conviction",
+"slot": "Legs",
+"kind": "item",
+"ranks": {},
+"source": "Guardians of Hyjal reputation craft",
+"link": "https://forever.warcraftdb.com/data/item/273920",
+"holy": {
+"stats": "20 Stamina, 18 Intellect, 10 Spirit, 9 Nature Resistance / 1% Crit Strike Chance, 15 Spell Power",
+"difficulty": "Raid"
+},
+"shadow": {
+"stats": "20 Stamina, 18 Intellect, 10 Spirit, 9 Nature Resistance / 1% Crit Strike Chance, 15 Spell Power",
+"difficulty": "Raid"
+}
+},
+{
+"name": "Gloves of Conviction",
+"slot": "Hands",
+"kind": "item",
+"ranks": {},
+"source": "Guardians of Hyjal reputation craft",
+"link": "https://forever.warcraftdb.com/data/item/273921",
+"holy": {
+"stats": "15 Stamina, 11 Intellect, 7 Nature Resistance / 5 Spell Pierce, 11 Spell Power",
+"difficulty": "Raid"
+},
+"shadow": {
+"stats": "15 Stamina, 11 Intellect, 7 Nature Resistance / 5 Spell Pierce, 11 Spell Power",
+"difficulty": "Raid"
+}
+},
+{
+"name": "Mantle of Conviction",
+"slot": "Shoulders",
+"kind": "item",
+"ranks": {},
+"source": "Guardians of Hyjal reputation craft",
+"link": "https://forever.warcraftdb.com/data/item/273922",
+"holy": {
+"stats": "14 Stamina, 17 Intellect, 7 Nature Resistance / 0.9% Hit Chance, 13 Spell Power",
+"difficulty": "Raid"
+},
+"shadow": {
+"stats": "14 Stamina, 17 Intellect, 7 Nature Resistance / 0.9% Hit Chance, 13 Spell Power",
+"difficulty": "Raid"
+}
+},
+{
+"name": "Treads of Conviction",
+"slot": "Feet",
+"kind": "item",
+"ranks": {},
+"source": "Guardians of Hyjal reputation craft",
+"link": "https://forever.warcraftdb.com/data/item/273923",
+"holy": {
+"stats": "14 Stamina, 12 Intellect, 11 Spirit, 7 Nature Resistance / 0.9% Hit Chance, 13 Spell Power",
+"difficulty": "Raid"
+},
+"shadow": {
+"stats": "14 Stamina, 12 Intellect, 11 Spirit, 7 Nature Resistance / 0.9% Hit Chance, 13 Spell Power",
+"difficulty": "Raid"
+}
+},
+{
+"name": "Leggings of Conviction",
+"slot": "Legs",
+"kind": "item",
+"ranks": {},
+"source": "Guardians of Hyjal reputation craft",
+"link": "https://forever.warcraftdb.com/data/item/273924",
+"holy": {
+"stats": "19 Stamina, 16 Intellect, 20 Spirit, 9 Nature Resistance / 33 Healing Power",
+"difficulty": "Raid"
+}
+},
+{
+"name": "Handguards of Conviction",
+"slot": "Hands",
+"kind": "item",
+"ranks": {},
+"source": "Guardians of Hyjal reputation craft",
+"link": "https://forever.warcraftdb.com/data/item/273925",
+"holy": {
+"stats": "14 Stamina, 12 Intellect, 11 Spirit, 7 Nature Resistance / 5 Mana Per 5 Seconds, 20 Healing Power",
+"difficulty": "Raid"
+}
+},
+{
+"name": "Pauldrons of Conviction",
+"slot": "Shoulders",
+"kind": "item",
+"ranks": {},
+"source": "Guardians of Hyjal reputation craft",
+"link": "https://forever.warcraftdb.com/data/item/273926",
+"holy": {
+"stats": "15 Stamina, 11 Intellect, 13 Spirit, 7 Nature Resistance / 32 Healing Power",
+"difficulty": "Raid"
+}
+},
+{
+"name": "Boots of Conviction",
+"slot": "Feet",
+"kind": "item",
+"ranks": {},
+"source": "Guardians of Hyjal reputation craft",
+"link": "https://forever.warcraftdb.com/data/item/273927",
+"holy": {
+"stats": "14 Stamina, 21 Intellect, 7 Nature Resistance / 24 Healing Power",
+"difficulty": "Raid"
+}
+},
+{
+"name": "Watcher's Signet of Brilliance",
+"slot": "Rings",
+"kind": "item",
+"ranks": {},
+"source": "The Watchers (Revered Reputation)",
+"link": "https://forever.warcraftdb.com/data/item/275977",
+"holy": {
+"stats": "10 Stamina / 1% Crit Strike Chance, 15 Spell Power",
+"difficulty": "Raid"
+},
+"shadow": {
+"stats": "10 Stamina / 1% Crit Strike Chance, 15 Spell Power",
+"difficulty": "Raid"
+}
+},
+{
+"name": "Watcher's Signet of Resolve",
+"slot": "Rings",
+"kind": "item",
+"ranks": {},
+"source": "The Watchers (Revered Reputation)",
+"link": "https://forever.warcraftdb.com/data/item/275979",
+"holy": {
+"stats": "10 Stamina, 13 Spirit / 33 Healing Power",
+"difficulty": "Raid"
+}
+},
+{
+"name": "Warden's Signet of Brilliance",
+"slot": "Rings",
+"kind": "item",
+"ranks": {},
+"source": "The Watchers (Exalted Reputation)",
+"link": "https://forever.warcraftdb.com/data/item/275982",
+"holy": {
+"stats": "12 Stamina / 1% Crit Strike Chance, 17 Spell Power",
+"difficulty": "Raid"
+},
+"shadow": {
+"stats": "12 Stamina / 1% Crit Strike Chance, 17 Spell Power",
+"difficulty": "Raid"
+}
+},
+{
+"name": "Warden's Signet of Resolve",
+"slot": "Rings",
+"kind": "item",
+"ranks": {},
+"source": "The Watchers (Exalted Reputation)",
+"link": "https://forever.warcraftdb.com/data/item/275983",
+"holy": {
+"stats": "10 Stamina, 14 Spirit / 37 Healing Power",
+"difficulty": "Raid"
+}
+},
+{
 "name": "Moonwoven Leggings",
 "slot": "Legs",
 "kind": "item",
@@ -328,6 +508,34 @@
 }
 },
 {
+"name": "Dreamless Sky Epaulets",
+"slot": "Shoulders",
+"kind": "item",
+"ranks": {},
+"source": "Raids - Boss not known yet",
+"link": "https://forever.warcraftdb.com/data/item/278441",
+"holy": {
+"stats": "13 Stamina, 18 Intellect / 1% Hit Chance, 20 Spell Power",
+"difficulty": "Raid"
+},
+"shadow": {
+"stats": "13 Stamina, 18 Intellect / 1% Hit Chance, 20 Spell Power",
+"difficulty": "Raid"
+}
+},
+{
+"name": "Lucid Slumber Leggings",
+"slot": "Legs",
+"kind": "item",
+"ranks": {},
+"source": "Raids - Boss not known yet",
+"link": "https://forever.warcraftdb.com/data/item/278448",
+"holy": {
+"stats": "19 Stamina, 17 Intellect, 27 Spirit / 35 Healing Power",
+"difficulty": "Raid"
+}
+},
+{
 "name": "Whisperchain Amulet",
 "slot": "Neck",
 "kind": "item",
@@ -516,6 +724,30 @@
 }
 },
 {
+"name": "Sash of the Broodmother",
+"slot": "Waist",
+"kind": "item",
+"ranks": {},
+"source": "Onyxia's Lair - Onyxia",
+"link": "https://forever.warcraftdb.com/data/item/278548",
+"holy": {
+"stats": "16 Stamina, 15 Spirit, 10 Fire Resistance / 42 Healing Power",
+"difficulty": "Raid"
+}
+},
+{
+"name": "Matron's Call",
+"slot": "One-Handed Weapons",
+"kind": "item",
+"ranks": {},
+"source": "Onyxia's Lair - Onyxia",
+"link": "https://forever.warcraftdb.com/data/item/278551",
+"holy": {
+"stats": "11 Stamina, 10 Spirit / 176 Healing Power, Effect: Matron's Call",
+"difficulty": "Raid"
+}
+},
+{
 "name": "Crown of the Hollow Queen",
 "slot": "Head",
 "kind": "item",
@@ -596,6 +828,30 @@
 },
 "shadow": {
 "stats": "20 Stamina, 20 Spirit, 12 Shadow Resistance / 1% Crit Strike Chance, 21 Spell Power",
+"difficulty": "Raid"
+}
+},
+{
+"name": "Torch of Light",
+"slot": "Wands",
+"kind": "item",
+"ranks": {},
+"source": "Enchanting BOE craft",
+"link": "https://forever.warcraftdb.com/data/item/279246",
+"holy": {
+"stats": "11 Spirit / 17 Healing Power",
+"difficulty": "Raid"
+}
+},
+{
+"name": "Fel Cape",
+"slot": "Cloak",
+"kind": "item",
+"ranks": {},
+"source": "Tailoring BOE craft",
+"link": "https://forever.warcraftdb.com/data/item/279269",
+"shadow": {
+"stats": "16 Stamina / 1% Crit Strike Chance, 15 Shadow Power",
 "difficulty": "Raid"
 }
 },
@@ -696,6 +952,62 @@
 "link": "https://forever.warcraftdb.com/data/item/280213",
 "holy": {
 "stats": "9 Stamina, 8 Intellect / 37 Healing Power, Effect: Resist Fear 05",
+"difficulty": "Raid"
+}
+},
+{
+"name": "Robes of Conviction",
+"slot": "Chest",
+"kind": "item",
+"ranks": {},
+"source": "Hyjal Summit - The Wild King (tier token)",
+"link": "https://forever.warcraftdb.com/data/item/280912",
+"holy": {
+"stats": "20 Stamina, 15 Intellect, 15 Spirit, 10 Nature Resistance / 1% Crit Strike Chance, 37 Healing Power",
+"difficulty": "Raid"
+}
+},
+{
+"name": "Halo of Conviction",
+"slot": "Head",
+"kind": "item",
+"ranks": {},
+"source": "Raids - Boss not known yet",
+"link": "https://forever.warcraftdb.com/data/item/280918",
+"holy": {
+"stats": "21 Stamina, 20 Intellect, 14 Spirit, 10 Nature Resistance / 40 Healing Power",
+"difficulty": "Raid"
+}
+},
+{
+"name": "Garb of Conviction",
+"slot": "Chest",
+"kind": "item",
+"ranks": {},
+"source": "Hyjal Summit - The Wild King (tier token)",
+"link": "https://forever.warcraftdb.com/data/item/280919",
+"holy": {
+"stats": "21 Stamina, 16 Intellect, 10 Nature Resistance / 1.7% Hit Chance, 23 Spell Power",
+"difficulty": "Raid"
+},
+"shadow": {
+"stats": "21 Stamina, 16 Intellect, 10 Nature Resistance / 1.7% Hit Chance, 23 Spell Power",
+"difficulty": "Raid"
+}
+},
+{
+"name": "Crown of Conviction",
+"slot": "Head",
+"kind": "item",
+"ranks": {},
+"source": "Raids - Boss not known yet",
+"link": "https://forever.warcraftdb.com/data/item/280924",
+"holy": {
+"stats": "20 Stamina, 17 Intellect, 10 Nature Resistance / 1.2% Hit Chance, 27 Spell Power",
+"difficulty": "Raid"
+},
+"shadow": {
+"stats": "20 Stamina, 17 Intellect, 10 Nature Resistance / 1.2% Hit Chance, 27 Spell Power",
 "difficulty": "Raid"
 }
 }
