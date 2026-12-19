@@ -124,6 +124,62 @@
 }
 },
 {
+"name": "Watcher's Signet of Brilliance",
+"slot": "Rings",
+"kind": "item",
+"ranks": {},
+"source": "The Watchers (Revered Reputation)",
+"link": "https://forever.warcraftdb.com/data/item/275977",
+"holy": {
+"stats": "10 Stamina / 1% Crit Strike Chance, 15 Spell Power",
+"difficulty": "Raid"
+},
+"shadow": {
+"stats": "10 Stamina / 1% Crit Strike Chance, 15 Spell Power",
+"difficulty": "Raid"
+}
+},
+{
+"name": "Watcher's Signet of Resolve",
+"slot": "Rings",
+"kind": "item",
+"ranks": {},
+"source": "The Watchers (Revered Reputation)",
+"link": "https://forever.warcraftdb.com/data/item/275979",
+"holy": {
+"stats": "10 Stamina, 13 Spirit / 33 Healing Power",
+"difficulty": "Raid"
+}
+},
+{
+"name": "Warden's Signet of Brilliance",
+"slot": "Rings",
+"kind": "item",
+"ranks": {},
+"source": "The Watchers (Exalted Reputation)",
+"link": "https://forever.warcraftdb.com/data/item/275982",
+"holy": {
+"stats": "12 Stamina / 1% Crit Strike Chance, 17 Spell Power",
+"difficulty": "Raid"
+},
+"shadow": {
+"stats": "12 Stamina / 1% Crit Strike Chance, 17 Spell Power",
+"difficulty": "Raid"
+}
+},
+{
+"name": "Warden's Signet of Resolve",
+"slot": "Rings",
+"kind": "item",
+"ranks": {},
+"source": "The Watchers (Exalted Reputation)",
+"link": "https://forever.warcraftdb.com/data/item/275983",
+"holy": {
+"stats": "10 Stamina, 14 Spirit / 37 Healing Power",
+"difficulty": "Raid"
+}
+},
+{
 "name": "Moonwoven Leggings",
 "slot": "Legs",
 "kind": "item",

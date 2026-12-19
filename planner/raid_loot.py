@@ -46,7 +46,7 @@ for k,(zone,boss) in sorted(src.items(),key=lambda kv:int(kv[0])):
     if any(g(i) for i in (6,7,8,9,10)): continue         # arcane, fire, frost, holy or nature damage: made for another class
     if not (g(3) or g(13) or g(31) or heal or dmg or shadow): continue
     def text(power): return ', '.join(base)+' / '+', '.join(extra+power+eff) if (extra or power or eff) else ', '.join(base)
-    e={'name':it['name'],'slot':slot,'kind':'item','ranks':{},'source':(boss+' craft' if zone=='Crafted' else '%s - %s'%(zone,boss)),'link':'https://forever.warcraftdb.com/data/item/%d'%it['id']}
+    e={'name':it['name'],'slot':slot,'kind':'item','ranks':{},'source':(boss+' craft' if zone=='Crafted' else boss if zone=='Rep' else '%s - %s'%(zone,boss)),'link':'https://forever.warcraftdb.com/data/item/%d'%it['id']}
     is_heal_item = heal>dmg
     if heal or (not dmg and not shadow and not g(17) and not g(12)):
         p=['%d Healing Power'%heal] if is_heal_item else (['%d Spell Power'%heal] if heal else [])
