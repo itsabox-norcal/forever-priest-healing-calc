@@ -20,7 +20,7 @@
 "slot": "Two-Handed Weapons",
 "kind": "item",
 "ranks": {},
-"source": "Raids - Boss not known yet",
+"source": "Hyjal Summit - Nythus the Dreambound",
 "link": "https://forever.warcraftdb.com/data/item/266151",
 "holy": {
 "stats": "10 Stamina, 38 Intellect, 15 Spirit / 176 Healing Power, Effect: not named in the data",
@@ -552,7 +552,7 @@
 "slot": "Shoulders",
 "kind": "item",
 "ranks": {},
-"source": "Raids - Boss not known yet",
+"source": "Hyjal Summit - Nythus the Dreambound",
 "link": "https://forever.warcraftdb.com/data/item/278441",
 "holy": {
 "stats": "11 Stamina, 19 Intellect / 1.4% Hit Chance, 21 Spell Power",
@@ -568,7 +568,7 @@
 "slot": "Legs",
 "kind": "item",
 "ranks": {},
-"source": "Raids - Boss not known yet",
+"source": "Hyjal Summit - Nythus the Dreambound",
 "link": "https://forever.warcraftdb.com/data/item/278448",
 "holy": {
 "stats": "17 Stamina, 18 Intellect, 19 Spirit / 64 Healing Power",
@@ -880,7 +880,7 @@
 "slot": "Shoulders",
 "kind": "item",
 "ranks": {},
-"source": "Raids - Boss not known yet",
+"source": "The Barrow Deeps - Umbrinoth",
 "link": "https://forever.warcraftdb.com/data/item/278946",
 "holy": {
 "stats": "11 Stamina / 1% Crit Strike Chance, 1.5% Hit Chance, 26 Spell Power",
@@ -896,7 +896,7 @@
 "slot": "Chest",
 "kind": "item",
 "ranks": {},
-"source": "The Barrow Deeps - Darlissa",
+"source": "The Barrow Deeps - Ravus and Darlissa",
 "link": "https://forever.warcraftdb.com/data/item/278964",
 "holy": {
 "stats": "19 Stamina / 6 Spell Pierce, 30 Spell Power",
@@ -912,7 +912,7 @@
 "slot": "Hands",
 "kind": "item",
 "ranks": {},
-"source": "Raids - Boss not known yet",
+"source": "The Barrow Deeps - Del'lynar Songwood",
 "link": "https://forever.warcraftdb.com/data/item/278971",
 "holy": {
 "stats": "16 Intellect / 1.5% Crit Strike Chance, 25 Spell Power",
@@ -928,7 +928,7 @@
 "slot": "Rings",
 "kind": "item",
 "ranks": {},
-"source": "The Barrow Deeps - Cache of the Warden",
+"source": "The Barrow Deeps - Sonya Darkhallow",
 "link": "https://forever.warcraftdb.com/data/item/278981",
 "holy": {
 "stats": "9 Stamina, 9 Intellect / 1.2% Hit Chance, 3 Spell Pierce, 16 Spell Power",
@@ -1096,7 +1096,7 @@
 "slot": "Head",
 "kind": "item",
 "ranks": {},
-"source": "Raids - Boss not known yet",
+"source": "Onyxia's Lair - Onyxia (tier token)",
 "link": "https://forever.warcraftdb.com/data/item/280918",
 "holy": {
 "stats": "22 Stamina, 21 Intellect, 15 Spirit, 10 Nature Resistance / 41 Healing Power",
@@ -1124,7 +1124,7 @@
 "slot": "Head",
 "kind": "item",
 "ranks": {},
-"source": "Raids - Boss not known yet",
+"source": "Onyxia's Lair - Onyxia (tier token)",
 "link": "https://forever.warcraftdb.com/data/item/280924",
 "holy": {
 "stats": "21 Stamina, 18 Intellect, 10 Nature Resistance / 1.3% Hit Chance, 28 Spell Power",
