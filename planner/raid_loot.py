@@ -42,9 +42,10 @@ for k,(zone,boss) in sorted(src.items(),key=lambda kv:int(kv[0])):
     if g(12): extra.append('%d Spell Pierce'%g(12))
     if g(31): extra.append('%d Mana Per 5 Seconds'%g(31))
     eff=['Effect: '+f for f in fx]
-    if t==12: continue                                   # raid trinkets are all use or proc effects the planner cannot score; left out for now
+    if t==12 and it['id'] not in (278304,): continue   # 278304 Prism of Duality is kept: it is on the shadow priest Discord's best in slot lists
+    #                                  # raid trinkets are all use or proc effects the planner cannot score; left out for now
     if any(g(i) for i in (6,7,8,9,10)): continue         # arcane, fire, frost, holy or nature damage: made for another class
-    if not (g(3) or g(13) or g(31) or heal or dmg or shadow): continue
+    if not (g(3) or g(13) or g(31) or heal or dmg or shadow or g(17)): continue   # spell hit alone is enough (Decayer's Drape, Prism of Duality)
     def text(power): return ', '.join(base)+' / '+', '.join(extra+power+eff) if (extra or power or eff) else ', '.join(base)
     e={'name':it['name'],'slot':slot,'kind':'item','ranks':{},'source':(boss+' craft' if zone=='Crafted' else boss if zone=='Rep' else '%s - %s'%(zone,boss)),'link':'https://forever.warcraftdb.com/data/item/%d'%it['id']}
     is_heal_item = heal>dmg

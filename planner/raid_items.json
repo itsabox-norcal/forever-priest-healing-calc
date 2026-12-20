@@ -7,11 +7,11 @@
 "source": "Onyxia's Lair - Onyxia",
 "link": "https://forever.warcraftdb.com/data/item/228166",
 "holy": {
-"stats": "27 Stamina, 20 Intellect, 17 Spirit / 5 Spell Pierce, 94 Spell Power",
+"stats": "22 Stamina, 23 Intellect, 18 Spirit / 1% Crit Strike Chance, 5 Spell Pierce, 98 Spell Power",
 "difficulty": "Raid"
 },
 "shadow": {
-"stats": "27 Stamina, 20 Intellect, 17 Spirit / 5 Spell Pierce, 94 Spell Power",
+"stats": "22 Stamina, 23 Intellect, 18 Spirit / 1% Crit Strike Chance, 5 Spell Pierce, 98 Spell Power",
 "difficulty": "Raid"
 }
 },
@@ -23,7 +23,7 @@
 "source": "Raids - Boss not known yet",
 "link": "https://forever.warcraftdb.com/data/item/266151",
 "holy": {
-"stats": "10 Stamina, 36 Intellect, 15 Spirit / 169 Healing Power, Effect: not named in the data",
+"stats": "10 Stamina, 38 Intellect, 15 Spirit / 176 Healing Power, Effect: not named in the data",
 "difficulty": "Raid"
 }
 },
@@ -175,11 +175,11 @@
 "source": "The Watchers (Exalted Reputation)",
 "link": "https://forever.warcraftdb.com/data/item/275982",
 "holy": {
-"stats": "12 Stamina / 1% Crit Strike Chance, 17 Spell Power",
+"stats": "13 Stamina / 1% Crit Strike Chance, 18 Spell Power",
 "difficulty": "Raid"
 },
 "shadow": {
-"stats": "12 Stamina / 1% Crit Strike Chance, 17 Spell Power",
+"stats": "13 Stamina / 1% Crit Strike Chance, 18 Spell Power",
 "difficulty": "Raid"
 }
 },
@@ -191,7 +191,7 @@
 "source": "The Watchers (Exalted Reputation)",
 "link": "https://forever.warcraftdb.com/data/item/275983",
 "holy": {
-"stats": "10 Stamina, 14 Spirit / 37 Healing Power",
+"stats": "10 Stamina, 15 Spirit / 39 Healing Power",
 "difficulty": "Raid"
 }
 },
@@ -215,11 +215,11 @@
 "source": "Hyjal Summit - Bandalar",
 "link": "https://forever.warcraftdb.com/data/item/278210",
 "holy": {
-"stats": "10 Stamina, 10 Intellect, 12 Spirit / 15 Spell Power",
+"stats": "10 Stamina, 12 Spirit / 1% Hit Chance, 15 Spell Power",
 "difficulty": "Raid"
 },
 "shadow": {
-"stats": "10 Stamina, 10 Intellect, 12 Spirit / 15 Spell Power",
+"stats": "10 Stamina, 12 Spirit / 1% Hit Chance, 15 Spell Power",
 "difficulty": "Raid"
 }
 },
@@ -231,7 +231,7 @@
 "source": "Hyjal Summit - Elder Minderel",
 "link": "https://forever.warcraftdb.com/data/item/278223",
 "holy": {
-"stats": "13 Stamina, 12 Spirit / 176 Healing Power",
+"stats": "14 Stamina, 13 Spirit / 184 Healing Power",
 "difficulty": "Raid"
 }
 },
@@ -243,11 +243,11 @@
 "source": "Hyjal Summit - Old Gloomlurker",
 "link": "https://forever.warcraftdb.com/data/item/278226",
 "holy": {
-"stats": "5 Stamina, 7 Intellect / 13 Spell Power",
+"stats": "5 Stamina, 7 Intellect / 14 Spell Power",
 "difficulty": "Raid"
 },
 "shadow": {
-"stats": "5 Stamina, 7 Intellect / 13 Spell Power",
+"stats": "5 Stamina, 7 Intellect / 14 Spell Power",
 "difficulty": "Raid"
 }
 },
@@ -259,11 +259,11 @@
 "source": "Hyjal Summit - Kathris the Haunted",
 "link": "https://forever.warcraftdb.com/data/item/278229",
 "holy": {
-"stats": "21 Stamina, 15 Intellect, 31 Spirit / 94 Spell Power, Effect: Soulrip",
+"stats": "28 Stamina, 19 Intellect / 2% Crit Strike Chance, 98 Spell Power, Effect: Soulrip",
 "difficulty": "Raid"
 },
 "shadow": {
-"stats": "21 Stamina, 15 Intellect, 31 Spirit / 94 Spell Power, Effect: Soulrip",
+"stats": "28 Stamina, 19 Intellect / 2% Crit Strike Chance, 98 Spell Power, Effect: Soulrip",
 "difficulty": "Raid"
 }
 },
@@ -275,11 +275,11 @@
 "source": "Hyjal Summit - Ancient of Decay",
 "link": "https://forever.warcraftdb.com/data/item/278236",
 "holy": {
-"stats": "20 Stamina, 17 Intellect / 30 Spell Power, Effect: Resist Snare/Root 15",
+"stats": "11 Stamina, 12 Intellect / 2% Hit Chance, 30 Spell Power, Effect: Resist Snare/Root 15",
 "difficulty": "Raid"
 },
 "shadow": {
-"stats": "20 Stamina, 17 Intellect / 30 Spell Power, Effect: Resist Snare/Root 15",
+"stats": "11 Stamina, 12 Intellect / 2% Hit Chance, 30 Spell Power, Effect: Resist Snare/Root 15",
 "difficulty": "Raid"
 }
 },
@@ -291,11 +291,7 @@
 "source": "Hyjal Summit - Ancient of Decay",
 "link": "https://forever.warcraftdb.com/data/item/278247",
 "holy": {
-"stats": "21 Intellect, 21 Spirit / 2% Crit Strike Chance",
-"difficulty": "Raid"
-},
-"shadow": {
-"stats": "21 Intellect, 21 Spirit / 2% Crit Strike Chance",
+"stats": "22 Intellect, 16 Spirit / 2% Crit Strike Chance, 29 Healing Power",
 "difficulty": "Raid"
 }
 },
@@ -307,11 +303,11 @@
 "source": "Hyjal Summit - Time-Lost Battalion",
 "link": "https://forever.warcraftdb.com/data/item/278254",
 "holy": {
-"stats": "20 Stamina, 14 Spirit / 19 Spell Power",
+"stats": "14 Stamina, 14 Intellect, 12 Spirit / 19 Spell Power",
 "difficulty": "Raid"
 },
 "shadow": {
-"stats": "20 Stamina, 14 Spirit / 19 Spell Power",
+"stats": "14 Stamina, 14 Intellect, 12 Spirit / 19 Spell Power",
 "difficulty": "Raid"
 }
 },
@@ -323,7 +319,23 @@
 "source": "Hyjal Summit - Time-Lost Battalion",
 "link": "https://forever.warcraftdb.com/data/item/278263",
 "holy": {
-"stats": "25 Stamina, 14 Intellect / 1% Crit Strike Chance, 24 Healing Power",
+"stats": "11 Stamina, 26 Intellect / 1% Crit Strike Chance, 31 Healing Power",
+"difficulty": "Raid"
+}
+},
+{
+"name": "Decayer's Drape",
+"slot": "Cloak",
+"kind": "item",
+"ranks": {},
+"source": "Hyjal Summit - Ancient of Decay",
+"link": "https://forever.warcraftdb.com/data/item/278270",
+"holy": {
+"stats": "8 Stamina / 1% Hit Chance, 5 Spell Pierce, 16 Spell Power",
+"difficulty": "Raid"
+},
+"shadow": {
+"stats": "8 Stamina / 1% Hit Chance, 5 Spell Pierce, 16 Spell Power",
 "difficulty": "Raid"
 }
 },
@@ -335,7 +347,7 @@
 "source": "Hyjal Summit - Sylvestris Dusksong",
 "link": "https://forever.warcraftdb.com/data/item/278272",
 "holy": {
-"stats": "14 Intellect, 14 Spirit / 57 Healing Power",
+"stats": "15 Intellect, 15 Spirit / 59 Healing Power",
 "difficulty": "Raid"
 }
 },
@@ -347,11 +359,11 @@
 "source": "Hyjal Summit - Sylvestris Dusksong",
 "link": "https://forever.warcraftdb.com/data/item/278280",
 "holy": {
-"stats": "20 Stamina, 27 Intellect / 1.5% Crit Strike Chance, 9 Spell Power",
+"stats": "15 Stamina, 28 Intellect, 9 Spirit / 1.5% Crit Strike Chance, 20 Spell Power",
 "difficulty": "Raid"
 },
 "shadow": {
-"stats": "20 Stamina, 27 Intellect / 1.5% Crit Strike Chance, 9 Spell Power",
+"stats": "15 Stamina, 28 Intellect, 9 Spirit / 1.5% Crit Strike Chance, 20 Spell Power",
 "difficulty": "Raid"
 }
 },
@@ -368,6 +380,18 @@
 }
 },
 {
+"name": "Prism of Duality",
+"slot": "Trinkets",
+"kind": "item",
+"ranks": {},
+"source": "Hyjal Summit - Anara Chillwind",
+"link": "https://forever.warcraftdb.com/data/item/278304",
+"shadow": {
+"stats": " / 1.2% Hit Chance, Effect: Prism of Duality",
+"difficulty": "Raid"
+}
+},
+{
 "name": "Wand of Pale Light",
 "slot": "Wands",
 "kind": "item",
@@ -375,7 +399,7 @@
 "source": "Hyjal Summit - Anara Chillwind",
 "link": "https://forever.warcraftdb.com/data/item/278305",
 "holy": {
-"stats": "10 Stamina / 22 Healing Power",
+"stats": "11 Stamina / 24 Healing Power",
 "difficulty": "Raid"
 }
 },
@@ -387,7 +411,7 @@
 "source": "Hyjal Summit - Anara Chillwind",
 "link": "https://forever.warcraftdb.com/data/item/278306",
 "holy": {
-"stats": "24 Stamina / 7 Mana Per 5 Seconds, 31 Healing Power",
+"stats": "17 Stamina, 14 Intellect / 7 Mana Per 5 Seconds, 31 Healing Power",
 "difficulty": "Raid"
 }
 },
@@ -399,7 +423,7 @@
 "source": "Hyjal Summit - Elder Minderel",
 "link": "https://forever.warcraftdb.com/data/item/278317",
 "holy": {
-"stats": "8 Stamina, 7 Intellect, 14 Spirit / 35 Healing Power",
+"stats": "8 Stamina, 7 Intellect, 15 Spirit / 37 Healing Power",
 "difficulty": "Raid"
 }
 },
@@ -411,7 +435,7 @@
 "source": "Hyjal Summit - Elder Minderel",
 "link": "https://forever.warcraftdb.com/data/item/278318",
 "holy": {
-"stats": "22 Stamina, 15 Intellect, 29 Spirit / 31 Healing Power",
+"stats": "15 Stamina, 22 Intellect, 30 Spirit / 31 Healing Power",
 "difficulty": "Raid"
 }
 },
@@ -423,11 +447,11 @@
 "source": "Hyjal Summit - Tracker Stillwind",
 "link": "https://forever.warcraftdb.com/data/item/278389",
 "holy": {
-"stats": "18 Stamina, 23 Intellect, 10 Fire Resistance / 1% Hit Chance, 26 Spell Power",
+"stats": "19 Stamina, 21 Intellect, 10 Fire Resistance / 1.6% Hit Chance, 27 Spell Power",
 "difficulty": "Raid"
 },
 "shadow": {
-"stats": "18 Stamina, 23 Intellect, 10 Fire Resistance / 1% Hit Chance, 26 Spell Power",
+"stats": "19 Stamina, 21 Intellect, 10 Fire Resistance / 1.6% Hit Chance, 27 Spell Power",
 "difficulty": "Raid"
 }
 },
@@ -439,11 +463,11 @@
 "source": "Hyjal Summit - Nythus the Dreambound",
 "link": "https://forever.warcraftdb.com/data/item/278395",
 "holy": {
-"stats": "15 Stamina / 1.2% Hit Chance, 14 Spell Power",
+"stats": "8 Stamina / 1.3% Hit Chance, 15 Spell Power",
 "difficulty": "Raid"
 },
 "shadow": {
-"stats": "15 Stamina / 1.2% Hit Chance, 14 Spell Power",
+"stats": "8 Stamina / 1.3% Hit Chance, 15 Spell Power",
 "difficulty": "Raid"
 }
 },
@@ -455,7 +479,7 @@
 "source": "Hyjal Summit - Nythus the Dreambound",
 "link": "https://forever.warcraftdb.com/data/item/278405",
 "holy": {
-"stats": "14 Stamina, 13 Intellect / 33 Healing Power",
+"stats": "15 Stamina, 13 Intellect / 33 Healing Power",
 "difficulty": "Raid"
 }
 },
@@ -467,7 +491,7 @@
 "source": "Hyjal Summit - Council of Thorns",
 "link": "https://forever.warcraftdb.com/data/item/278407",
 "holy": {
-"stats": "23 Stamina, 13 Intellect / 1% Crit Strike Chance, 26 Healing Power",
+"stats": "24 Stamina, 14 Intellect / 1% Crit Strike Chance, 31 Healing Power",
 "difficulty": "Raid"
 }
 },
@@ -479,7 +503,7 @@
 "source": "Hyjal Summit - Old Gloomlurker",
 "link": "https://forever.warcraftdb.com/data/item/278413",
 "shadow": {
-"stats": "18 Stamina, 12 Intellect, 12 Spirit / 26 Shadow Power",
+"stats": "12 Stamina, 12 Intellect, 12 Spirit / 1.2% Hit Chance, 26 Shadow Power",
 "difficulty": "Raid"
 }
 },
@@ -491,7 +515,7 @@
 "source": "Hyjal Summit - Old Gloomlurker",
 "link": "https://forever.warcraftdb.com/data/item/278420",
 "holy": {
-"stats": "23 Stamina, 18 Intellect, 19 Spirit / 40 Healing Power",
+"stats": "18 Stamina, 18 Intellect, 19 Spirit / 51 Healing Power",
 "difficulty": "Raid"
 }
 },
@@ -503,11 +527,11 @@
 "source": "Hyjal Summit - Gharalis the Abyssal",
 "link": "https://forever.warcraftdb.com/data/item/278428",
 "holy": {
-"stats": "16 Stamina, 13 Intellect / 5 Spell Pierce, 7 Spell Power",
+"stats": "6 Stamina, 16 Intellect / 5 Spell Pierce, 15 Spell Power",
 "difficulty": "Raid"
 },
 "shadow": {
-"stats": "16 Stamina, 13 Intellect / 5 Spell Pierce, 7 Spell Power",
+"stats": "6 Stamina, 16 Intellect / 5 Spell Pierce, 15 Spell Power",
 "difficulty": "Raid"
 }
 },
@@ -519,7 +543,7 @@
 "source": "Hyjal Summit - Gharalis the Abyssal",
 "link": "https://forever.warcraftdb.com/data/item/278434",
 "holy": {
-"stats": "10 Stamina, 13 Spirit, 10 Shadow Resistance / 26 Healing Power",
+"stats": "10 Stamina, 10 Intellect, 6 Spirit, 10 Shadow Resistance / 26 Healing Power",
 "difficulty": "Raid"
 }
 },
@@ -531,11 +555,11 @@
 "source": "Raids - Boss not known yet",
 "link": "https://forever.warcraftdb.com/data/item/278441",
 "holy": {
-"stats": "13 Stamina, 18 Intellect / 1% Hit Chance, 20 Spell Power",
+"stats": "11 Stamina, 19 Intellect / 1.4% Hit Chance, 21 Spell Power",
 "difficulty": "Raid"
 },
 "shadow": {
-"stats": "13 Stamina, 18 Intellect / 1% Hit Chance, 20 Spell Power",
+"stats": "11 Stamina, 19 Intellect / 1.4% Hit Chance, 21 Spell Power",
 "difficulty": "Raid"
 }
 },
@@ -547,7 +571,7 @@
 "source": "Raids - Boss not known yet",
 "link": "https://forever.warcraftdb.com/data/item/278448",
 "holy": {
-"stats": "19 Stamina, 17 Intellect, 27 Spirit / 35 Healing Power",
+"stats": "17 Stamina, 18 Intellect, 19 Spirit / 64 Healing Power",
 "difficulty": "Raid"
 }
 },
@@ -559,7 +583,7 @@
 "source": "Hyjal Summit - Kathris the Haunted",
 "link": "https://forever.warcraftdb.com/data/item/278453",
 "holy": {
-"stats": "10 Stamina, 13 Shadow Resistance / 1% Crit Strike Chance, 20 Healing Power",
+"stats": "13 Stamina, 10 Shadow Resistance / 1% Crit Strike Chance, 24 Healing Power",
 "difficulty": "Raid"
 }
 },
@@ -571,11 +595,11 @@
 "source": "Hyjal Summit - Council of Thorns",
 "link": "https://forever.warcraftdb.com/data/item/278454",
 "holy": {
-"stats": "6 Stamina / 5 Spell Pierce, 94 Spell Power",
+"stats": "6 Stamina / 3 Spell Pierce, 98 Spell Power",
 "difficulty": "Raid"
 },
 "shadow": {
-"stats": "6 Stamina / 5 Spell Pierce, 94 Spell Power",
+"stats": "6 Stamina / 3 Spell Pierce, 98 Spell Power",
 "difficulty": "Raid"
 }
 },
@@ -587,7 +611,7 @@
 "source": "Hyjal Summit - Council of Thorns",
 "link": "https://forever.warcraftdb.com/data/item/278455",
 "holy": {
-"stats": "21 Stamina, 17 Spirit / 1% Crit Strike Chance, 20 Healing Power",
+"stats": "18 Stamina, 11 Intellect, 18 Spirit / 1% Crit Strike Chance, 29 Healing Power",
 "difficulty": "Raid"
 }
 },
@@ -599,7 +623,7 @@
 "source": "Hyjal Summit - Kathris the Haunted",
 "link": "https://forever.warcraftdb.com/data/item/278463",
 "shadow": {
-"stats": "18 Spirit / 1.2% Hit Chance, 34 Shadow Power",
+"stats": "19 Intellect / 1.3% Hit Chance, 36 Shadow Power",
 "difficulty": "Raid"
 }
 },
@@ -611,11 +635,11 @@
 "source": "Hyjal Summit - Council of Thorns",
 "link": "https://forever.warcraftdb.com/data/item/278495",
 "holy": {
-"stats": "10 Intellect / 0.6% Hit Chance, 25 Spell Power",
+"stats": "6 Intellect / 1.1% Hit Chance, 27 Spell Power",
 "difficulty": "Raid"
 },
 "shadow": {
-"stats": "10 Intellect / 0.6% Hit Chance, 25 Spell Power",
+"stats": "6 Intellect / 1.1% Hit Chance, 27 Spell Power",
 "difficulty": "Raid"
 }
 },
@@ -627,7 +651,7 @@
 "source": "Hyjal Summit - Time-Lost Battalion",
 "link": "https://forever.warcraftdb.com/data/item/278498",
 "holy": {
-"stats": "10 Stamina, 19 Spirit / 40 Healing Power",
+"stats": "10 Stamina, 11 Intellect, 14 Spirit / 40 Healing Power",
 "difficulty": "Raid"
 }
 },
@@ -687,11 +711,11 @@
 "source": "Hyjal Summit - Time-Lost Battalion",
 "link": "https://forever.warcraftdb.com/data/item/278520",
 "holy": {
-"stats": "17 Stamina, 31 Intellect, 10 Spirit / 26 Spell Power",
+"stats": "17 Stamina, 32 Intellect / 1% Hit Chance, 26 Spell Power",
 "difficulty": "Raid"
 },
 "shadow": {
-"stats": "17 Stamina, 31 Intellect, 10 Spirit / 26 Spell Power",
+"stats": "17 Stamina, 32 Intellect / 1% Hit Chance, 26 Spell Power",
 "difficulty": "Raid"
 }
 },
@@ -703,11 +727,11 @@
 "source": "Hyjal Summit - Time-Lost Battalion",
 "link": "https://forever.warcraftdb.com/data/item/278539",
 "holy": {
-"stats": "10 Stamina, 10 Intellect / 1.1% Hit Chance, 18 Spell Power",
+"stats": "10 Stamina, 10 Intellect / 1.1% Hit Chance, 19 Spell Power",
 "difficulty": "Raid"
 },
 "shadow": {
-"stats": "10 Stamina, 10 Intellect / 1.1% Hit Chance, 18 Spell Power",
+"stats": "10 Stamina, 10 Intellect / 1.1% Hit Chance, 19 Spell Power",
 "difficulty": "Raid"
 }
 },
@@ -719,11 +743,11 @@
 "source": "Hyjal Summit - Elder Minderel",
 "link": "https://forever.warcraftdb.com/data/item/278541",
 "holy": {
-"stats": "23 Stamina, 25 Intellect / 5 Spell Pierce, 18 Spell Power",
+"stats": "13 Stamina, 23 Intellect / 5 Spell Pierce, 30 Spell Power",
 "difficulty": "Raid"
 },
 "shadow": {
-"stats": "23 Stamina, 25 Intellect / 5 Spell Pierce, 18 Spell Power",
+"stats": "13 Stamina, 23 Intellect / 5 Spell Pierce, 30 Spell Power",
 "difficulty": "Raid"
 }
 },
@@ -734,8 +758,12 @@
 "ranks": {},
 "source": "Hyjal Summit - Sylvestris Dusksong",
 "link": "https://forever.warcraftdb.com/data/item/278546",
+"holy": {
+"stats": "13 Stamina / 1% Crit Strike Chance, 3 Spell Pierce, 15 Spell Power",
+"difficulty": "Raid"
+},
 "shadow": {
-"stats": "13 Stamina, 10 Intellect / 1% Crit Strike Chance, 3 Spell Pierce",
+"stats": "13 Stamina / 1% Crit Strike Chance, 3 Spell Pierce, 15 Spell Power",
 "difficulty": "Raid"
 }
 },
@@ -747,7 +775,7 @@
 "source": "Onyxia's Lair - Onyxia",
 "link": "https://forever.warcraftdb.com/data/item/278548",
 "holy": {
-"stats": "16 Stamina, 15 Spirit, 10 Fire Resistance / 42 Healing Power",
+"stats": "16 Stamina, 10 Intellect, 10 Spirit, 10 Fire Resistance / 44 Healing Power",
 "difficulty": "Raid"
 }
 },
@@ -759,7 +787,7 @@
 "source": "Onyxia's Lair - Onyxia",
 "link": "https://forever.warcraftdb.com/data/item/278551",
 "holy": {
-"stats": "11 Stamina, 10 Spirit / 176 Healing Power, Effect: Matron's Call",
+"stats": "9 Stamina, 5 Intellect, 11 Spirit / 184 Healing Power, Effect: Matron's Call",
 "difficulty": "Raid"
 }
 },
@@ -771,11 +799,11 @@
 "source": "The Barrow Deeps - Chillhowl",
 "link": "https://forever.warcraftdb.com/data/item/278615",
 "holy": {
-"stats": "23 Stamina, 18 Intellect / 3 Spell Pierce, 29 Spell Power",
+"stats": "19 Stamina, 18 Intellect / 1% Hit Chance, 3 Spell Pierce, 29 Spell Power",
 "difficulty": "Raid"
 },
 "shadow": {
-"stats": "23 Stamina, 18 Intellect / 3 Spell Pierce, 29 Spell Power",
+"stats": "19 Stamina, 18 Intellect / 1% Hit Chance, 3 Spell Pierce, 29 Spell Power",
 "difficulty": "Raid"
 }
 },
@@ -787,11 +815,11 @@
 "source": "The Barrow Deeps - Khalith the Dreadspinner",
 "link": "https://forever.warcraftdb.com/data/item/278659",
 "holy": {
-"stats": "16 Stamina, 24 Spirit / 1% Hit Chance, 13 Spell Power",
+"stats": "16 Stamina, 16 Intellect / 1% Hit Chance, 13 Spell Power",
 "difficulty": "Raid"
 },
 "shadow": {
-"stats": "16 Stamina, 24 Spirit / 1% Hit Chance, 13 Spell Power",
+"stats": "16 Stamina, 16 Intellect / 1% Hit Chance, 13 Spell Power",
 "difficulty": "Raid"
 }
 },
@@ -803,7 +831,7 @@
 "source": "The Barrow Deeps - Amethrax",
 "link": "https://forever.warcraftdb.com/data/item/278662",
 "holy": {
-"stats": "26 Stamina, 18 Spirit, 12 Arcane Resistance / 1% Crit Strike Chance, 29 Healing Power",
+"stats": "26 Stamina, 12 Intellect, 18 Arcane Resistance / 1% Crit Strike Chance, 29 Healing Power",
 "difficulty": "Raid"
 }
 },
@@ -815,7 +843,7 @@
 "source": "The Barrow Deeps - Khalith the Dreadspinner",
 "link": "https://forever.warcraftdb.com/data/item/278664",
 "holy": {
-"stats": "22 Stamina, 31 Intellect, 21 Spirit / 176 Healing Power",
+"stats": "24 Stamina, 32 Intellect / 1.5% Crit Strike Chance, 184 Healing Power",
 "difficulty": "Raid"
 }
 },
@@ -827,7 +855,7 @@
 "source": "The Barrow Deeps - Well of Sorrow",
 "link": "https://forever.warcraftdb.com/data/item/278667",
 "holy": {
-"stats": "4 Stamina / 0.5% Crit Strike Chance, 22 Healing Power",
+"stats": "4 Stamina / 0.5% Crit Strike Chance, 24 Healing Power",
 "difficulty": "Raid"
 }
 },
@@ -839,11 +867,75 @@
 "source": "The Barrow Deeps - Khalith the Dreadspinner",
 "link": "https://forever.warcraftdb.com/data/item/278934",
 "holy": {
-"stats": "20 Stamina, 20 Spirit, 12 Shadow Resistance / 1% Crit Strike Chance, 21 Spell Power",
+"stats": "20 Stamina, 10 Intellect, 12 Shadow Resistance / 1% Crit Strike Chance, 1.5% Hit Chance, 21 Spell Power",
 "difficulty": "Raid"
 },
 "shadow": {
-"stats": "20 Stamina, 20 Spirit, 12 Shadow Resistance / 1% Crit Strike Chance, 21 Spell Power",
+"stats": "20 Stamina, 10 Intellect, 12 Shadow Resistance / 1% Crit Strike Chance, 1.5% Hit Chance, 21 Spell Power",
+"difficulty": "Raid"
+}
+},
+{
+"name": "Deepburn Mantle",
+"slot": "Shoulders",
+"kind": "item",
+"ranks": {},
+"source": "Raids - Boss not known yet",
+"link": "https://forever.warcraftdb.com/data/item/278946",
+"holy": {
+"stats": "11 Stamina / 1% Crit Strike Chance, 1.5% Hit Chance, 26 Spell Power",
+"difficulty": "Raid"
+},
+"shadow": {
+"stats": "11 Stamina / 1% Crit Strike Chance, 1.5% Hit Chance, 26 Spell Power",
+"difficulty": "Raid"
+}
+},
+{
+"name": "Darlissa's Embrace",
+"slot": "Chest",
+"kind": "item",
+"ranks": {},
+"source": "The Barrow Deeps - Darlissa",
+"link": "https://forever.warcraftdb.com/data/item/278964",
+"holy": {
+"stats": "19 Stamina / 6 Spell Pierce, 30 Spell Power",
+"difficulty": "Raid"
+},
+"shadow": {
+"stats": "19 Stamina / 6 Spell Pierce, 30 Spell Power",
+"difficulty": "Raid"
+}
+},
+{
+"name": "Gloves of Distant Self",
+"slot": "Hands",
+"kind": "item",
+"ranks": {},
+"source": "Raids - Boss not known yet",
+"link": "https://forever.warcraftdb.com/data/item/278971",
+"holy": {
+"stats": "16 Intellect / 1.5% Crit Strike Chance, 25 Spell Power",
+"difficulty": "Raid"
+},
+"shadow": {
+"stats": "16 Intellect / 1.5% Crit Strike Chance, 25 Spell Power",
+"difficulty": "Raid"
+}
+},
+{
+"name": "Signet of Darkhallow",
+"slot": "Rings",
+"kind": "item",
+"ranks": {},
+"source": "The Barrow Deeps - Cache of the Warden",
+"link": "https://forever.warcraftdb.com/data/item/278981",
+"holy": {
+"stats": "9 Stamina, 9 Intellect / 1.2% Hit Chance, 3 Spell Pierce, 16 Spell Power",
+"difficulty": "Raid"
+},
+"shadow": {
+"stats": "9 Stamina, 9 Intellect / 1.2% Hit Chance, 3 Spell Pierce, 16 Spell Power",
 "difficulty": "Raid"
 }
 },
@@ -891,7 +983,7 @@
 "source": "Hyjal Summit - Anara Chillwind",
 "link": "https://forever.warcraftdb.com/data/item/279487",
 "holy": {
-"stats": "16 Stamina, 24 Spirit / 35 Healing Power",
+"stats": "11 Stamina, 10 Intellect, 24 Spirit / 35 Healing Power",
 "difficulty": "Raid"
 }
 },
@@ -903,7 +995,7 @@
 "source": "Hyjal Summit - Gharalis the Abyssal",
 "link": "https://forever.warcraftdb.com/data/item/279491",
 "holy": {
-"stats": "15 Stamina, 12 Intellect, 21 Spirit / 29 Healing Power",
+"stats": "15 Stamina, 12 Intellect, 22 Spirit / 29 Healing Power",
 "difficulty": "Raid"
 }
 },
@@ -915,7 +1007,7 @@
 "source": "The Barrow Deeps - Well of Sorrow",
 "link": "https://forever.warcraftdb.com/data/item/279495",
 "shadow": {
-"stats": "15 Stamina, 18 Intellect / 54 Shadow Power",
+"stats": "10 Stamina, 18 Intellect / 1% Hit Chance, 54 Shadow Power",
 "difficulty": "Raid"
 }
 },
@@ -955,7 +1047,23 @@
 "source": "Hyjal Summit - Council of Thorns",
 "link": "https://forever.warcraftdb.com/data/item/280205",
 "holy": {
-"stats": "12 Stamina, 10 Spirit / 10 Haste Rating, 31 Healing Power",
+"stats": "11 Stamina, 11 Intellect, 6 Spirit / 10 Haste Rating, 33 Healing Power",
+"difficulty": "Raid"
+}
+},
+{
+"name": "Bracers of the Unmade King",
+"slot": "Wrists",
+"kind": "item",
+"ranks": {},
+"source": "Hyjal Summit - Council of Thorns",
+"link": "https://forever.warcraftdb.com/data/item/280208",
+"holy": {
+"stats": "13 Stamina, 12 Intellect / 3 Spell Pierce, 18 Spell Power",
+"difficulty": "Raid"
+},
+"shadow": {
+"stats": "13 Stamina, 12 Intellect / 3 Spell Pierce, 18 Spell Power",
 "difficulty": "Raid"
 }
 },
@@ -967,7 +1075,7 @@
 "source": "Hyjal Summit - The Wild King",
 "link": "https://forever.warcraftdb.com/data/item/280213",
 "holy": {
-"stats": "9 Stamina, 8 Intellect / 37 Healing Power, Effect: Resist Fear 05",
+"stats": "10 Stamina, 9 Intellect / 40 Healing Power, Effect: Resist Fear 05",
 "difficulty": "Raid"
 }
 },
@@ -979,7 +1087,7 @@
 "source": "Hyjal Summit - The Wild King (tier token)",
 "link": "https://forever.warcraftdb.com/data/item/280912",
 "holy": {
-"stats": "20 Stamina, 15 Intellect, 15 Spirit, 10 Nature Resistance / 1% Crit Strike Chance, 37 Healing Power",
+"stats": "22 Stamina, 16 Intellect, 16 Spirit, 10 Nature Resistance / 1.07% Crit Strike Chance, 39 Healing Power",
 "difficulty": "Raid"
 }
 },
@@ -991,7 +1099,7 @@
 "source": "Raids - Boss not known yet",
 "link": "https://forever.warcraftdb.com/data/item/280918",
 "holy": {
-"stats": "21 Stamina, 20 Intellect, 14 Spirit, 10 Nature Resistance / 40 Healing Power",
+"stats": "22 Stamina, 21 Intellect, 15 Spirit, 10 Nature Resistance / 41 Healing Power",
 "difficulty": "Raid"
 }
 },
@@ -1003,11 +1111,11 @@
 "source": "Hyjal Summit - The Wild King (tier token)",
 "link": "https://forever.warcraftdb.com/data/item/280919",
 "holy": {
-"stats": "21 Stamina, 16 Intellect, 10 Nature Resistance / 1.7% Hit Chance, 23 Spell Power",
+"stats": "23 Stamina, 17 Intellect, 10 Nature Resistance / 1.9% Hit Chance, 24 Spell Power",
 "difficulty": "Raid"
 },
 "shadow": {
-"stats": "21 Stamina, 16 Intellect, 10 Nature Resistance / 1.7% Hit Chance, 23 Spell Power",
+"stats": "23 Stamina, 17 Intellect, 10 Nature Resistance / 1.9% Hit Chance, 24 Spell Power",
 "difficulty": "Raid"
 }
 },
@@ -1019,11 +1127,11 @@
 "source": "Raids - Boss not known yet",
 "link": "https://forever.warcraftdb.com/data/item/280924",
 "holy": {
-"stats": "20 Stamina, 17 Intellect, 10 Nature Resistance / 1.2% Hit Chance, 27 Spell Power",
+"stats": "21 Stamina, 18 Intellect, 10 Nature Resistance / 1.3% Hit Chance, 28 Spell Power",
 "difficulty": "Raid"
 },
 "shadow": {
-"stats": "20 Stamina, 17 Intellect, 10 Nature Resistance / 1.2% Hit Chance, 27 Spell Power",
+"stats": "21 Stamina, 18 Intellect, 10 Nature Resistance / 1.3% Hit Chance, 28 Spell Power",
 "difficulty": "Raid"
 }
 }
