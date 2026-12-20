@@ -25,10 +25,10 @@
   <button class="wh" id="w-head" aria-expanded="true"><span class="ar" id="w-ar">&#9662;</span><h2>Where Your Upgrades Are</h2><span class="ct muted" id="w-ct"></span></button>
   <div id="w-body">
   <p class="muted" style="margin:6px 0 0">An item counts as an upgrade when it ranks above the best one you own in that slot on the list. Rings and trinkets count against your second best, since you wear two. Click a row to see the items. Enchants are left out of the counts.</p>
-  <h3>Dungeons and Raids</h3>
-  <div class="scroll"><table><thead><tr><th>Source</th><th class="c h-ink">Healing</th><th class="c d-ink">Shadow</th><th class="c">Both Specs</th><th class="c">Items</th><th style="width:22%"></th></tr></thead><tbody id="w-dungeon"></tbody></table></div>
-  <h3>Everything Else</h3>
-  <div class="scroll"><table><thead><tr><th>Source</th><th class="c h-ink">Healing</th><th class="c d-ink">Shadow</th><th class="c">Both Specs</th><th class="c">Items</th><th style="width:22%"></th></tr></thead><tbody id="w-other"></tbody></table></div>
+  <button class="wh" id="w-h-dungeon" aria-expanded="true" style="margin-top:14px"><span class="ar" id="w-a-dungeon">&#9662;</span><h3 style="margin:0">Dungeons and Raids</h3><span class="ct muted" id="w-c-dungeon"></span></button>
+  <div class="scroll" id="w-b-dungeon"><table><thead><tr><th>Source</th><th class="c h-ink">Healing</th><th class="c d-ink">Shadow</th><th class="c">Both Specs</th><th class="c">Items</th><th style="width:22%"></th></tr></thead><tbody id="w-dungeon"></tbody></table></div>
+  <button class="wh" id="w-h-other" aria-expanded="true" style="margin-top:14px"><span class="ar" id="w-a-other">&#9662;</span><h3 style="margin:0">Everything Else</h3><span class="ct muted" id="w-c-other"></span></button>
+  <div class="scroll" id="w-b-other"><table><thead><tr><th>Source</th><th class="c h-ink">Healing</th><th class="c d-ink">Shadow</th><th class="c">Both Specs</th><th class="c">Items</th><th style="width:22%"></th></tr></thead><tbody id="w-other"></tbody></table></div>
   </div>
 </section>
 
@@ -96,6 +96,7 @@ function draw(){
   const max=Math.max(1,...rows.map(r=>r.tot));
   {const ws=shut.has('@where'),th=rows.reduce((n,r)=>n+r.h,0),td=rows.reduce((n,r)=>n+r.d,0);$('#w-body').hidden=ws;$('#w-head').setAttribute('aria-expanded',String(!ws));$('#w-ar').innerHTML=ws?'&#9656;':'&#9662;';$('#w-ct').textContent=th+' healing and '+td+' shadow upgrades left'}
   for(const typ of ['dungeon','other']){const tb=$('#w-'+typ);tb.innerHTML='';
+    {const z=shut.has('@'+typ),rr=rows.filter(x=>x.t===typ);$('#w-b-'+typ).hidden=z;$('#w-h-'+typ).setAttribute('aria-expanded',String(!z));$('#w-a-'+typ).innerHTML=z?'&#9656;':'&#9662;';$('#w-c-'+typ).textContent=rr.reduce((n,r)=>n+r.h,0)+' healing, '+rr.reduce((n,r)=>n+r.d,0)+' shadow'}
     for(const r of rows.filter(x=>x.t===typ)){const k=r.t+'|'+r.g,tr=el('tr',{class:'src'+(r.tot?'':' zero'),tabindex:0},`<td>${open.has(k)?'&#9662;':'&#9656;'} ${esc(r.g)}</td><td class="c h-ink">${r.h}</td><td class="c d-ink">${r.d}</td><td class="c">${r.both}</td><td class="c">${r.tot}</td><td><div class="barwrap" style="width:${100*r.tot/max}%"><i class="bh" style="flex:${r.h-r.both}"></i><i class="bb" style="flex:${r.both}"></i><i class="bd" style="flex:${r.d-r.both}"></i></div></td>`);
       const tog=()=>{open.has(k)?open.delete(k):open.add(k);draw()};tr.addEventListener('click',tog);tr.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tog()}});tb.appendChild(tr);
       if(open.has(k)){const list=r.items.filter(d=>!own.has(id(d))).sort((a,b)=>((upH(b)||upD(b))-(upH(a)||upD(a)))||(rk(a)-rk(b))||((a.hr||99)-(b.hr||99))||SLOTS.indexOf(a.s)-SLOTS.indexOf(b.s));
@@ -111,7 +112,7 @@ function draw(){
     const its=list.filter(d=>d.k==='item'),nh=its.filter(upH).length,nd=its.filter(upD).length;hd.innerHTML=`<span class="ar">${isShut?'&#9656;':'&#9662;'}</span><h3>${esc(s)}</h3><span class="ct muted">${nh} healing and ${nd} shadow upgrades left</span>`;hd.addEventListener('click',()=>{shut.has(s)?shut.delete(s):shut.add(s);draw()});box.appendChild(hd);tb.appendChild(tbody);sc.appendChild(tb);if(!isShut)box.appendChild(sc);body.appendChild(box)}
   save();
 }
-$('#exp-all').addEventListener('click',()=>{for(const s of SLOTS)shut.delete(s);draw()});$('#col-all').addEventListener('click',()=>{const w=shut.has('@where');shut=new Set(SLOTS);if(w)shut.add('@where');draw()});$('#w-head').addEventListener('click',()=>{shut.has('@where')?shut.delete('@where'):shut.add('@where');draw()});
+$('#exp-all').addEventListener('click',()=>{for(const s of SLOTS)shut.delete(s);draw()});$('#col-all').addEventListener('click',()=>{const keep=[...shut].filter(k=>k[0]==='@');shut=new Set([...SLOTS,...keep]);draw()});for(const typ of ['dungeon','other'])$('#w-h-'+typ).addEventListener('click',()=>{const k='@'+typ;shut.has(k)?shut.delete(k):shut.add(k);draw()});$('#w-head').addEventListener('click',()=>{shut.has('@where')?shut.delete('@where'):shut.add('@where');draw()});
 const j=$('#jump');for(const s of SLOTS){const a=el('a',{href:'#slot-'+s.replace(/[^a-z]/gi,'')},esc(s.replace(' Weapons','')));a.addEventListener('click',()=>{if(shut.has(s)){shut.delete(s);draw()}});j.appendChild(a)}
 // Item popup on hover, in the style of a game tooltip. Built from the planner's own data, because a page here cannot load Wowhead's tooltip script.
 const tipEl=$('#itip'),BYN={};for(const d of DATA)if(!BYN[d.n])BYN[d.n]=d;let tipT=null,tipA=null;
