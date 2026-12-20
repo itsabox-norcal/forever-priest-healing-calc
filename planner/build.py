@@ -63,7 +63,9 @@ items.append({'name':"Thaurissan's Royal Scepter",'slot':'Off-Hands','kind':'ite
 # Raid drops (Hyjal Summit, The Barrow Deeps) a priest can use: made by raid_loot.py from Wowhead's loot lists and the wowsims item stats. Added 17 Dec 2026 at Peter's request.
 items+=json.load(open(os.path.join(HERE,'raid_items.json')))
 DROP=re.compile(r"(^|/|\s)(Master's|Eternal)\s|of Shadow Wrath",re.I)
-items=[i for i in items if not (DROP.search(i['name']) and 'Wand of Eternal Light' not in i['name'])]
+items=[i for i in items if not (DROP.search(i['name']) and 'Wand of Eternal Light' not in i['name'] and i['name']!='Tearfall Bracers of Shadow Wrath')]   # the Tearfall bracers are kept: the shadow sim picks them as best in slot
+# Best in slot shadow gear according to the wowsims shadow sim (the list Peter posted on 20 Dec 2026). Marked "sim best" on the page. Don Rodrigo's Band (Alterac Valley, Exalted) is on that list but stays out: Peter had battleground Exalted items removed.
+SIMBIS={"Crown of Conviction","King's Covenant","Dreamless Sky Epaulets","Astral Veil","Garb of Conviction","Tearfall Bracers of Shadow Wrath","Key to the Kingdom","Wand of Forgotten Wails","Gloves of Spell Mastery","Belt of the Archmage","Leggings of Overwhelming Power","Shriekstep Slippers","Don Rodrigo's Band","Warden's Signet of Brilliance","Weakness Analyzer","Eye of the Beast"}
 # Items Peter wants kept in the slot lists but left out of the "Where your upgrades are" table and counts.
 NOUP={'redemption'}
 DROP2=re.compile(r"cassandra's grace|earthenweave crown|tearfall bracers of healing|flameweave cuffs of healing|revelosh'?s? gloves of healing|crimson felt hat|felcloth hood|brewmancer nightcap|rosewine circle|glowing brightwood staff|archivist cape of healing|embrace of the wind serpent|orb of the darkmoon|tooth of gnarr|glowing eye of mordresh|theramore.*wraps|briny sash|earthenweave cord|gilded waistcord|mooncloth leggings|outrider's silk leggings / sentinel|premier mooncloth boots|runed ring.*healing|green lens of healing|earthenweave cuffs|oblivion's touch|drakestone of healing|shaper's robe|black horn necklace|quel'dorai channeling rod|guiding stave of wisdom|stormcloth vest|robes of the exalted|argent shoulders|premier mooncloth mantle|verek's loyal wraps|wyrmthalak's shackles|mooncloth shoulders|earthenweave mantle|nethergeld shoulders|mantle of lost hope|mantle of the scarlet crusade|atal'ai gloves of healing|spritewing mantle",re.I)   # removed at Peter's request (Mantle of the Scarlet Crusade was added by hand on 13 Dec 2026 and hidden again the same day)
@@ -86,6 +88,6 @@ for i in items:
     h=i.get('holy',{}); sh=i.get('shadow',{}); r=i['ranks']
     data.append({'x':1 if i['name'].lower() in NOUP else 0,'n':i['name'],'s':i['slot'],'k':i['kind'],'t':typ,'g':grp,'b':det,'l':wowhead(i),
       'rs':r.get('holyShort',0),'rl':r.get('holyLong',0),'rd':r.get('shadow',0),
-      'hs':h.get('stats',''),'ds':sh.get('stats',''),'f':h.get('focus',''),'d':h.get('difficulty') or sh.get('difficulty') or '','v':stats(h.get('stats')) if h else None,'tv':1 if i['name'].lower() in TV else 0,'w':stats_sh(sh.get('stats')) if sh else None})
+      'hs':h.get('stats',''),'ds':sh.get('stats',''),'f':h.get('focus',''),'d':h.get('difficulty') or sh.get('difficulty') or '','v':stats(h.get('stats')) if h else None,'tv':1 if i['name'].lower() in TV else 0,'sb':1 if i['name'] in SIMBIS else 0,'w':stats_sh(sh.get('stats')) if sh else None})
 out=json.dumps(data,separators=(',',':'),ensure_ascii=False)
 open(os.path.join(HERE,'data.json'),'w').write(out+'\n'); print('wrote planner/data.json',len(data),'items')

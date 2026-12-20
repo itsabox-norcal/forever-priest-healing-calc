@@ -1,5 +1,21 @@
 [
 {
+"name": "Key to the Kingdom",
+"slot": "Two-Handed Weapons",
+"kind": "item",
+"ranks": {},
+"source": "Raids - Boss not known yet",
+"link": "https://forever.warcraftdb.com/data/item/228166",
+"holy": {
+"stats": "27 Stamina, 20 Intellect, 17 Spirit / 5 Spell Pierce, 94 Spell Power",
+"difficulty": "Raid"
+},
+"shadow": {
+"stats": "27 Stamina, 20 Intellect, 17 Spirit / 5 Spell Pierce, 94 Spell Power",
+"difficulty": "Raid"
+}
+},
+{
 "name": "Twisted Bough of the World Tree",
 "slot": "Two-Handed Weapons",
 "kind": "item",
