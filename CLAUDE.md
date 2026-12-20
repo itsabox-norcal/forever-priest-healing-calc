@@ -112,7 +112,7 @@ Gnome priest, level 60. Unbuffed panel: 547 healing power, 281 Intellect, 242 Sp
 
 - Penance heals for double its old base (rank 4: 850 a bolt, 2,550 a cast) and Soul Warding now cuts Power Word: Shield's cost by 60% (was 15%). Both are in `src/model.js`. Power Infusion now also works on the caster and on Power Word: Shield; it stays out by Peter's decision.
 - Vestments of Conviction (healing set): 2 pieces +10 Spirit, 3 pieces Fear Ward cooldown 60 s shorter, 4 pieces +26 healing and +9 damage, 5 pieces Penance and Prayer of Mending cooldown 1 s shorter. Raiments of Conviction (shadow): 2 pieces +1% hit, 3 pieces Shackle Undead 10 s longer, 4 pieces +14 damage and healing (+21 more against undead), 5 pieces Shadow Word: Death cooldown 3 s shorter. From `sim/priest/item_sets.go`. Not scored in the planner.
-- The planner marks the shadow pieces the wowsims shadow sim calls best in slot with a "sim best" tag (`SIMBIS` in `planner/build.py`, from a list Peter posted on 20 Dec 2026). Key to the Kingdom (two-hander, item 228166, source not known) and Tearfall Bracers of Shadow Wrath were added for it. Don Rodrigo's Band is on the list but stays out because Peter had battleground Exalted items removed.
+- The planner marks the shadow pieces the wowsims shadow sim calls best in slot with a "sim best" tag (`SIMBIS` in `planner/build.py`, from a list Peter posted on 20 Dec 2026). Key to the Kingdom (two-hander, item 228166, from Onyxia, Peter said 20 Dec 2026) and Tearfall Bracers of Shadow Wrath were added for it. Don Rodrigo's Band is on the list but stays out because Peter had battleground Exalted items removed.
 
 ## Other tools compared along the way
 
