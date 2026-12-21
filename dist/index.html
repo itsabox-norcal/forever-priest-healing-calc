@@ -291,7 +291,7 @@ async function initSync(){try{if(!window.claude||!claude.use)return;const [db,us
     else if(rts<ts)push();else note('Your ticks are saved to your account and follow you between computers.')}
   else{if(!ts)ts=1;push()}}catch(e){}}
 DATA.forEach(d=>{d.shr=d.rd});
-const id=d=>d.s+'|'+d.n.toLowerCase(), SLOTS=[...new Set(DATA.map(d=>d.s))], TWO=new Set(['Rings','Trinkets']);
+const id=d=>d.s+'|'+d.n.toLowerCase(), ORDER=['Head','Neck','Shoulders','Cloak','Chest','Wrists','Hands','Waist','Legs','Feet','Rings','Trinkets','Two-Handed Weapons','One-Handed Weapons','Off-Hands','Wands'], SLOTS=[...new Set(DATA.map(d=>d.s))].sort((a,b)=>(ORDER.indexOf(a)+1||99)-(ORDER.indexOf(b)+1||99)), TWO=new Set(['Rings','Trinkets']);
 const blui=()=>{$('#gblend').value=window.LIVE.blend;$('#blrow').hidden=$('#blnote').hidden=!isW()};
 $('#hlist').value=hl;$('#hlist').addEventListener('change',e=>{hl=e.target.value;blui();wbox();draw()});
 $('#gblend').addEventListener('input',e=>window.setBlend(+e.target.value));blui();
