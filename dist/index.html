@@ -215,7 +215,7 @@ details{margin-top:14px} summary{cursor:pointer;font-weight:600}
 </div>
 <div class="tab" id="tab-gear" role="tabpanel" aria-labelledby="tb-gear" hidden>
 <!-- The gear planner tab. build.js puts this into src/template.html at the GEAR marker and fills in the item data from planner/data.json. -->
-<style>#gctl>p{margin:0} #tab-gear th,#tab-gear td{white-space:normal;vertical-align:top} #tab-gear select{width:auto;font-family:inherit} #tab-gear h3{font-family:var(--display);font-size:16px;margin:0} #tab-gear a{color:inherit} #tab-gear input[type=number]{width:62px;padding:3px 6px} #wbox input:disabled{opacity:.75} .ctl{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin-top:14px;font-size:14px} .ctl input{width:62px;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:3px 6px;font-family:var(--mono)} #wbox{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center} [hidden]{display:none!important} #gctl .blendrow{max-width:640px}
+<style>#gctl>p{margin:0} #tab-gear th,#tab-gear td{white-space:normal;vertical-align:top} #tab-gear select{width:auto;font-family:inherit} #tab-gear h3{font-family:var(--display);font-size:16px;margin:0} #tab-gear a{color:inherit} #tab-gear input[type=number]{width:62px;padding:3px 6px} #wbox input{text-align:right} #wbox input:disabled{opacity:.75} .ctl{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin-top:14px;font-size:14px} .ctl input{width:62px;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:3px 6px;font-family:var(--mono)} #wbox{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center} [hidden]{display:none!important} #gctl .blendrow{max-width:640px}
 .ctl select{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:4px 8px}</style>
 <section class="panel" id="gctl">
   <p class="muted">The healing and shadow priest gear lists in one place. Tick the items you own under each slot, and the page counts what is still an upgrade from each dungeon and source.</p>
@@ -238,7 +238,7 @@ details{margin-top:14px} summary{cursor:pointer;font-weight:600}
 </style>
 <div id="itip" hidden></div>
 <section class="panel" id="where">
-  <button class="wh" id="w-head" aria-expanded="true"><span class="ar" id="w-ar">&#9662;</span><h2>Where Your Upgrades Are</h2><span class="ct muted" id="w-ct"></span></button>
+  <button class="wh" id="w-head" aria-expanded="true"><span class="ar" id="w-ar">&#9662;</span><h2>Upgrades by Zone</h2><span class="ct muted" id="w-ct"></span></button>
   <div id="w-body">
   <p class="muted" style="margin:6px 0 0">An item counts as an upgrade when it ranks above the best one you own in that slot on the list. Rings and trinkets count against your second best, since you wear two. Click a row to see the items. Enchants are left out of the counts.</p>
   <button class="wh" id="w-h-dungeon" aria-expanded="true" style="margin-top:14px"><span class="ar" id="w-a-dungeon">&#9662;</span><h3 style="margin:0">Dungeons and Raids</h3><span class="ct muted" id="w-c-dungeon"></span></button>
@@ -259,7 +259,7 @@ details{margin-top:14px} summary{cursor:pointer;font-weight:600}
 <section class="panel" id="slots">
   <button class="wh" id="s-head" aria-expanded="true"><span class="ar" id="s-ar">&#9662;</span><h2>Upgrades by Slot</h2><span class="ct muted" id="s-ct"></span></button>
   <div id="s-body">
-  <p class="muted" style="margin:6px 0 0">Healing items are scored with your stat weights from the calculator, in healing power, and ranked by that score. Shadow items are scored in spell damage with the WoWSims shadow weights (Intellect 0.26, hit 12.0 and crit 13.9 per 1%, spell penetration 2.5). Rank 1 is best. A ringed number is still an upgrade for you. Item names link to their Wowhead page. Trinkets marked sim use the calculator's live trinket values, with their use and proc effects included. Items marked +effect have a use or proc the score leaves out. Stamina and resistances score nothing.</p>
+  <p class="muted" style="margin:6px 0 0">Healing items are scored with your stat weights from the calculator, in healing power, and ranked by that score. Shadow items are scored in spell damage with the WoWSims shadow weights (Intellect 0.29, hit 11.3 and crit 15.0 per 1%, spell penetration 2.5). Rank 1 is best. A ringed number is still an upgrade for you. Item names link to their Wowhead page. Trinkets marked sim use the calculator's live trinket values, with their use and proc effects included. Items marked +effect have a use or proc the score leaves out. Stamina and resistances score nothing.</p>
   <div class="jump" id="jump"></div>
   <div class="allbtn"><button id="exp-all">Expand all</button><button id="col-all">Collapse all</button></div>
   <div id="slotbody"></div>
@@ -276,7 +276,7 @@ const liveW=()=>Object.assign({},window.LIVE.W),isW=()=>hl==='mana',WL={int:'Int
 // fixW: tidy a saved state. Saves from before the merge named three presets (mana, mid, time) and may hold old preset numbers; those all mean "the calculator's weights" now.
 const fixW=()=>{if(hl==='mid'||hl==='time')hl='mana';cw=cw===true&&!!W&&['int','spi','mp5','crit'].every(k=>isFinite(W[k]));if(!cw)W=liveW()};
 // Shadow weights from the wowsims shadow priest sim (its saved "Shadow" EP weights, read 18 Dec 2026): spell damage 1, per 1% for hit and crit.
-const SW={int:.26,spi:0,crit:13.86,hit:12,pen:2.49,mp5:.01};let sl='w';
+const SW={int:.288,spi:-.001,crit:15.001,hit:11.298,pen:2.493,mp5:-.003};let sl='w';
 let own=new Set(["One-Handed Weapons|lorespinner","Trinkets|royal seal of eldre'thalas","Trinkets|second wind"]),hl='mana',open=new Set(),shut=new Set(),ts=0,last=null,cloud=null,writing=false,queued=false,timer=null;
 try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s){own=new Set(s.own);if(s.v2){hl=s.hl||'mana';if(s.W)W=s.W;cw=s.cw}if(s.shut)shut=new Set(s.shut);if(s.sl)sl=s.sl;ts=s.ts||0}}catch(e){}
 fixW();
