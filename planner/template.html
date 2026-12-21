@@ -17,8 +17,8 @@
 .barwrap{display:flex;height:8px;border-radius:4px;overflow:hidden;background:var(--line);min-width:8px} .barwrap i{display:block;height:100%} .barwrap .bh{background:var(--heal)} .barwrap .bd{background:var(--shadow)} .barwrap .bb{background:var(--good)}
 </style>
 <style>
-#itip{position:fixed;z-index:50;max-width:320px;min-width:200px;background:#0d111a;color:#e7eaf0;border:1px solid #5b6577;border-radius:6px;padding:9px 11px;font-size:13px;line-height:1.45;box-shadow:0 6px 22px rgba(0,0,0,.45);pointer-events:none}
-#itip .tn{font-weight:700;font-size:14.5px;color:#fff} #itip .tn.raid{color:#c79cff} #itip .ts{display:flex;justify-content:space-between;gap:12px;color:#c9d0dc} #itip .tg{color:#5ee06a} #itip .tl{color:#e7eaf0} #itip .th{color:#f0c36a;margin-top:5px} #itip .td{color:#b9a3f5} #itip .tm{color:#98a2b5;margin-top:5px} #itip .tk{color:#98a2b5;font-size:12px;text-transform:uppercase;letter-spacing:.04em;margin-top:5px}
+#itip{position:fixed;z-index:50;max-width:340px;min-width:220px;background:rgba(7,10,24,.96);color:#fff;border:1px solid #777;border-radius:4px;padding:8px 10px;font-family:Verdana,"Open Sans",Arial,sans-serif;font-size:12.5px;line-height:1.5;box-shadow:0 6px 22px rgba(0,0,0,.5);pointer-events:none}
+#itip .tn{font-size:14.5px;color:#fff} #itip .q2{color:#1eff00} #itip .q3{color:#0070dd} #itip .q4{color:#a335ee} #itip .q5{color:#ff8000} #itip .il{color:#ffd100} #itip .tg{color:#1eff00} #itip .tl{color:#fff} #itip .th{color:#f0c36a;margin-top:6px} #itip .td{color:#c9b3ff} #itip .tm{color:#9d9d9d;margin-top:6px} #itip .tk{color:#9d9d9d;font-size:11px;text-transform:uppercase;letter-spacing:.04em;margin-top:6px} #itip .th+.td{margin-top:0}
 </style>
 <div id="itip" hidden></div>
 <section class="panel" id="where">
@@ -119,11 +119,16 @@ $('#exp-all').addEventListener('click',()=>{for(const s of SLOTS)shut.delete(s);
 const j=$('#jump');for(const s of SLOTS){const a=el('a',{href:'#slot-'+s.replace(/[^a-z]/gi,'')},esc(s.replace(' Weapons','')));a.addEventListener('click',()=>{if(shut.has(s)){shut.delete(s);draw()}});j.appendChild(a)}
 // Item popup on hover, in the style of a game tooltip. Built from the planner's own data, because a page here cannot load Wowhead's tooltip script.
 const tipEl=$('#itip'),BYN={};for(const d of DATA)if(!BYN[d.n])BYN[d.n]=d;let tipT=null,tipA=null;
-const tipLines=(str,cls)=>{const [a,b]=String(str).split(' / ');return (a?a.split(', ').filter(Boolean).map(x=>`<div class="tl">+${esc(x)}</div>`).join(''):'')+(b?b.split(', ').filter(Boolean).map(x=>`<div class="${/^(Effect|Use|On Use|Chance|Your|Dying|Fade)/.test(x)?'tg':cls}">${/^\d/.test(x)?'+':''}${esc(x)}</div>`).join(''):'')};
-function tipHtml(d){const both=d.hs&&d.ds&&d.hs!==d.ds;let h=`<div class="tn${d.d==='Raid'?' raid':''}">${esc(d.n)}</div><div class="ts"><span>${esc(d.s.replace(/s$/,'').replace('Weapon','Weapon'))}</span><span>${d.k==='item'?'':esc(d.k)}</span></div>`;
-  if(both){h+=`<div class="tk">Healing list</div>${tipLines(d.hs,'tg')}<div class="tk">Shadow list</div>${tipLines(d.ds,'tg')}`}else h+=tipLines(d.hs||d.ds||'','tg');
+const EQ=[[/^(\d+) Healing Power/,'Increases healing done by spells and effects by up to $1.'],[/^(\d+) (?:Spell Power|Spell Damage)(.*)/,'Increases damage and healing done by magical spells and effects by up to $1$2.'],[/^(\d+) Shadow Power(.*)/,'Increases damage done by Shadow spells and effects by up to $1$2.'],[/^([\d.]+)% Crit(?:ical)? Strike Chance/,'Improves your chance to get a critical strike with spells by $1%.'],[/^([\d.]+)% (?:Spell )?Hit Chance/,'Improves your chance to hit with spells by $1%.'],[/^(\d+) Mana [Pp]er 5 Seconds/,'Restores $1 mana per 5 sec.'],[/^(\d+) Spell Pierce/,'Your spells pierce $1 Magical Resistance.'],[/^(\d+) Haste Rating/,'Increases your spell haste rating by $1.'],[/^Effect: (.*)/,'$1']];
+const eqLine=x=>{if(/^(Use|On Use):?/.test(x))return 'Use: '+x.replace(/^(On Use|Use):?\s*/,'');for(const [re,to] of EQ)if(re.test(x))return 'Equip: '+x.replace(re,to);return 'Equip: '+x};
+const tipLines=str=>{const [a,b]=String(str).split(' / ');return (a?a.split(', ').filter(Boolean).map(x=>`<div class="tl">${/^\d/.test(x)?'+':''}${esc(x)}</div>`).join(''):'')+(b?b.split(', ').filter(Boolean).map(x=>`<div class="tg">${esc(eqLine(x))}</div>`).join(''):'')};
+const SLOTN={'Rings':'Finger','Trinkets':'Trinket','Cloak':'Back','Shoulders':'Shoulder','Wrists':'Wrist','Two-Handed Weapons':'Two-Hand','One-Handed Weapons':'One-Hand','Off-Hands':'Held In Off-hand','Wands':'Wand'};
+function tipHtml(d){const both=d.hs&&d.ds&&d.hs!==d.ds,m=d.m;let h=`<div class="tn q${m?m[1]:(d.d==='Raid'?4:0)}">${esc(d.n)}</div>`;
+  if(m&&m[0])h+=`<div class="il">Item Level ${m[0]}</div>`;if(m&&m[2]===1)h+='<div>Binds when picked up</div>';if(m&&m[2]===2)h+='<div>Binds when equipped</div>';
+  h+=`<div>${esc(SLOTN[d.s]||d.s)}${d.k==='item'?'':' ('+esc(d.k)+')'}</div>`;
+  if(both){h+=`<div class="tk">Healing list</div>${tipLines(d.hs)}<div class="tk">Shadow list</div>${tipLines(d.ds)}`}else h+=tipLines(d.hs||d.ds||'');
   if(d.k==='item'&&d.hr)h+=`<div class="th">Healing rank ${d.hr}${d.sc!=null?', score '+d.sc.toFixed(1):''}${d.tv?' (from the calculator)':d.v&&d.v.fx?' (effect not scored)':''}</div>`;
-  if(d.k==='item'&&d.dr)h+=`<div class="td">Shadow rank ${d.dr}${d.dsc!=null?', score '+d.dsc.toFixed(1):''}${d.sb?', on the shadow priest Discord best in slot lists':''}</div>`;
+  if(d.k==='item'&&d.dr)h+=`<div class="td${d.hr&&d.k==='item'?'':' th'}" ${d.hr?'':'style="color:#c9b3ff"'}>Shadow rank ${d.dr}${d.dsc!=null?', score '+d.dsc.toFixed(1):''}${d.sb?', on the shadow priest Discord best in slot lists':''}</div>`;
   h+=`<div class="tm">${esc(d.g)}${d.b?': '+esc(d.b):''}${own.has(id(d))?' · owned':''}</div>`;return h}
 function tipPlace(a){const r=a.getBoundingClientRect();tipEl.hidden=false;const w=tipEl.offsetWidth,hh=tipEl.offsetHeight;let x=r.right+12,y=r.top-6;if(x+w>innerWidth-8)x=Math.max(8,r.left-w-12);if(y+hh>innerHeight-8)y=Math.max(8,innerHeight-hh-8);tipEl.style.left=x+'px';tipEl.style.top=y+'px'}
 const tipHide=()=>{clearTimeout(tipT);tipA=null;tipEl.hidden=true};

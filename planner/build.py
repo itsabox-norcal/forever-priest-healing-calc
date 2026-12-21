@@ -81,6 +81,10 @@ def wowhead(i):
     m=re.search(r'/data/(item|spell)/(\d+)',i['link'] or ''); v=[m.group(1),int(m.group(2))] if m else IDS.get(i['slot']+'|'+i['name'].lower())
     if v: return 'https://www.wowhead.com/forever/%s=%d'%(v[0],v[1])
     return 'https://www.wowhead.com/forever/search?q='+urllib.parse.quote(i['name'].split(' / ')[0])
+# Item level, quality and binding for the hover popup (made by item_meta.py from the wowsims item database).
+META=json.load(open(os.path.join(HERE,'item_meta.json'))) if os.path.exists(os.path.join(HERE,'item_meta.json')) else {}
+def meta(link):
+    m=re.search(r'item=(\d+)',link or ''); return META.get(m.group(1)) if m else None
 data=[]
 for i in items:
     if i['slot']=='Trinkets' and i['kind']=='biome' and i.get('holy'): i['kind']='item'
@@ -88,6 +92,6 @@ for i in items:
     h=i.get('holy',{}); sh=i.get('shadow',{}); r=i['ranks']
     data.append({'x':1 if i['name'].lower() in NOUP else 0,'n':i['name'],'s':i['slot'],'k':i['kind'],'t':typ,'g':grp,'b':det,'l':wowhead(i),
       'rs':r.get('holyShort',0),'rl':r.get('holyLong',0),'rd':r.get('shadow',0),
-      'hs':h.get('stats',''),'ds':sh.get('stats',''),'f':h.get('focus',''),'d':h.get('difficulty') or sh.get('difficulty') or '','v':stats(h.get('stats')) if h else None,'tv':1 if i['name'].lower() in TV else 0,'sb':1 if i['name'] in SIMBIS else 0,'w':stats_sh(sh.get('stats')) if sh else None})
+      'hs':h.get('stats',''),'ds':sh.get('stats',''),'f':h.get('focus',''),'d':h.get('difficulty') or sh.get('difficulty') or '','v':stats(h.get('stats')) if h else None,'tv':1 if i['name'].lower() in TV else 0,'sb':1 if i['name'] in SIMBIS else 0,'m':meta(wowhead(i)),'w':stats_sh(sh.get('stats')) if sh else None})
 out=json.dumps(data,separators=(',',':'),ensure_ascii=False)
 open(os.path.join(HERE,'data.json'),'w').write(out+'\n'); print('wrote planner/data.json',len(data),'items')
