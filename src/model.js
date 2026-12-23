@@ -18,7 +18,7 @@ const SPELLS = [
   { k:'poh', n:'Prayer of Healing', coef:0.286, cast:3, hits:5, crit:'direct', litany:true, mx:9,
     ranks:[[1,30,410,185.2,'m'],[2,40,560,274,'m'],[3,50,770,412.7,'m'],[4,60,1030,583,'m'],[5,60,1070,649,'m']] },
   { k:'pen', n:'Penance', coef:0.57, cast:2, cd:true, hits:1, crit:'direct', twin:true, twinAdd:true, impHeal:true, litany:true, rHope:true, mx:[39,49,59,60],
-    ranks:[[1,30,150,401.5,'m'],[2,40,220,626.5,'m'],[3,50,270,838.3,'m'],[4,60,385,1275,'m']] },
+    ranks:[[1,30,150,779.5,'m'],[2,40,220,1226.5,'m'],[3,50,270,1642.3,'m'],[4,60,385,2550,'m']] },   // base healing doubled in the raid tuning patch (wowsims data re-read 20 Dec 2026: 850 a bolt at rank 4)
   { k:'pws', n:'Power Word: Shield', coef:0.1, cast:0, hits:1, crit:'none', shield:true, mAgi:true, mx:5,
     ranks:[[1,6,45,48,'m'],[2,12,80,92,'m'],[3,18,130,162,'m'],[4,24,175,236,'m'],[5,30,210,302.5,'m'],[6,36,250,381,'m'],[7,42,300,485,'m'],[8,48,355,608,'m'],[9,54,425,768.5,'m'],[10,60,500,928,'m']] },
   { k:'nova', n:'Holy Nova (heal)', coef:0.107, cast:0, hits:5, crit:'direct', twin:true, mAgi:true, litany:true, mx:6,
@@ -138,7 +138,7 @@ function spellCalc(st, sp, r, hits, ohPct) {
   let cost = row[2];                                          // cost talents multiply (checked: Prayer of Mending 3 reads 298)
   if (sp.impHeal) cost *= 1 - 0.05 * t.impHeal;
   if (sp.mAgi) cost *= 1 - T3[t.mAgi];
-  if (sp.shield && t.soulWard) cost *= 0.85;
+  if (sp.shield && t.soulWard) cost *= 0.40;                 // Soul Warding: 60% off since the raid tuning patch (was 15%); wowsims spell 402000 read 20 Dec 2026
   if (sp.litany) cost -= row[2] * 0.05 * t.litany * st.litanyUp / 100;
   cost = Math.max(0, cost - (st.setMana || 0));
   const h = 1 + st.haste / 100;
