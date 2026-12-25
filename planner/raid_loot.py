@@ -11,7 +11,8 @@ SLOT={1:'Head',2:'Neck',3:'Shoulders',4:'Cloak',5:'Chest',6:'Wrists',7:'Hands',8
 MELEE=('0','1','14','15','16','20','21','22','23','24','25','26')   # strength, agility, attack power, tank stats
 def num(v): return ('%g'%round(v,2))
 out=[]; skipped=[]
-for k,(zone,boss) in sorted(src.items(),key=lambda kv:int(kv[0])):
+for k,v in sorted(src.items(),key=lambda kv:int(kv[0])):
+    zone,boss=v[0],v[1]; suffix=v[2] if len(v)>2 else ''   # a third entry is added to the name: the raid token copies of the Conviction pieces share their names with the crafted ones
     it=by.get(int(k))
     if not it: skipped.append(k); continue
     t=it.get('type'); ca=it.get('classAllowlist')
@@ -47,7 +48,7 @@ for k,(zone,boss) in sorted(src.items(),key=lambda kv:int(kv[0])):
     if any(g(i) for i in (6,7,8,9,10)): continue         # arcane, fire, frost, holy or nature damage: made for another class
     if not (g(3) or g(13) or g(31) or heal or dmg or shadow or g(17)): continue   # spell hit alone is enough (Decayer's Drape, Prism of Duality)
     def text(power): return ', '.join(base)+' / '+', '.join(extra+power+eff) if (extra or power or eff) else ', '.join(base)
-    e={'name':it['name'],'slot':slot,'kind':'item','ranks':{},'source':(boss+' craft' if zone=='Crafted' else boss if zone=='Rep' else '%s - %s'%(zone,boss)),'link':'https://forever.warcraftdb.com/data/item/%d'%it['id']}
+    e={'name':it['name']+suffix,'slot':slot,'kind':'item','ranks':{},'source':(boss+' craft' if zone=='Crafted' else boss if zone=='Rep' else '%s - %s'%(zone,boss)),'link':'https://forever.warcraftdb.com/data/item/%d'%it['id']}
     is_heal_item = heal>dmg
     if heal or (not dmg and not shadow and not g(17) and not g(12)):
         p=['%d Healing Power'%heal] if is_heal_item else (['%d Spell Power'%heal] if heal else [])

@@ -1,5 +1,37 @@
 [
 {
+"name": "Ancient Cornerstone Grimoire",
+"slot": "Off-Hands",
+"kind": "item",
+"ranks": {},
+"source": "Onyxia's Lair - Onyxia",
+"link": "https://forever.warcraftdb.com/data/item/17067",
+"holy": {
+"stats": "8 Stamina, 14 Intellect, 7 Spirit / 21 Spell Power, Effect: Summon Skeleton, Effect: Ancient Cornerstone Grimoire",
+"difficulty": "Raid"
+},
+"shadow": {
+"stats": "8 Stamina, 14 Intellect, 7 Spirit / 21 Spell Power, Effect: Summon Skeleton, Effect: Ancient Cornerstone Grimoire",
+"difficulty": "Raid"
+}
+},
+{
+"name": "Sapphiron Drape",
+"slot": "Cloak",
+"kind": "item",
+"ranks": {},
+"source": "Onyxia's Lair - Onyxia",
+"link": "https://forever.warcraftdb.com/data/item/17078",
+"holy": {
+"stats": "9 Stamina, 11 Intellect, 6 Arcane Resistance, 6 Frost Resistance / 0.5% Crit Strike Chance, 18 Spell Power",
+"difficulty": "Raid"
+},
+"shadow": {
+"stats": "9 Stamina, 11 Intellect, 6 Arcane Resistance, 6 Frost Resistance / 0.5% Crit Strike Chance, 18 Spell Power",
+"difficulty": "Raid"
+}
+},
+{
 "name": "Key to the Kingdom",
 "slot": "Two-Handed Weapons",
 "kind": "item",
@@ -632,7 +664,7 @@
 "slot": "Neck",
 "kind": "item",
 "ranks": {},
-"source": "Hyjal Summit - Council of Thorns",
+"source": "Hyjal Summit - The Wild King",
 "link": "https://forever.warcraftdb.com/data/item/278495",
 "holy": {
 "stats": "6 Intellect / 1.1% Hit Chance, 27 Spell Power",
@@ -792,6 +824,18 @@
 }
 },
 {
+"name": "Sayaadstep Sandals",
+"slot": "Feet",
+"kind": "item",
+"ranks": {},
+"source": "The Barrow Deeps - Ravus and Darlissa",
+"link": "https://forever.warcraftdb.com/data/item/278556",
+"holy": {
+"stats": "12 Stamina, 25 Intellect, 11 Spirit / 37 Healing Power",
+"difficulty": "Raid"
+}
+},
+{
 "name": "Crown of the Hollow Queen",
 "slot": "Head",
 "kind": "item",
@@ -860,6 +904,70 @@
 }
 },
 {
+"name": "Parallax",
+"slot": "Two-Handed Weapons",
+"kind": "item",
+"ranks": {},
+"source": "The Barrow Deeps - Del'lynar Songwood",
+"link": "https://forever.warcraftdb.com/data/item/278671",
+"holy": {
+"stats": "27 Stamina, 25 Intellect / 20 Haste Rating, 4 Mana Per 5 Seconds, 98 Spell Power",
+"difficulty": "Raid"
+},
+"shadow": {
+"stats": "27 Stamina, 25 Intellect / 20 Haste Rating, 4 Mana Per 5 Seconds, 98 Spell Power",
+"difficulty": "Raid"
+}
+},
+{
+"name": "Umbrinoth's Heart",
+"slot": "Neck",
+"kind": "item",
+"ranks": {},
+"source": "The Barrow Deeps - Umbrinoth",
+"link": "https://forever.warcraftdb.com/data/item/278913",
+"holy": {
+"stats": "12 Stamina, 10 Intellect, 11 Spirit / 40 Healing Power",
+"difficulty": "Raid"
+}
+},
+{
+"name": "Drape of the Black March",
+"slot": "Cloak",
+"kind": "item",
+"ranks": {},
+"source": "The Barrow Deeps - Umbrinoth",
+"link": "https://forever.warcraftdb.com/data/item/278917",
+"holy": {
+"stats": "8 Stamina, 6 Intellect / 1.5% Crit Strike Chance, 26 Healing Power",
+"difficulty": "Raid"
+}
+},
+{
+"name": "Legion Commander Mantle",
+"slot": "Shoulders",
+"kind": "item",
+"ranks": {},
+"source": "The Barrow Deeps - Umbrinoth",
+"link": "https://forever.warcraftdb.com/data/item/278922",
+"holy": {
+"stats": "15 Stamina, 19 Intellect / 48 Healing Power",
+"difficulty": "Raid"
+}
+},
+{
+"name": "Grips of Tortured Worlds",
+"slot": "Hands",
+"kind": "item",
+"ranks": {},
+"source": "The Barrow Deeps - Umbrinoth",
+"link": "https://forever.warcraftdb.com/data/item/278923",
+"holy": {
+"stats": "15 Stamina, 23 Intellect, -15 Spirit / 1.5% Crit Strike Chance, 33 Healing Power",
+"difficulty": "Raid"
+}
+},
+{
 "name": "Dreadspun Legwraps",
 "slot": "Legs",
 "kind": "item",
@@ -872,6 +980,18 @@
 },
 "shadow": {
 "stats": "20 Stamina, 10 Intellect, 12 Shadow Resistance / 1% Crit Strike Chance, 1.5% Hit Chance, 21 Spell Power",
+"difficulty": "Raid"
+}
+},
+{
+"name": "Circlet of Preserved Moments",
+"slot": "Head",
+"kind": "item",
+"ranks": {},
+"source": "The Barrow Deeps - Del'lynar Songwood",
+"link": "https://forever.warcraftdb.com/data/item/278940",
+"holy": {
+"stats": "26 Intellect / 86 Healing Power",
 "difficulty": "Raid"
 }
 },
@@ -908,6 +1028,18 @@
 }
 },
 {
+"name": "Legwraps of Gathering Flame",
+"slot": "Legs",
+"kind": "item",
+"ranks": {},
+"source": "The Barrow Deeps - Umbrinoth",
+"link": "https://forever.warcraftdb.com/data/item/278970",
+"holy": {
+"stats": "25 Stamina, 17 Intellect / 1% Crit Strike Chance, 44 Healing Power",
+"difficulty": "Raid"
+}
+},
+{
 "name": "Gloves of Distant Self",
 "slot": "Hands",
 "kind": "item",
@@ -924,6 +1056,22 @@
 }
 },
 {
+"name": "Footpads of Final Judgment",
+"slot": "Feet",
+"kind": "item",
+"ranks": {},
+"source": "The Barrow Deeps - Sonya Darkhallow",
+"link": "https://forever.warcraftdb.com/data/item/278976",
+"holy": {
+"stats": "8 Stamina, 19 Intellect / 21 Spell Power",
+"difficulty": "Raid"
+},
+"shadow": {
+"stats": "8 Stamina, 19 Intellect / 21 Spell Power",
+"difficulty": "Raid"
+}
+},
+{
 "name": "Signet of Darkhallow",
 "slot": "Rings",
 "kind": "item",
@@ -936,6 +1084,18 @@
 },
 "shadow": {
 "stats": "9 Stamina, 9 Intellect / 1.2% Hit Chance, 3 Spell Pierce, 16 Spell Power",
+"difficulty": "Raid"
+}
+},
+{
+"name": "Defiance Waistcord",
+"slot": "Waist",
+"kind": "item",
+"ranks": {},
+"source": "The Barrow Deeps - Umbrinoth",
+"link": "https://forever.warcraftdb.com/data/item/278986",
+"holy": {
+"stats": "11 Stamina, 12 Intellect, 19 Spirit / 1% Crit Strike Chance, 33 Healing Power",
 "difficulty": "Raid"
 }
 },
@@ -1044,7 +1204,7 @@
 "slot": "Cloak",
 "kind": "item",
 "ranks": {},
-"source": "Hyjal Summit - Council of Thorns",
+"source": "Hyjal Summit - The Wild King",
 "link": "https://forever.warcraftdb.com/data/item/280205",
 "holy": {
 "stats": "11 Stamina, 11 Intellect, 6 Spirit / 10 Haste Rating, 33 Healing Power",
@@ -1056,7 +1216,7 @@
 "slot": "Wrists",
 "kind": "item",
 "ranks": {},
-"source": "Hyjal Summit - Council of Thorns",
+"source": "Hyjal Summit - The Wild King",
 "link": "https://forever.warcraftdb.com/data/item/280208",
 "holy": {
 "stats": "13 Stamina, 12 Intellect / 3 Spell Pierce, 18 Spell Power",
@@ -1092,6 +1252,54 @@
 }
 },
 {
+"name": "Handguards of Conviction (raid token)",
+"slot": "Hands",
+"kind": "item",
+"ranks": {},
+"source": "The Barrow Deeps - Ravus and Darlissa (tier token)",
+"link": "https://forever.warcraftdb.com/data/item/280913",
+"holy": {
+"stats": "16 Stamina, 14 Intellect, 13 Spirit, 8 Nature Resistance / 5 Mana Per 5 Seconds, 26 Healing Power",
+"difficulty": "Raid"
+}
+},
+{
+"name": "Boots of Conviction (raid token)",
+"slot": "Feet",
+"kind": "item",
+"ranks": {},
+"source": "Hyjal Summit - Tracker Stillwind (tier token)",
+"link": "https://forever.warcraftdb.com/data/item/280914",
+"holy": {
+"stats": "16 Stamina, 24 Intellect, 8 Nature Resistance / 29 Healing Power",
+"difficulty": "Raid"
+}
+},
+{
+"name": "Leggings of Conviction (raid token)",
+"slot": "Legs",
+"kind": "item",
+"ranks": {},
+"source": "The Barrow Deeps - Sonya Darkhallow (tier token)",
+"link": "https://forever.warcraftdb.com/data/item/280915",
+"holy": {
+"stats": "21 Stamina, 18 Intellect, 22 Spirit, 10 Nature Resistance / 37 Healing Power",
+"difficulty": "Raid"
+}
+},
+{
+"name": "Pauldrons of Conviction (raid token)",
+"slot": "Shoulders",
+"kind": "item",
+"ranks": {},
+"source": "Hyjal Summit - Kathris the Haunted (tier token)",
+"link": "https://forever.warcraftdb.com/data/item/280917",
+"holy": {
+"stats": "17 Stamina, 13 Intellect, 15 Spirit, 8 Nature Resistance / 37 Healing Power",
+"difficulty": "Raid"
+}
+},
+{
 "name": "Halo of Conviction",
 "slot": "Head",
 "kind": "item",
@@ -1116,6 +1324,70 @@
 },
 "shadow": {
 "stats": "23 Stamina, 17 Intellect, 10 Nature Resistance / 1.9% Hit Chance, 24 Spell Power",
+"difficulty": "Raid"
+}
+},
+{
+"name": "Gloves of Conviction (raid token)",
+"slot": "Hands",
+"kind": "item",
+"ranks": {},
+"source": "The Barrow Deeps - Ravus and Darlissa (tier token)",
+"link": "https://forever.warcraftdb.com/data/item/280920",
+"holy": {
+"stats": "17 Stamina, 13 Intellect, 8 Nature Resistance / 6 Spell Pierce, 15 Spell Power",
+"difficulty": "Raid"
+},
+"shadow": {
+"stats": "17 Stamina, 13 Intellect, 8 Nature Resistance / 6 Spell Pierce, 15 Spell Power",
+"difficulty": "Raid"
+}
+},
+{
+"name": "Treads of Conviction (raid token)",
+"slot": "Feet",
+"kind": "item",
+"ranks": {},
+"source": "Hyjal Summit - Tracker Stillwind (tier token)",
+"link": "https://forever.warcraftdb.com/data/item/280921",
+"holy": {
+"stats": "16 Stamina, 14 Intellect, 13 Spirit, 8 Nature Resistance / 1% Hit Chance, 15 Spell Power",
+"difficulty": "Raid"
+},
+"shadow": {
+"stats": "16 Stamina, 14 Intellect, 13 Spirit, 8 Nature Resistance / 1% Hit Chance, 15 Spell Power",
+"difficulty": "Raid"
+}
+},
+{
+"name": "Pants of Conviction (raid token)",
+"slot": "Legs",
+"kind": "item",
+"ranks": {},
+"source": "The Barrow Deeps - Sonya Darkhallow (tier token)",
+"link": "https://forever.warcraftdb.com/data/item/280922",
+"holy": {
+"stats": "23 Stamina, 22 Intellect, 12 Spirit, 10 Nature Resistance / 1% Crit Strike Chance, 19 Spell Power",
+"difficulty": "Raid"
+},
+"shadow": {
+"stats": "23 Stamina, 22 Intellect, 12 Spirit, 10 Nature Resistance / 1% Crit Strike Chance, 19 Spell Power",
+"difficulty": "Raid"
+}
+},
+{
+"name": "Mantle of Conviction (raid token)",
+"slot": "Shoulders",
+"kind": "item",
+"ranks": {},
+"source": "Hyjal Summit - Kathris the Haunted (tier token)",
+"link": "https://forever.warcraftdb.com/data/item/280923",
+"holy": {
+"stats": "16 Stamina, 19 Intellect, 8 Nature Resistance / 1.1% Hit Chance, 15 Spell Power",
+"difficulty": "Raid"
+},
+"shadow": {
+"stats": "16 Stamina, 19 Intellect, 8 Nature Resistance / 1.1% Hit Chance, 15 Spell Power",
 "difficulty": "Raid"
 }
 },
